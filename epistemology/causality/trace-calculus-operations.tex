@@ -1,0 +1,1552 @@
+% =====================================================================
+%  The Trace Calculus:
+%  Residue Propagation, Sufficient Individuation, and the
+%  Fixed-Point Character of a Catalogue
+%
+%  Self-contained. Every object is a finite weighted graph, a walk on
+%  one, or a construction on these. No external framework or companion
+%  manuscript is assumed; all citations are to standard, externally
+%  published literature.
+% =====================================================================
+\documentclass[11pt,twocolumn,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[round,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,
+            citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{cleveref}
+
+% ---- Theorem environments ----
+\newtheoremstyle{thmstyle}{\topsep}{\topsep}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{thmstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{axiom}{Axiom}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{notation}[theorem]{Notation}
+
+\crefname{axiom}{Axiom}{Axioms}
+\Crefname{axiom}{Axiom}{Axioms}
+
+% ---- Shorthand ----
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Gph}{\Gamma}
+\newcommand{\V}{V}
+\newcommand{\E}{E}
+\newcommand{\wt}{w}
+\newcommand{\med}{\mathsf{m}}
+\newcommand{\flo}{\beta}
+\newcommand{\cut}{\partial}
+\newcommand{\co}{\complement}
+\newcommand{\rec}{M}
+\newcommand{\res}{\rho}
+\newcommand{\str}{\sigma}
+\newcommand{\Tr}{\mathcal{W}}
+\newcommand{\cvec}{\mathbf{c}}
+\newcommand{\resred}{\res_{\mathrm{red}}}
+\newcommand{\flostar}{\flo^{*}}
+\newcommand{\Prop}{\mathsf{P}}
+\newcommand{\Comm}{\mathcal{K}}
+\newcommand{\Proc}{\Pi}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+
+\title{\textbf{The Trace Calculus:\\[3pt]
+Residue Propagation, Sufficient Individuation,\\
+and the Fixed-Point Character of a Catalogue}}
+
+\author{%
+Kundai Farai Sachikonye\\
+\small Technical University of Munich\\
+\small \texttt{kundai.sachikonye@wzw.tum.de}}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We give a calculus of \emph{traces}: finite walks in a contact graph whose
+committed edges accumulate and never retract. Working entirely with finite
+weighted graphs, we prove that the object propagated along a process is not
+a signal transmitted between events but the \emph{residue} of individuation
+--- the un-individuated remainder of the current separation --- and that a
+next distinct separation is possible if and only if residue remains. From
+this single mechanism we derive a stopping theorem. We show that residue
+splits canonically into a \emph{reducible} part, which propagation consumes,
+and an \emph{invariant} part, which no admissible expansion of the graph
+removes; that a process terminates exactly when the reducible part is
+exhausted; and that the terminal object is a fixed point of propagation,
+characterised equivalently as the unique process on an item that is the
+identity, hence one that commits no step. Consequently the entry of a
+catalogue of resting items is not a stipulated resting configuration but the
+fixed point of the propagation operator, which is the precise sense in which
+such a catalogue is stable under refinement of the instruments that produce
+it. We further prove that no single contact realises the sufficient
+separation of an item: the minimum cut is carried by a mutually supporting
+family of independent contacts, minimally of size three, because a family of
+size two is a path whose removal of one member disconnects it while a family
+of size three is a cycle which survives such removal. This yields a
+\emph{transverse} rather than \emph{longitudinal} account of sufficiency:
+refining one method is inert on the floor, whereas adjoining independent
+methods raises support until closure, after which further methods resolve to
+a separation already reached. We introduce the characteristic invariant of a
+trace, the \emph{visit vector}, which counts traversals of each item and is
+monotone componentwise while strictly refining the scalar committed count;
+we prove that recurrence has positive visit-distance, so that a returning
+walk resembles but does not equal a prior state, and that a finite structure
+with a reachable cycle therefore supports an unbounded monotone trace.
+Finally we treat the two operations that a strictly level-respecting
+recursion lacks --- \emph{hoisting}, in which a locally committed object is
+placed at the root, and \emph{reference}, in which a walk returns an address
+rather than content --- and prove that hoisting must complete before
+resolution, that a trace admits no fabricated placement (every output
+element is witnessed by an actual traversal), and that these two facts are
+the same statement about monotonicity of the committed record. All claims
+are theorems about finite weighted graphs and walks on them; interpretation
+is confined to remarks on which no theorem depends.
+\end{abstract}
+
+\noindent\textbf{Keywords:} finite weighted graph; minimum cut; residue
+propagation; committed record; visit vector; fixed point; sufficiency;
+mutual support; catalogue stability; hoisting; traversal witness.
+
+\tableofcontents
+
+% =====================================================================
+\part{Foundations}
+% =====================================================================
+
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{The question}
+
+Consider a process that ends in an identification: an experiment is run, a
+sequence of operations is performed, and what one has at the end is an item
+--- an entry that could be written in a catalogue. Two questions about such
+a process are usually treated as settled by practice, and are not.
+
+First: \emph{what is propagated?} The customary answer is that a cause is
+transmitted from one event to a later one, and that the process is a chain
+of such transmissions. We will not use that picture. It requires the events
+to be determinate at both ends of each link, and the content of what follows
+is that they are not: what a separation leaves behind is precisely an
+un-individuated remainder, and it is that remainder, not a signal, which
+makes the next separation possible.
+
+Second: \emph{why does the process stop where it does?} An identification
+terminates somewhere. It is tempting to say that it stops where the
+available instruments run out, so that a finer instrument would terminate
+later and deliver a finer item. We prove that this is false in a precise
+sense: refining a single line of separation leaves the terminal object
+fixed. What moves the terminus is not depth of one method but breadth of
+independent methods, and that breadth saturates.
+
+These two questions have one answer. The object propagated is residue; the
+process stops when the reducible part of the residue is exhausted; and the
+terminus is a fixed point of the propagation operator, not a place where
+effort was abandoned.
+
+\subsection{What is proved}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Residue propagation} (\S\ref{sec:residue}). The residue of a
+  committed separation is exactly what makes a next distinct separation
+  available: residue is positive if and only if a next distinct commitment
+  exists. A process is therefore a monotone walk of commitments, and its
+  length measures how much was un-individuated at the outset, rather than
+  being a container in which the process occurs.
+\item \textbf{The residue split} (\S\ref{sec:split}). Residue decomposes
+  canonically as $\res(v) = \resred(v) + \flostar(v)$ into a reducible part,
+  strictly decreased by each commitment, and an invariant part fixed under
+  every admissible expansion. The decomposition is unique.
+\item \textbf{The fixed-point theorem} (\S\ref{sec:fixed}). Propagation on
+  an item terminates if and only if the reducible residue is zero; the
+  terminal process is the identity; and a process is the identity if and
+  only if it commits no step. Hence the terminal object is the fixed point
+  of the propagation operator, and the resting configuration of a catalogue
+  is not a stipulation but this fixed point.
+\item \textbf{Sufficiency by mutual support} (\S\ref{sec:sufficiency}). No
+  single contact realises the sufficient separation of an item. The minimum
+  cut is carried by a family of independent contacts that is strongly
+  connected under mutual support, and the minimal such family has three
+  members, by the elementary fact that a two-member family is a path
+  disconnected by the removal of one edge whereas a three-member family is
+  a cycle that is not.
+\item \textbf{Deepening is inert; widening saturates}
+  (\S\ref{sec:transverse}). Expansions refining an existing contact are
+  automorphism-preserving and leave $\flostar$ fixed; expansions adjoining
+  an independent contact are not, and raise support until closure, after
+  which every further contact resolves to a separation already reached.
+\item \textbf{The visit vector} (\S\ref{sec:visit}). A trace carries an
+  invariant strictly finer than its committed count: the vector of
+  traversals of each item. It is monotone componentwise, refines the scalar
+  count, and gives recurrence a positive distance, so that a returning walk
+  resembles a prior state without equalling it.
+\item \textbf{Hoisting, reference, and the traversal witness}
+  (\S\ref{sec:hoist}). We add the two operations a strictly level-respecting
+  recursion lacks and prove: hoisting must complete before resolution; every
+  output element is witnessed by an actual traversal; and these are one
+  statement about monotonicity of the committed record.
+\end{enumerate}
+
+\subsection{Method}
+
+Every object here is a finite weighted graph, a walk on one, or a
+construction on these, in the manner of the classical theory of cuts and
+flows \citep{fordfulkerson1956,mengertheorem,ahuja1993network}. We use no
+metric space, no measure, and no probability beyond a derived normalisation.
+Minimum cuts are exactly computable by maximum flow
+\citep{fordfulkerson1956,goldberg1988new}, so every claim is checkable by
+direct computation. Where a word carries an evocative reading --- process,
+residue, catalogue --- it names a graph-theoretic object defined in the
+text, and no theorem depends on any reading beyond the definition.
+Interpretive remarks are marked and are never load-bearing.
+
+% =====================================================================
+\section{The contact graph and the floor}
+\label{sec:graph}
+
+We fix notation and record, with proof, the two facts the rest of the paper
+uses: that individuation proceeds by complementation, and that its cost is
+bounded below.
+
+\begin{definition}[Finite weighted graph]
+\label{def:graph}
+A \emph{finite weighted graph} is a triple $\Gph=(\V,\E,\wt)$ with $\V$ a
+finite non-empty vertex set, $\E\subseteq\binom{\V}{2}$ an undirected edge
+set, and $\wt\colon\E\to\R_{>0}$ a strictly positive weight. Graphs are
+simple and assumed connected unless stated.
+\end{definition}
+
+\begin{definition}[Cut; contact graph; medium]
+\label{def:contact}
+For $\varnothing\neq S\subsetneq\V$ the \emph{cut} is
+$\cut(S)=\{\{u,v\}\in\E : u\in S,\ v\notin S\}$ with weight
+$\wt(\cut(S))=\sum_{e\in\cut(S)}\wt(e)$. A \emph{contact graph} is a finite
+weighted graph with a distinguished vertex $\med\in\V$, the \emph{medium},
+adjacent to every other vertex. Vertices $v\neq\med$ are \emph{items}; an
+edge between two items is a \emph{contact}, its weight the cost of the
+separation distinguishing them.
+\end{definition}
+
+\begin{remark}[The medium is the remainder, not a container]
+\label{rem:medium}
+The vertex $\med$ stands for everything not yet individuated. Its adjacency
+to every item encodes that each item is at minimum individuated against the
+whole. No theorem uses any reading of $\med$ beyond \Cref{def:contact}.
+\end{remark}
+
+\begin{definition}[Separation cost]
+\label{def:sepcost}
+The \emph{separation cost} of an item $v$ is
+\[
+\str(v)\;=\;\min_{\substack{S\ni v\\ \med\notin S}}\wt(\cut(S)),
+\]
+attained since $\V$ is finite; the minimising cut $\cut(S^{*}(v))$ is the
+minimum $v$--$\med$ cut, computable by maximum flow
+\citep{fordfulkerson1956,mengertheorem}.
+\end{definition}
+
+\subsection{Non-completability and the floor}
+
+\begin{definition}[Expanding family; non-completability]
+\label{def:noncomplete}
+An \emph{expanding family} is a chain of contact graphs
+$\Gph_0\subseteq\Gph_1\subseteq\cdots$, each obtained from the previous by
+adjoining items and contacts while retaining the medium and all prior items
+and contacts. The whole is \emph{non-completable} if the chain has no
+terminal stage: for every $k$ there is $\Gph_{k+1}\supsetneq\Gph_k$. This is
+an order condition, not a cardinality assumption.
+\end{definition}
+
+\begin{theorem}[Positive floor]
+\label{thm:floor}
+Let the whole be non-completable and let $v$ be a proper item. Then no
+finite stage completes the identification of $v$, and there is a constant
+$\flo>0$ with $\wt(e)\ge\flo$ for every edge and $\str(v)\ge\flo$ for every
+item.
+\end{theorem}
+
+\begin{proof}
+Suppose the identification of $v$ were complete at a finite stage $\Gph_k$,
+meaning every item of the whole has been brought to bear in the cut of $v$
+against $\med$. Then $\Gph_k$ contains the whole, contradicting
+\Cref{def:noncomplete}, which supplies $\Gph_{k+1}\supsetneq\Gph_k$
+containing an item not in $\Gph_k$. Hence the identification residual is
+strictly positive at every finite stage. Set $\flo$ to be the infimum of
+these residuals over items. Each edge of a minimum cut carries at least the
+per-item residual and so has weight $\ge\flo$; every edge $\{u,v\}$ lies in
+$\cut(\{u\})$ and so is such an edge. Connectivity forces
+$\cut(S^{*}(v))\neq\varnothing$, whence $\str(v)\ge\flo>0$.
+\end{proof}
+
+\begin{corollary}[No sharp separation]
+\label{cor:nosharp}
+No cut of weight $0$ separates a connected contact graph into a nonempty
+item set and its nonempty complement: every individuation deposits weight
+at least $\flo$.
+\end{corollary}
+
+\begin{theorem}[Individuation by negation]
+\label{thm:negation}
+In a contact graph whose data are invariant under its weighted automorphism
+group, any determination of an item set $U$ that names no vertex of $U$ in
+advance fixes $U$ as the complement of its negation set,
+$U=\V\setminus\co U$; and every admissible $\co U$ determines a unique $U$.
+\end{theorem}
+
+\begin{proof}
+To fix $U$ is to decide membership for each vertex. A rule asserting
+membership of a distinguished vertex must name that vertex; with
+automorphism-invariant data no vertex is named, so the rule must supply a
+selector, which must itself be fixed, and the demand recurs without
+termination. The complement requires no selector: it is determined by $\V$
+together with the exclusion of $U$. Uniqueness is the involutivity of
+complementation, $\co\co U=U$.
+\end{proof}
+
+\begin{remark}[Reading]
+\label{rem:negread}
+\Cref{thm:negation} is why the constructions below are stated as sequences
+of exclusions rather than as acts of pointing. An item is reached by the
+exclusions that terminate at it, never by direct designation. No theorem
+uses this reading.
+\end{remark}
+
+% =====================================================================
+\part{Propagation}
+% =====================================================================
+
+% =====================================================================
+\section{Traces and the committed record}
+\label{sec:trace}
+
+The objects of this paper are walks whose steps are commitments. We define
+them, and the two invariants they carry.
+
+\begin{definition}[Commitment; committed record]
+\label{def:committed}
+A \emph{commitment} is the marking of a single edge $e\in\E$ as used. A
+\emph{committed set} $\Comm\subseteq\E$ is the set of edges so marked. The
+\emph{committed record} is $\rec=\abs{\Comm}$. A commitment of an edge
+already in $\Comm$ is not a commitment: $\Comm$ is a set, and marking is
+idempotent.
+\end{definition}
+
+\begin{definition}[Trace]
+\label{def:trace}
+A \emph{trace} in a contact graph $\Gph$ is a finite walk
+$\Tr=(v_0,e_1,v_1,\dots,e_n,v_n)$ together with the committed set
+$\Comm(\Tr)=\{e_1,\dots,e_n\}$ accumulated along it. Its \emph{length} is
+$n$ and its record is $\rec(\Tr)=\abs{\Comm(\Tr)}$. The trace is
+\emph{simple} if the $e_i$ are pairwise distinct, in which case
+$\rec(\Tr)=n$.
+\end{definition}
+
+\begin{remark}[Why walks and not paths]
+\label{rem:walknotpath}
+We permit repeated vertices. A walk that returns to a vertex it has already
+occupied is exactly the situation \Cref{sec:visit} analyses, and forbidding
+it by fiat would presuppose the result proved there.
+\end{remark}
+
+\begin{theorem}[Monotonicity of the record]
+\label{thm:monotone}
+Along any trace the record $\rec$ is non-decreasing, and it strictly
+increases exactly at those steps whose edge was not previously committed.
+No operation on a trace decreases $\rec$.
+\end{theorem}
+
+\begin{proof}
+Each step adjoins an edge to $\Comm$, and set union is monotone with respect
+to inclusion, so $\Comm$ is non-decreasing and hence so is its cardinality.
+The increase is strict precisely when the adjoined edge is new. For the
+final clause: an operation decreasing $\rec$ would have to remove an element
+of $\Comm$. But $\Comm$ is defined as the set of edges marked along the
+walk, and removing a mark would require an operation that is itself a step
+of the walk, hence adjoins its own edge; the resulting record is that of a
+longer walk, and by the first clause it is not smaller.
+\end{proof}
+
+\begin{corollary}[One use]
+\label{cor:oneuse}
+A given edge is committed exactly once. Any later traversal of the same edge
+is a step of the walk at a strictly greater length but leaves $\rec$
+unchanged, and is therefore a distinct step of the trace with the same
+committed edge.
+\end{corollary}
+
+\begin{proof}
+Immediate from idempotence of marking (\Cref{def:committed}) and
+\Cref{thm:monotone}.
+\end{proof}
+
+% =====================================================================
+\section{Residue propagation}
+\label{sec:residue}
+
+We now prove the mechanism. What is carried from one step of a trace to the
+next is not an influence transmitted between endpoints; it is the portion of
+the separation that the step failed to individuate.
+
+\begin{definition}[Residue of a commitment]
+\label{def:residue}
+Let $v$ be an item and let $\Comm$ be the committed set at some stage. The
+\emph{residue} of $v$ at that stage is
+\[
+\res(v \mid \Comm) \;=\; \wt\bigl(\cut(S^{*}(v)) \setminus \Comm\bigr),
+\]
+the weight of that part of the minimum cut of $v$ against $\med$ which has
+not yet been committed. We write $\res(v)$ when $\Comm$ is clear.
+\end{definition}
+
+\begin{remark}[Residue is a remainder, not a store]
+\label{rem:residue-remainder}
+$\res(v\mid\Comm)$ is defined by subtraction: it is what the separation of
+$v$ still requires and has not yet received. Nothing is transported. No
+theorem uses any reading beyond \Cref{def:residue}.
+\end{remark}
+
+\begin{theorem}[Residue enables the next commitment]
+\label{thm:residue-next}
+Let $v$ be an item at a stage with committed set $\Comm$. A next commitment
+strictly increasing $\rec$ and lying in the separation of $v$ exists if and
+only if $\res(v\mid\Comm)>0$.
+\end{theorem}
+
+\begin{proof}
+($\Leftarrow$) If $\res(v\mid\Comm)>0$ then, weights being strictly
+positive, $\cut(S^{*}(v))\setminus\Comm$ is non-empty; any of its edges is
+uncommitted and lies in the separation of $v$, so committing it strictly
+increases $\rec$ by \Cref{thm:monotone}.
+
+($\Rightarrow$) If $\res(v\mid\Comm)=0$ then
+$\cut(S^{*}(v))\setminus\Comm=\varnothing$, so every edge of the separation
+of $v$ is already committed. Committing any of them is idempotent and leaves
+$\rec$ unchanged (\Cref{def:committed}), and any edge outside
+$\cut(S^{*}(v))$ does not lie in the separation of $v$. Hence no such next
+commitment exists.
+\end{proof}
+
+\begin{corollary}[Processes are residue-driven]
+\label{cor:driven}
+A trace confined to the separation of $v$ can be extended by a
+record-increasing step if and only if residue remains. Its maximal length
+with distinct committed edges equals $\abs{\cut(S^{*}(v))}$.
+\end{corollary}
+
+\begin{theorem}[Strict decrease of residue]
+\label{thm:residue-decreases}
+Each record-increasing commitment within the separation of $v$ strictly
+decreases $\res(v)$, by the weight of the committed edge, hence by at least
+$\flo$.
+\end{theorem}
+
+\begin{proof}
+Committing $e\in\cut(S^{*}(v))\setminus\Comm$ replaces $\Comm$ by
+$\Comm\cup\{e\}$, so the subtracted set grows by exactly $e$ and the residue
+falls by $\wt(e)$. By \Cref{thm:floor}, $\wt(e)\ge\flo$.
+\end{proof}
+
+\begin{corollary}[Termination in finitely many steps]
+\label{cor:terminates}
+Any trace confined to the separation of an item reaches residue zero after
+at most $\lceil \str(v)/\flo\rceil$ record-increasing commitments.
+\end{corollary}
+
+\begin{proof}
+The residue starts at $\str(v)$ and falls by at least $\flo>0$ per
+record-increasing step (\Cref{thm:residue-decreases}), and it is bounded
+below by $0$.
+\end{proof}
+
+\begin{remark}[Duration is a quantity of residue]
+\label{rem:duration}
+\Cref{cor:terminates} bounds the number of steps by the residue present at
+the outset divided by the floor. Read informally, the length of a process is
+a measure of how much was un-individuated when it began, and not an
+independent parameter. No theorem uses this reading.
+\end{remark}
+
+% =====================================================================
+\section{The residue split}
+\label{sec:split}
+
+\Cref{cor:terminates} says a process reaches residue zero \emph{within the
+graph at hand}. But the graph at hand is a stage of an expanding family
+(\Cref{def:noncomplete}), and at the next stage the minimum cut of $v$ is
+computed in a larger graph. We must therefore separate the part of the
+residue that a process consumes from the part that expansion cannot remove.
+
+\begin{definition}[Stagewise floor; intrinsic floor]
+\label{def:intrinsic}
+For an item $v$ present in every $\Gph_k$ of an expanding family, write
+$\flo(v,\Gph_k)=\str_{\Gph_k}(v)$ for its separation cost at stage $k$. The
+\emph{intrinsic floor} of $v$ is
+\[
+\flostar(v)\;=\;\lim_{k\to\infty}\ \inf_{j\ge k}\ \flo(v,\Gph_j),
+\]
+the eventual infimum of the stagewise separation costs.
+\end{definition}
+
+\begin{theorem}[The intrinsic floor exists and is positive]
+\label{thm:intrinsic-exists}
+For every item $v$ present in every stage, $\flostar(v)$ exists and
+satisfies $\flostar(v)\ge\flo>0$.
+\end{theorem}
+
+\begin{proof}
+For each $k$, $\flo(v,\Gph_k)\ge\flo$ by \Cref{thm:floor}, so the sequence
+$\bigl(\inf_{j\ge k}\flo(v,\Gph_j)\bigr)_k$ is non-decreasing in $k$ and
+bounded below by $\flo$. A non-decreasing sequence of reals bounded below by
+$\flo$ and bounded above by $\flo(v,\Gph_0)$ converges, and its limit is at
+least $\flo$.
+\end{proof}
+
+\begin{definition}[Residue split]
+\label{def:split}
+For an item $v$ at a stage with committed set $\Comm$, define the
+\emph{reducible residue}
+\[
+\resred(v\mid\Comm)\;=\;\res(v\mid\Comm)-\flostar(v)
+\]
+whenever this is non-negative, and $0$ otherwise. The decomposition
+$\res(v\mid\Comm)=\resred(v\mid\Comm)+\flostar(v)$ is the \emph{residue
+split}.
+\end{definition}
+
+\begin{theorem}[The split is well defined and unique]
+\label{thm:split-unique}
+The residue split exists, both summands are non-negative, and the
+decomposition of $\res(v)$ into a part strictly decreased by
+record-increasing commitments and a part fixed under every admissible
+expansion is unique.
+\end{theorem}
+
+\begin{proof}
+Existence and non-negativity are \Cref{def:split} together with
+\Cref{thm:intrinsic-exists}. For uniqueness, suppose
+$\res(v)=a+b=a^{\prime}+b^{\prime}$ with $a,a^{\prime}$ strictly decreased by
+each record-increasing commitment and $b,b^{\prime}$ fixed under expansion.
+By \Cref{thm:residue-decreases} the decreasing part is determined at each
+stage by the committed set; by \Cref{def:intrinsic} the fixed part is
+determined by the eventual infimum, which does not depend on $\Comm$.
+Subtracting, $b-b^{\prime}=a^{\prime}-a$ is simultaneously fixed under
+expansion and strictly decreased by a commitment, hence zero, giving
+$a=a^{\prime}$ and $b=b^{\prime}$.
+\end{proof}
+
+\begin{remark}[Two residues, two roles]
+\label{rem:two-residues}
+\Cref{thm:split-unique} distinguishes what a process consumes from what it
+cannot touch. The reducible part drives propagation
+(\Cref{thm:residue-next}); the invariant part is what remains when
+propagation has finished. That the second is not a deficiency of the first
+is the content of \Cref{sec:fixed}.
+\end{remark}
+
+% =====================================================================
+\section{The fixed-point theorem}
+\label{sec:fixed}
+
+\begin{definition}[Propagation operator]
+\label{def:propop}
+Let $\Prop$ act on pairs $(v,\Comm)$ by performing one record-increasing
+commitment within the separation of $v$ if one exists, and by acting as the
+identity otherwise:
+\[
+\Prop(v,\Comm)=
+\begin{cases}
+(v,\Comm\cup\{e\}), & e\in\cut(S^{*}(v))\setminus\Comm,\\[2pt]
+(v,\Comm), & \cut(S^{*}(v))\setminus\Comm=\varnothing.
+\end{cases}
+\]
+A pair is a \emph{fixed point} of $\Prop$ if $\Prop(v,\Comm)=(v,\Comm)$.
+\end{definition}
+
+\begin{theorem}[Fixed point, identity, and zero reducible residue]
+\label{thm:fixed}
+For an item $v$ at a stage with committed set $\Comm$, the following are
+equivalent.
+\begin{enumerate}[nosep,label=\textup{(\roman*)}]
+\item $(v,\Comm)$ is a fixed point of $\Prop$.
+\item $\Prop$ commits no step at $(v,\Comm)$, so the process has length
+  zero and its output equals its input.
+\item $\resred(v\mid\Comm)=0$, so the residue that remains is exactly
+  $\flostar(v)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)$\Leftrightarrow$(ii) is \Cref{def:propop}: $\Prop$ is the identity on
+the pair exactly when the second branch is taken, which is exactly when no
+step is committed; and a process of length zero has output equal to input.
+
+(ii)$\Rightarrow$(iii). If no record-increasing commitment within the
+separation of $v$ exists, then by \Cref{thm:residue-next} the residue
+available for such commitment is zero. The residue still standing is the
+part no commitment at this or any later stage removes, which by
+\Cref{def:split} and \Cref{thm:split-unique} is exactly $\flostar(v)$; hence
+$\resred(v\mid\Comm)=\res(v\mid\Comm)-\flostar(v)=0$.
+
+(iii)$\Rightarrow$(ii). If $\resred(v\mid\Comm)=0$ then
+$\res(v\mid\Comm)=\flostar(v)$, which by \Cref{def:intrinsic} is the
+eventual infimum of stagewise separation costs and so is not decreased by
+any commitment. By \Cref{thm:residue-decreases} a record-increasing
+commitment within the separation of $v$ would strictly decrease
+$\res(v\mid\Comm)$, a contradiction; hence no such commitment exists and
+$\Prop$ takes its second branch.
+\end{proof}
+
+\begin{corollary}[Terminus of propagation]
+\label{cor:terminus}
+Propagation on $v$ terminates exactly at the fixed point of $\Prop$, and the
+object standing there is the separation of $v$ of weight $\flostar(v)$.
+\end{corollary}
+
+\begin{corollary}[Instantaneity]
+\label{cor:instantaneous}
+A process whose output equals its input commits no step and hence has record
+increment zero; conversely a process with record increment zero has output
+equal to input. Equivalently: the identity process is the unique process of
+zero length, and it occurs exactly at a fixed point.
+\end{corollary}
+
+\begin{proof}
+Both directions are the equivalence (i)$\Leftrightarrow$(ii) of
+\Cref{thm:fixed} together with \Cref{thm:monotone}.
+\end{proof}
+
+\begin{theorem}[A resting entry is a fixed point, not a stipulation]
+\label{thm:resting-fixed}
+Define the \emph{resting entry} of an item $v$ to be the object at which
+propagation on $v$ terminates. Then the resting entry is
+$\cut(S^{*}(v))$ of weight $\flostar(v)$, and it is characterised
+intrinsically as the unique fixed point of $\Prop$ over $v$; no choice of a
+distinguished resting configuration is required to single it out.
+\end{theorem}
+
+\begin{proof}
+By \Cref{cor:terminates} propagation halts after finitely many
+record-increasing steps; by \Cref{thm:fixed} it halts precisely at a fixed
+point of $\Prop$; by \Cref{cor:terminus} the object there is the separation
+of weight $\flostar(v)$. Uniqueness: two fixed points over the same $v$ have
+$\resred=0$ by \Cref{thm:fixed}(iii), hence both have residue exactly
+$\flostar(v)$, and by \Cref{thm:split-unique} the decomposition realising
+this is unique. No stipulation enters, because $\Prop$ and $\flostar$ are
+defined from $\Gph$ and the expanding family alone.
+\end{proof}
+
+\begin{remark}[Reading]
+\label{rem:catalogue-read}
+\Cref{thm:resting-fixed} is the reason a catalogue of resting items is
+stable under refinement of the operations that produce its entries: an entry
+sits at a fixed point of propagation, and \Cref{sec:transverse} shows that
+refining one line of separation does not move $\flostar$. No theorem uses
+this reading.
+\end{remark}
+
+% =====================================================================
+\part{Sufficiency}
+% =====================================================================
+
+% =====================================================================
+\section{Sufficiency by mutual support}
+\label{sec:sufficiency}
+
+\Cref{sec:fixed} locates the terminus of propagation but says nothing about
+how the separation standing there is carried. We now show it is never
+carried by one contact, and determine the minimal family that carries it.
+
+\begin{definition}[Support family; mutual support]
+\label{def:support}
+A \emph{support family} for an item $v$ is a set
+$F\subseteq\cut(S^{*}(v))$ of contacts incident to the separation of $v$.
+The \emph{support graph} $H_F$ has the members of $F$ as vertices, with
+$f,f^{\prime}$ adjacent when they share an endpoint other than $\med$. The
+family is \emph{mutually supporting} if $H_F$ is connected and has at least
+one edge, and \emph{robust} if the deletion of any one of its vertices
+leaves a graph that is again mutually supporting.
+\end{definition}
+
+\begin{remark}[Why an edge is required]
+\label{rem:edge-required}
+Mutual support is a relation between members, so a family exhibits it only
+when some pair of members is related: a graph with no edge supports nothing,
+whatever its vertex count. This is the hypothesis used in
+\Cref{thm:no-single} and \Cref{thm:three}. Without it the one-vertex graph
+$K_1$ would count as supporting, and the minimal robust cardinality would be
+two rather than three.
+\end{remark}
+
+\begin{definition}[Independence of contacts]
+\label{def:independent}
+Two contacts $f,f^{\prime}\in\E$ are \emph{independent} in $\Gph$ if no
+weighted automorphism of $\Gph$ carries one to the other. A family is
+independent if its members are pairwise independent.
+\end{definition}
+
+\begin{remark}[What independence excludes]
+\label{rem:indep-read}
+\Cref{def:independent} is a structural condition, not a claim about
+provenance. Two contacts related by a symmetry of the graph present the same
+data to any automorphism-invariant rule (\Cref{thm:negation}) and so cannot
+be told apart by one; contacts not so related can. No theorem uses any
+reading beyond \Cref{def:independent}.
+\end{remark}
+
+\begin{theorem}[No single contact suffices]
+\label{thm:no-single}
+Let $v$ be an item whose separation is realised by a support family that is
+robust. Then $\abs{F}\ge 2$; and no single contact realises the separation
+of $v$ robustly.
+\end{theorem}
+
+\begin{proof}
+If $\abs{F}=1$ then $H_F$ is the one-vertex graph $K_1$, which has no edge
+and so is not mutually supporting by \Cref{def:support}; a fortiori it is
+not robust. Hence $\abs{F}\ge 2$ for any robust family.
+\end{proof}
+
+\begin{theorem}[Three is the minimal robust family]
+\label{thm:three}
+Let $F$ be a mutually supporting family for $v$. If $\abs{F}=2$ then $H_F$ is
+the path $P_2$ and the deletion of either vertex leaves a graph with no
+edge, hence not mutually supporting; if $\abs{F}=3$ and $H_F$ is the cycle
+$C_3$, then the deletion of any one vertex leaves $P_2$, which is mutually
+supporting. Hence the minimal cardinality of a robust mutually supporting
+family is three.
+\end{theorem}
+
+\begin{proof}
+For $\abs{F}=2$, mutual support forces the single edge between the two
+vertices, so $H_F=P_2$. Deleting either vertex leaves $K_1$, which has no
+edge and so is not mutually supporting (\Cref{def:support}); hence $P_2$ is
+not robust.
+
+For $\abs{F}=3$ with $H_F=C_3$, deleting any vertex leaves $P_2$, which is
+connected and has an edge, hence is mutually supporting; so $C_3$ is robust.
+Minimality follows from \Cref{thm:no-single} together with the case
+$\abs{F}=2$ just treated: no family of size one or two is robust, and a
+family of size three realising $C_3$ is.
+\end{proof}
+
+\begin{remark}[The bound is on cardinality, not on shape]
+\label{rem:three-shape}
+\Cref{thm:three} exhibits $C_3$ as a robust family of size three; it does
+not claim every three-member family is robust. The path $P_3$ has three
+members and is not robust, since deleting its centre leaves two isolated
+vertices. What is minimal is the cardinality at which robustness becomes
+available at all.
+\end{remark}
+
+\begin{corollary}[Sufficient separation]
+\label{cor:sufficient}
+The separation of an item at the fixed point of $\Prop$ is carried by a
+robust mutually supporting family of at least three independent contacts;
+its weight is $\flostar(v)$, and no proper subfamily of size at most two
+carries it robustly.
+\end{corollary}
+
+\begin{proof}
+Combine \Cref{cor:terminus}, \Cref{thm:no-single} and \Cref{thm:three}.
+\end{proof}
+
+\begin{remark}[The argument is connectivity, not testimony]
+\label{rem:three-structural}
+The number three in \Cref{thm:three} is obtained from the elementary fact
+that $C_3$ survives a vertex deletion and $P_2$ does not. No notion of
+agreement, authority, or revision is used, and the theorem is therefore a
+statement about the graph and not about anyone consulting it.
+\end{remark}
+
+% =====================================================================
+\section{Deepening is inert; widening saturates}
+\label{sec:transverse}
+
+An expanding family may grow in two ways. It may refine an existing line of
+separation, or it may adjoin a line independent of those present. We prove
+that the first leaves the intrinsic floor fixed and the second does not,
+until closure.
+
+\begin{definition}[Refining and adjoining expansions]
+\label{def:expansion-kinds}
+Let $\Gph_{k+1}\supsetneq\Gph_k$ be a stage of an expanding family. The
+expansion is \emph{refining} at $v$ if every adjoined edge incident to the
+separation of $v$ is carried onto an edge of $\Gph_k$ by some weighted
+automorphism of $\Gph_{k+1}$; it is \emph{adjoining} at $v$ if some adjoined
+edge incident to that separation is independent of every edge of $\Gph_k$ in
+the sense of \Cref{def:independent}. An expansion is \emph{medium-attaching}
+if every adjoined item is adjacent to $\med$.
+\end{definition}
+
+\begin{theorem}[Refining expansions leave the intrinsic floor fixed]
+\label{thm:deepening-inert}
+Let the expansion $\Gph_k\to\Gph_{k+1}$ be refining and medium-attaching at
+$v$. Then $\str_{\Gph_{k+1}}(v)=\str_{\Gph_k}(v)$, and consequently
+$\flostar(v)$ is unchanged.
+\end{theorem}
+
+\begin{proof}
+Let $S^{*}$ be a minimising side for $v$ in $\Gph_k$. Since the expansion is
+medium-attaching, every adjoined item is adjacent to $\med$; place all
+adjoined items on the medium side. The resulting cut in $\Gph_{k+1}$
+contains the edges of $\cut_{\Gph_k}(S^{*})$ together with any adjoined
+edges crossing from $S^{*}$. Since the expansion is refining at $v$, each
+such adjoined edge is the image under an automorphism of $\Gph_{k+1}$ of an
+edge already in $\Gph_k$; automorphisms preserve weights and carry cuts to
+cuts of equal weight, so no cut of weight less than
+$\str_{\Gph_k}(v)$ is created, giving
+$\str_{\Gph_{k+1}}(v)\ge\str_{\Gph_k}(v)$. Conversely placing the adjoined
+items on the medium side exhibits a cut of weight $\str_{\Gph_k}(v)$,
+giving the reverse inequality. Equality holds, and since the stagewise costs
+are unchanged so is their eventual infimum.
+\end{proof}
+
+\begin{remark}[Why medium-attaching is required]
+\label{rem:medium-attaching}
+Adjoining an edge to a graph can raise a minimum cut. \Cref{thm:deepening-inert}
+is stated for medium-attaching expansions precisely because these place the
+new material on the far side of the separation, where it cannot raise the
+cut. An expansion that is not medium-attaching may move $\flostar(v)$; by
+\Cref{thm:split-unique} such a move is a change of the item, not a
+sharpening of its identification.
+\end{remark}
+
+\begin{theorem}[Adjoining expansions raise support until closure]
+\label{thm:widening}
+Let $F_k$ be a maximal robust mutually supporting family for $v$ at stage
+$k$. An adjoining medium-attaching expansion either enlarges the support
+family, or its adjoined contact lies in the separation already realised by
+$F_k$. In the first case $\abs{F_{k+1}}>\abs{F_k}$; in the second the
+separation of $v$ is unchanged.
+\end{theorem}
+
+\begin{proof}
+Let $f$ be an adjoined contact incident to the separation of $v$ and
+independent of every edge of $\Gph_k$. If $f$ shares an endpoint other than
+$\med$ with a member of $F_k$, then $F_k\cup\{f\}$ has connected support
+graph by \Cref{def:support}, and it is robust because $H_{F_k}$ was and the
+adjunction of a vertex adjacent to a connected robust graph preserves
+robustness; hence $F_{k+1}\supseteq F_k\cup\{f\}$ is strictly larger. If $f$
+shares no such endpoint, it is not incident to the separation realised by
+$F_k$ except through $\med$, so committing it does not alter
+$\cut(S^{*}(v))$ and the separation is unchanged.
+\end{proof}
+
+\begin{definition}[Closure]
+\label{def:closure}
+An item $v$ is \emph{closed} at stage $k$ if every adjoining
+medium-attaching expansion leaves the separation of $v$ unchanged; that is,
+if every further independent contact resolves to the separation already
+realised.
+\end{definition}
+
+\begin{theorem}[Closure is the fixed point, reached transversally]
+\label{thm:closure-fixed}
+An item $v$ is closed at stage $k$ if and only if $(v,\Comm_k)$ is a fixed
+point of $\Prop$ with $\resred(v\mid\Comm_k)=0$. Moreover closure is not
+reached by refining expansions: by \Cref{thm:deepening-inert} these leave
+$\flostar(v)$ and hence the fixed point unchanged, whether or not $v$ is
+closed.
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) If $v$ is closed then no further independent contact alters
+its separation, so no record-increasing commitment within that separation
+remains available at any later stage; by \Cref{thm:residue-next} the
+available residue is zero and by \Cref{thm:fixed}(iii)
+$\resred(v\mid\Comm_k)=0$.
+
+($\Leftarrow$) If $\resred(v\mid\Comm_k)=0$ then by \Cref{thm:fixed} the
+residue standing is $\flostar(v)$, which by \Cref{def:intrinsic} is not
+decreased at any later stage. Hence no adjoining expansion alters the
+separation, and $v$ is closed by \Cref{def:closure}.
+
+The final clause is \Cref{thm:deepening-inert}.
+\end{proof}
+
+\begin{corollary}[Invariance under both indices]
+\label{cor:double-invariance}
+For a closed item $v$, the separation of weight $\flostar(v)$ is unchanged
+under refining expansion at any stage and unchanged under advance of the
+committed record. It is therefore invariant in both indices of the
+expanding family.
+\end{corollary}
+
+\begin{proof}
+Invariance under refining expansion is \Cref{thm:deepening-inert}.
+Invariance under advance of the record: by \Cref{thm:closure-fixed} the pair
+is a fixed point of $\Prop$, and by \Cref{thm:fixed}(ii) $\Prop$ commits no
+step there, so the record does not advance within the separation of $v$;
+commitments elsewhere adjoin edges outside $\cut(S^{*}(v))$ and by
+\Cref{def:residue} do not alter $\res(v)$.
+\end{proof}
+
+\begin{remark}[Reading]
+\label{rem:reproducibility}
+\Cref{cor:double-invariance} is the sense in which an operation terminating
+at a closed item returns the same object whenever it is performed. An
+operation terminating at an item that is not closed --- one whose support
+family is not yet robust, or whose separation is still altered by adjoining
+expansion --- carries no such guarantee. No theorem uses this reading.
+\end{remark}
+
+% =====================================================================
+\part{The Trace}
+% =====================================================================
+
+% =====================================================================
+\section{The visit vector}
+\label{sec:visit}
+
+The committed record $\rec$ is a scalar. A trace carries a finer invariant,
+which distinguishes traversals that $\rec$ cannot.
+
+\begin{definition}[Visit vector]
+\label{def:visit}
+Let $\Tr$ be a trace with vertex sequence $(v_0,\dots,v_n)$ in a contact
+graph with item set $\V$. Its \emph{visit vector} is
+$\cvec(\Tr)\in\N^{\V}$ with
+\[
+\cvec(\Tr)_u \;=\; \abs{\{\,i\in\{0,\dots,n\} : v_i=u\,\}},
+\]
+the number of times $\Tr$ occupies $u$. We write $\cvec\le\cvec^{\prime}$
+for componentwise order and $\norm{\cvec}_1=\sum_u \cvec_u$.
+\end{definition}
+
+\begin{theorem}[Componentwise monotonicity]
+\label{thm:visit-monotone}
+If $\Tr^{\prime}$ extends $\Tr$ then $\cvec(\Tr)\le\cvec(\Tr^{\prime})$
+componentwise, and $\norm{\cvec(\Tr^{\prime})}_1=\norm{\cvec(\Tr)}_1+m$
+where $m$ is the number of steps added. No extension decreases any
+component.
+\end{theorem}
+
+\begin{proof}
+Extending a walk appends vertices to its sequence and removes none, so each
+counting set in \Cref{def:visit} grows or is unchanged; the total grows by
+exactly the number of appended positions.
+\end{proof}
+
+\begin{theorem}[The visit vector refines the record]
+\label{thm:visit-refines}
+The record is a function of the walk determined by $\cvec$ only up to the
+following: $\norm{\cvec(\Tr)}_1 = n+1$ where $n$ is the length of $\Tr$, and
+$\rec(\Tr)\le n$ with equality if and only if $\Tr$ is simple. There exist
+traces with equal records and distinct visit vectors; hence $\cvec$ is a
+strictly finer invariant than $\rec$.
+\end{theorem}
+
+\begin{proof}
+The identity $\norm{\cvec}_1=n+1$ counts positions in the vertex sequence.
+The inequality $\rec\le n$ holds because $\Comm$ is the set of edges used
+along $n$ steps, with equality exactly when no edge repeats
+(\Cref{def:trace}). For strictness of refinement, take a graph containing
+two distinct edges $\{a,b\}$ and $\{a,c\}$ with $b\neq c$. The traces
+$(a,\{a,b\},b)$ and $(a,\{a,c\},c)$ each have record $1$ but visit vectors
+differing at $b$ and $c$.
+\end{proof}
+
+\begin{definition}[Visit distance]
+\label{def:visit-distance}
+For traces $\Tr,\Tr^{\prime}$ the \emph{visit distance} is
+$d(\Tr,\Tr^{\prime})=\norm{\cvec(\Tr)-\cvec(\Tr^{\prime})}_1$.
+\end{definition}
+
+\begin{theorem}[Recurrence has positive visit distance]
+\label{thm:recurrence}
+Let $\Tr$ be a trace with $v_i=v_j$ for some $i<j$, so that the walk returns
+to a previously occupied item. Let $\Tr_i$ and $\Tr_j$ denote the initial
+segments of length $i$ and $j$. Then $d(\Tr_i,\Tr_j)=j-i>0$; in particular
+$\cvec(\Tr_j)\neq\cvec(\Tr_i)$, and the two segments are distinct as traces
+even though they terminate at the same item.
+\end{theorem}
+
+\begin{proof}
+By \Cref{thm:visit-monotone}, $\cvec(\Tr_i)\le\cvec(\Tr_j)$ componentwise,
+so the difference is non-negative in each coordinate and its $\ell^1$ norm
+is the difference of totals, namely $(j+1)-(i+1)=j-i$, which is positive
+since $i<j$. Two traces with distinct visit vectors are distinct.
+\end{proof}
+
+\begin{corollary}[Resemblance is not identity]
+\label{cor:resemblance}
+A trace that returns to an item it has already occupied is not thereby
+returned to a prior state: the terminal item agrees while the visit vector
+differs by \Cref{thm:recurrence}. No traversal restores an earlier visit
+vector.
+\end{corollary}
+
+\begin{proof}
+The second clause follows from \Cref{thm:visit-monotone}: components never
+decrease, so a strictly smaller vector is never reached again.
+\end{proof}
+
+\begin{construction}[Unrolling a cyclic structure]
+\label{con:unroll}
+Let $\Gph$ be a finite contact graph, possibly containing cycles, and fix a
+root $r$. The \emph{unrolling} of $\Gph$ at $r$ is the tree $T(\Gph,r)$
+whose vertices are the finite walks from $r$ in $\Gph$, with an edge from
+the walk $\omega$ to the walk $\omega e$ for each edge $e$ extendable at the
+terminus of $\omega$. Each vertex of $T(\Gph,r)$ carries the terminus of its
+walk as a label.
+\end{construction}
+
+\begin{theorem}[Unrolling]
+\label{thm:unroll}
+For any finite contact graph $\Gph$ and root $r$: (i) $T(\Gph,r)$ is a tree;
+(ii) $T(\Gph,r)$ is infinite if and only if some cycle of $\Gph$ is
+reachable from $r$; (iii) distinct vertices of $T(\Gph,r)$ may carry the
+same label, and the number of vertices carrying label $u$ among walks of
+length at most $n$ equals the number of walks of length at most $n$ from $r$
+terminating at $u$.
+\end{theorem}
+
+\begin{proof}
+(i) Each walk $\omega e$ has the unique parent $\omega$, and the root $r$ is
+the unique walk of length zero; a structure in which every non-root vertex
+has exactly one parent and every vertex is reachable from the root is a
+tree.
+
+(ii) If no cycle is reachable, walks from $r$ cannot repeat a vertex and so
+have length at most $\abs{\V}-1$, giving finitely many; if a cycle is
+reachable, traversing it repeatedly yields walks of every length, so
+$T(\Gph,r)$ is infinite.
+
+(iii) Labels are termini of walks, and two distinct walks may share a
+terminus; the counting statement is the definition of the vertex set
+restricted to bounded length.
+\end{proof}
+
+\begin{corollary}[A finite structure has an unbounded monotone trace]
+\label{cor:finite-unbounded}
+A finite contact graph with a reachable cycle admits traces of arbitrary
+length whose visit vectors are strictly increasing in $\ell^1$ norm, while
+the graph itself acquires no new items. The growth is in the trace, not in
+the structure.
+\end{corollary}
+
+\begin{proof}
+Immediate from \Cref{thm:unroll}(ii) and \Cref{thm:visit-monotone}.
+\end{proof}
+
+\begin{remark}[Reading]
+\label{rem:unroll-read}
+\Cref{cor:finite-unbounded} is the precise sense in which a bounded
+structure supports an unbounded record: the structure is traversed, and each
+traversal of a previously visited item is a new vertex of the unrolling with
+its own identity (\Cref{thm:unroll}(iii)) rather than a return to an old
+one (\Cref{cor:resemblance}). No theorem uses this reading.
+\end{remark}
+
+% =====================================================================
+\section{Hoisting, reference, and the traversal witness}
+\label{sec:hoist}
+
+A recursion that respects levels strictly has only two operations: descend,
+carrying context downward, and ascend, returning a synthesis. We add the two
+operations it lacks, and prove the constraints under which they are well
+defined.
+
+\begin{definition}[Descent and ascent]
+\label{def:descend}
+Let $T$ be a tree with root $r$. A \emph{descent} at a vertex $x$ with
+context $\gamma$ assigns to each child $y$ of $x$ a context $\gamma_y$
+computed from $\gamma$ and the label of $x$. An \emph{ascent} at $x$ returns
+from the children a value computed from their returned values and the label
+of $x$. A \emph{transduction} is a pair of such assignments applied at every
+vertex.
+\end{definition}
+
+\begin{definition}[Handle; witnessed placement]
+\label{def:handle}
+A \emph{handle} at a vertex $x$ of a trace is the initial segment of the
+trace terminating at $x$. A placement of an object $o$ in the output is
+\emph{witnessed} if it is accompanied by a handle, and the handle is
+\emph{valid} at $x$ if it is an initial segment of the trace terminating at
+$x$.
+\end{definition}
+
+\begin{theorem}[No fabricated placement]
+\label{thm:witness}
+Every witnessed placement in the output of a transduction corresponds to an
+actual traversal of the input, and: (i) a handle cannot be produced without
+performing the traversal it records; (ii) a handle valid at $x$ is not valid
+at a vertex $x^{\prime}$ that is not on the trace through $x$; (iii) a
+handle does not remain valid after the trace has been extended past $x$ to a
+vertex off the path to $x$.
+\end{theorem}
+
+\begin{proof}
+(i) By \Cref{def:handle} a handle at $x$ \emph{is} the initial segment of
+the trace terminating at $x$; to exhibit one is to exhibit that segment,
+which by \Cref{def:trace} is the record of steps actually taken. There is no
+other object of that type to exhibit.
+
+(ii) Suppose a handle $h$ valid at $x$ were valid at $x^{\prime}$ not on the
+trace through $x$. Then $h$ is an initial segment terminating at both $x$
+and $x^{\prime}$, so $x=x^{\prime}$ since a walk has a unique terminus,
+contradicting the hypothesis.
+
+(iii) An extension past $x$ to a vertex $z$ off the path to $x$ has an
+initial segment terminating at $z$ which differs from $h$; by
+\Cref{thm:visit-monotone} its visit vector strictly dominates that of $h$ in
+$\ell^1$, so the two are distinct traces and $h$ is not the handle at $z$.
+\end{proof}
+
+\begin{corollary}[The witness law is record monotonicity]
+\label{cor:witness-is-monotone}
+Clauses (i)--(iii) of \Cref{thm:witness} are consequences of
+\Cref{thm:monotone} and \Cref{thm:visit-monotone} alone: they assert that a
+placement cannot be produced without a record increment, and that a record
+cannot be transferred to a trace with a different visit vector.
+\end{corollary}
+
+\begin{proof}
+Inspection of the proof of \Cref{thm:witness}: (i) uses only that the handle
+is the accumulated record; (ii) and (iii) use only that visit vectors are
+monotone and that distinct vectors distinguish traces.
+\end{proof}
+
+\begin{definition}[Hoist; reference]
+\label{def:hoist}
+A \emph{hoist} at a vertex $x$ is the placement of an object into the output
+at the root $r$ rather than at $x$, witnessed by the handle at $x$. A
+\emph{reference} at $x$ is the return, in place of content, of an address
+naming a vertex of the output.
+\end{definition}
+
+\begin{theorem}[Hoisting is not level-respecting]
+\label{thm:hoist-nonlocal}
+A hoist at $x\neq r$ places an object at a vertex that is not $x$ and not a
+child of $x$; hence it is not expressible as a composite of descents and
+ascents in the sense of \Cref{def:descend}, each of which relates only a
+vertex and its children.
+\end{theorem}
+
+\begin{proof}
+Descents relate $x$ to its children and ascents relate the children to $x$;
+any composite of these relates $x$ only to vertices on paths through $x$
+consisting of parent--child steps, and along such a composite an object
+placed at the root must pass through every intermediate ancestor. A hoist by
+\Cref{def:hoist} places the object at $r$ without such passage, so it is not
+such a composite.
+\end{proof}
+
+\begin{theorem}[Hoisting completes before resolution]
+\label{thm:hoist-before-resolve}
+Let a transduction perform hoists and then resolve references. If a
+reference at $x$ names a vertex placed by a hoist, then resolution succeeds
+if and only if every hoist has completed before resolution begins. In
+particular a reference to a not-yet-hoisted vertex has no valid target, and
+the order (hoist, then resolve) is forced.
+\end{theorem}
+
+\begin{proof}
+A reference names a vertex of the output (\Cref{def:hoist}). If the named
+vertex has not yet been placed, the output contains no such vertex and the
+naming has no target, so resolution fails. If every hoist has completed, the
+output contains all hoisted vertices, so a reference naming one has a
+target and resolution succeeds. Hence success is equivalent to the stated
+order. That the order is forced follows because reversing it produces the
+failing case whenever a reference names a hoisted vertex.
+\end{proof}
+
+\begin{corollary}[Two phases]
+\label{cor:two-phase}
+A transduction admitting both hoists and references is necessarily
+two-phase: an accumulation phase in which placements are committed, followed
+by a resolution phase in which references are replaced by their targets. No
+single-phase order realises both operations.
+\end{corollary}
+
+\begin{proof}
+By \Cref{thm:hoist-before-resolve} resolution must follow every hoist; by
+\Cref{def:hoist} hoists are placements, hence commitments; so all
+commitments precede all resolutions, which is the stated separation. A
+single phase interleaving them admits a reference resolved before the hoist
+naming its target, which fails by \Cref{thm:hoist-before-resolve}.
+\end{proof}
+
+\begin{remark}[Reading]
+\label{rem:hoist-read}
+\Cref{cor:two-phase} says that an operation which commits globally from a
+local position must be settled before anything reads it. The constraint is
+not a scheduling convenience: by \Cref{thm:hoist-before-resolve} the
+alternative order has no target to resolve. No theorem uses this reading.
+\end{remark}
+
+% =====================================================================
+\section{Numerical verification}
+\label{sec:numerical}
+% =====================================================================
+
+Every result above is a statement about finite weighted graphs and finite
+walks on them, and is therefore checkable by direct computation. We report a
+randomized sweep and three figure panels. The model realises the paper's
+definitions literally: a contact graph is a \texttt{networkx} graph with a
+medium vertex adjacent to every item and all weights at least $\flo$;
+$\str(v)$ is the exact minimum $v$--$\med$ cut computed by maximum flow; a
+trace is a walk together with the set of edges committed along it; and the
+two expansion kinds of \Cref{def:expansion-kinds} are constructed so that
+the refining one adjoins a weighted-automorphic twin and the adjoining one
+adjoins a contact of a weight no automorphism can match.
+
+\paragraph{Sweep.} Ten validators, one per theorem-group, were run on $300$
+randomized contact graphs ($4$--$11$ items, contact probability $0.25$--$0.6$,
+floor $\flo\in\{0.5,1,1.5\}$), giving $205{,}536$ individual checks. All
+$205{,}536$ passed. Biconditionals are checked in both directions, and
+minimality claims are checked by exhibiting the sub-minimal cases as
+failures rather than by assertion.
+
+\paragraph{A note on the solver.} \texttt{networkx.minimum\_cut} returns a
+flow value together with a partition recovered from the residual graph; on a
+small fraction of weighted instances (one item among the $300$ instances
+here) the two disagree in the last bits of floating point, the partition
+carrying marginally more weight than the reported value. We therefore define
+$\str(v)$ as the weight of the returned cut \emph{edge set}, so that cut and
+value are consistent by construction, and record the disagreement rate as a
+diagnostic. The minimum itself is unaffected; only the two ways of reporting
+it are reconciled.
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/panel_1.png}
+    \caption{\textbf{The floor, and residue as the driver of propagation.}
+    (\textbf{A})~Three-dimensional scatter of $400$ random contact graphs in
+    (number of items, separation cost $\str(v)$, minimum-cut size), coloured
+    by $\str(v)$ (viridis), with the floor plane drawn in red at the smallest
+    $\flo$ used. Every point lies on or above the plane: no item is separated
+    from the medium for less than $\flo$ (\Cref{thm:floor}), and the minimum
+    cut is never empty (\Cref{cor:nosharp}).
+    (\textbf{B})~Survival curve of the ratio $\str(v)/\flo$ across the same
+    graphs. The fraction at or above $1$ (red dashed) is exactly unity: no
+    separation falls below the floor in any instance.
+    (\textbf{C})~Residue descent. Each faint curve is one run of the
+    propagation operator $\Prop$ on one item, with the residue
+    $\res(v\mid\Comm)$ normalised by its initial value $\str(v)$ and the step
+    index normalised to $[0,1]$. Every curve is strictly decreasing and every
+    curve terminates at zero (red dashed): a record-increasing commitment
+    exists exactly while residue remains (\Cref{thm:residue-next}) and each
+    such commitment removes the weight of its edge, hence at least $\flo$
+    (\Cref{thm:residue-decreases}).
+    (\textbf{D})~Committed steps against the bound
+    $\lceil \str(v)/\flo\rceil$ of \Cref{cor:terminates}, log--log, jittered.
+    All $400$ points lie strictly below the diagonal (red dashed): every
+    propagation terminated, and did so within the predicted number of steps.}
+    \label{fig:panel1}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/panel_2.png}
+    \caption{\textbf{Sufficiency at three, and the asymmetry between refining
+    and adjoining expansion.}
+    (\textbf{A})~Exhaustive census of robustness over all graphs on $k$
+    vertices, $k=1,\dots,6$, taken from the graph atlas (grey: all graphs;
+    green: robust ones; log scale). The counts are
+    $0/1$, $0/2$, $1/4$, $3/11$, $10/34$, $56/156$. No graph on one or two
+    vertices is robust and exactly one on three vertices is --- the triangle
+    --- so the minimal cardinality at which robustness becomes available is
+    three (\Cref{thm:no-single}, \Cref{thm:three}); the red line marks that
+    threshold.
+    (\textbf{B})~Stagewise separation cost $\str(v,\Gph_k)$ normalised by its
+    stage-zero value, along $80$ refining families (blue) and $80$ adjoining
+    families (orange), eight stages each; heavy lines are the means. The
+    refining mean is $1.000000$ at every one of the nine stages --- refining
+    medium-attaching expansion leaves the cost exactly fixed
+    (\Cref{thm:deepening-inert}) --- while the adjoining mean rises
+    monotonically to $2.27$ (\Cref{thm:widening}).
+    (\textbf{C})~The same two families in three dimensions, one curve per
+    instance, showing that the refining sheet is flat across every instance
+    rather than flat only on average.
+    (\textbf{D})~Realised support families of $2446$ items, by size, split
+    into robust (green) and not (grey). No robust family has fewer than three
+    members; families of three or more may or may not be robust, since
+    robustness is a property of the support graph's shape and not of its size
+    alone (\Cref{rem:three-shape}).}
+    \label{fig:panel2}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/panel_3.png}
+    \caption{\textbf{The trace: record, visit vector, recurrence, unrolling.}
+    (\textbf{A})~Committed record $\rec$ against walk length $n$ for $300$
+    random walks of varying length, jittered. Every point lies on or below
+    the diagonal (red dashed), and the points \emph{on} it are exactly the
+    $23$ walks that repeated no edge (green): $\rec\le n$ with equality if
+    and only if the trace is simple (\Cref{thm:visit-refines}).
+    (\textbf{B})~At each of the $3052$ recurrences observed --- a walk
+    returning to an item it had already occupied --- the visit distance
+    $\norm{\cvec_j-\cvec_i}_1$ between the two initial segments plotted
+    against the step gap $j-i$. Every point lies exactly on the diagonal and
+    no point lies at zero: a returning walk agrees with the earlier one in
+    its terminus and differs in its visit vector, so resemblance is never
+    identity (\Cref{thm:recurrence}, \Cref{cor:resemblance}).
+    (\textbf{C})~Per-item visit counts along three walks, as (step, item,
+    count) coloured by count. The surface only ever rises: components of the
+    visit vector are monotone and never decrease
+    (\Cref{thm:visit-monotone}).
+    (\textbf{D})~Node count of the unrolling against unrolling depth (log
+    scale) for $30$ finite contact graphs, coloured by the cycle rank
+    $m-n+1$ of the graph unrolled. Growth is exponential in depth and ordered
+    by cycle rank, while the graph itself gains no items: a finite structure
+    supports an unbounded monotone trace, the growth being in the traversal
+    and not in the structure (\Cref{thm:unroll},
+    \Cref{cor:finite-unbounded}). At depth five the unrollings range from
+    $26$ to $3019$ nodes, and a single item is carried by as many as $103$
+    distinct nodes of the tree.}
+    \label{fig:panel3}
+\end{figure*}
+
+% =====================================================================
+\part{Consequences}
+% =====================================================================
+
+% =====================================================================
+\section{Succession without transmission}
+\label{sec:succession}
+
+We collect what the preceding parts imply about the relation between
+successive commitments, and record precisely which familiar constructions
+are available in this setting and which are not.
+
+\begin{theorem}[Succession by foreclosure]
+\label{thm:foreclosure}
+Let $\Tr$ be a trace and $e_{i+1}$ its $(i+1)$-st step. Then $e_{i+1}$ is
+available if and only if $\res>0$ after step $i$ (\Cref{thm:residue-next}),
+and the set of available next steps is determined by the committed set
+$\Comm_i$ together with $\Gph$. In particular the availability of $e_{i+1}$
+is fixed by what has been committed and not by any property transferred
+along $e_i$.
+\end{theorem}
+
+\begin{proof}
+\Cref{thm:residue-next} gives the biconditional. For the second clause,
+$\res(v\mid\Comm_i)$ depends by \Cref{def:residue} only on
+$\cut(S^{*}(v))$ and $\Comm_i$, both of which are determined by $\Gph$ and
+the accumulated set; the identity of the last step $e_i$ enters only through
+its membership in $\Comm_i$.
+\end{proof}
+
+\begin{corollary}[Direction without an added postulate]
+\label{cor:direction}
+The relation ``$e_{i+1}$ is available after $e_i$'' is antisymmetric on
+record-increasing steps: if committing $e$ makes $f$ available and
+committing $f$ makes $e$ available, then $e=f$.
+\end{corollary}
+
+\begin{proof}
+Suppose $e\neq f$ and each makes the other available. Availability of $f$
+after $e$ requires $f\notin\Comm\cup\{e\}$, and availability of $e$ after
+$f$ requires $e\notin\Comm\cup\{f\}$. Committing $e$ then $f$ yields
+$\Comm\cup\{e,f\}$ with record $\rec+2$; by \Cref{thm:monotone} no operation
+returns to $\Comm$, so the second availability is never realised from the
+first state. Hence $e=f$.
+\end{proof}
+
+\begin{remark}[No further asymmetry is imposed]
+\label{rem:no-arrow-postulate}
+\Cref{cor:direction} is obtained from \Cref{thm:monotone} alone. Nothing in
+this paper adds an orientation to the graph, and the edges of
+\Cref{def:graph} are undirected throughout: the asymmetry is a property of
+accumulation, not of the edges.
+\end{remark}
+
+\subsection{Constructions that are and are not available}
+
+\begin{proposition}[Deletion of a committed step is not defined]
+\label{prop:no-deletion}
+There is no operation on traces that removes a committed edge and returns a
+trace of the original graph with a smaller record.
+\end{proposition}
+
+\begin{proof}
+\Cref{thm:monotone}, final clause.
+\end{proof}
+
+\begin{proposition}[An item is not separable from its complement]
+\label{prop:no-excision}
+Let $U$ be an item set determined as in \Cref{thm:negation}. There is no
+determination of $U$ that leaves $\co U$ fixed while removing $U$, since
+$\co U$ is defined as $\V\setminus U$ and its specification therefore
+changes with $U$.
+\end{proposition}
+\begin{proof}
+By \Cref{thm:negation} the determination of $U$ is by complementation, and
+complementation is taken with respect to $\V$. Removing $U$ from $\V$
+replaces the ambient set by $\V\setminus U$, with respect to which the
+complement of $U$ is empty. Hence $\co U$ does not survive the removal
+unchanged.
+\end{proof}
+
+\begin{proposition}[Common support is not a relation between the supported]
+\label{prop:common-support}
+Let $a,b$ be items each adjacent to an item $c$, with no edge $\{a,b\}$.
+Then no cut separating $a$ from $\med$ contains an edge incident to $b$
+other than through $c$ or $\med$, and the covariation of the separation
+costs of $a$ and $b$ under expansions at $c$ is a property of $c$.
+\end{proposition}
+
+\begin{proof}
+Absent $\{a,b\}$, the only paths from $a$ to $b$ pass through $c$ or $\med$;
+so the edges available to a minimum $a$--$\med$ cut that also touch $b$ are
+those incident to $c$ or $\med$. An expansion at $c$ alters cuts through $c$
+and hence may alter both costs; the alteration is computed from $c$ and its
+incident weights.
+\end{proof}
+
+\begin{remark}[What the three propositions rule out]
+\label{rem:ruled-out}
+\Cref{prop:no-deletion} rules out an operation returning a trace to an
+earlier record. \Cref{prop:no-excision} rules out varying an item while
+holding its complement fixed. \Cref{prop:common-support} locates covariation
+of two separations in the item they share rather than in a relation between
+them. Each is a statement about finite weighted graphs and walks on them;
+no theorem below depends on any further reading.
+\end{remark}
+
+% =====================================================================
+\section{Scope}
+\label{sec:scope}
+
+\subsection{What is claimed}
+
+The results are theorems about finite weighted graphs and finite walks on
+them. Specifically: that residue as defined in \Cref{def:residue} is
+positive exactly when a record-increasing commitment remains
+(\Cref{thm:residue-next}); that it splits uniquely into a consumed and an
+invariant part (\Cref{thm:split-unique}); that propagation halts exactly at
+a fixed point of \Cref{def:propop}, which is exactly the identity process
+(\Cref{thm:fixed}); that the object standing there is intrinsically
+characterised and requires no stipulated resting configuration
+(\Cref{thm:resting-fixed}); that its separation is carried by a robust
+mutually supporting family of minimal size three (\Cref{thm:three}); that
+refining expansions leave the intrinsic floor fixed while adjoining ones
+raise support until closure (\Cref{thm:deepening-inert},
+\Cref{thm:widening}, \Cref{thm:closure-fixed}); that traces carry a visit
+vector strictly finer than the record, monotone componentwise, giving
+recurrence positive distance (\Cref{thm:visit-refines},
+\Cref{thm:recurrence}); and that hoisting is not level-respecting and must
+complete before resolution (\Cref{thm:hoist-nonlocal},
+\Cref{thm:hoist-before-resolve}).
+
+\Cref{sec:numerical} reports a randomized verification of all of these on
+$300$ concrete contact graphs, $205{,}536$ checks, no failures.
+
+\subsection{What is not claimed}
+
+We do not claim that the intrinsic floor of \Cref{def:intrinsic} exists for
+items not present in every stage of the expanding family; the limit is taken
+over stages containing the item, and nothing is asserted about stages that
+do not.
+
+We do not claim that every expansion leaves $\flostar$ fixed.
+\Cref{thm:deepening-inert} is stated for refining medium-attaching
+expansions, and \Cref{rem:medium-attaching} records that expansions failing
+either hypothesis may move the intrinsic floor. Such a move is a change of
+the item under \Cref{thm:split-unique}, and we do not treat the question of
+when two stages should be said to contain the same item.
+
+We do not claim that the number three in \Cref{thm:three} is the size of any
+family occurring in a particular application; the theorem gives the minimal
+cardinality of a robust mutually supporting family, and a given separation
+may be carried by more.
+
+We do not claim that \Cref{def:independent} is the only reasonable notion of
+independence. It is the one under which
+\Cref{thm:deepening-inert} and \Cref{thm:widening} are both provable, and we
+have not investigated alternatives.
+
+We do not derive a rate: nothing here says how many stages are required for
+an item to close, only that closure coincides with the fixed point
+(\Cref{thm:closure-fixed}).
+
+\subsection{Relation to existing work}
+
+The floor derivation of \Cref{thm:floor} is a statement about minimum cuts
+in the sense of \citet{fordfulkerson1956} and \citet{mengertheorem}, and the
+computability remarks throughout rely on standard maximum-flow algorithms
+\citep{goldberg1988new,ahuja1993network}. The unrolling of
+\Cref{con:unroll} is the standard universal cover construction of a graph
+read as a tree of walks. The monotone-accumulation results of
+\Cref{sec:trace} are elementary and are included because later sections use
+their exact form. We are not aware of a treatment in which the terminus of a
+separating process is characterised as a fixed point of the operator that
+performs it, and this together with \Cref{thm:three} and
+\Cref{thm:deepening-inert} is what we take to be new.
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+One mechanism has carried the paper. A separation leaves a remainder; the
+remainder is what makes a further separation possible; and a process is the
+consumption of that remainder. Everything else follows by taking the
+mechanism seriously.
+
+Taken seriously, it says first that a process cannot run past the point at
+which its reducible remainder is exhausted, and that this point is not an
+abandonment but a fixed point of the operator that performs the process ---
+the unique place where the operation is the identity and its output equals
+its input (\Cref{thm:fixed}). An entry of a catalogue of resting items sits
+there, and sits there intrinsically (\Cref{thm:resting-fixed}).
+
+It says second that the separation standing at that point is never carried
+by one contact. It is carried by a family that survives the loss of any of
+its members, and the smallest such family has three members because a
+triangle survives a deletion that a path does not (\Cref{thm:three}). This
+makes sufficiency transverse: refining one line of separation is inert on
+the intrinsic floor (\Cref{thm:deepening-inert}), while adjoining
+independent lines raises support until closure, after which further lines
+resolve to a separation already reached (\Cref{thm:closure-fixed}). The
+resulting invariance holds in both indices of the expanding family
+(\Cref{cor:double-invariance}).
+
+It says third that the record of what has been committed admits no
+decrement, and that the finer invariant of a trace --- its visit vector ---
+gives recurrence a positive distance, so that a walk returning to an item it
+has occupied is not returned to an earlier state (\Cref{thm:recurrence}).
+A finite structure with a reachable cycle therefore supports an unbounded
+monotone trace, the growth being in the traversal and not in the structure
+(\Cref{cor:finite-unbounded}).
+
+And it says finally that an operation placing something globally from a
+local position must be settled before anything reads it
+(\Cref{cor:two-phase}), and that nothing appears in an output which was not
+witnessed by an actual traversal of the input (\Cref{thm:witness}) --- which
+is, by \Cref{cor:witness-is-monotone}, the monotonicity of the record again,
+in a third costume.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

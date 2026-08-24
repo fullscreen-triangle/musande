@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Unfolding</title>
+  <style>
+    :root {
+      --void: #03030a;
+      --void-light: #0a0a14;
+      --glow: #e8e4d9;
+      --dim: #2a2a3a;
+      --cyan: #4a9ead;
+      --cyan-bright: #7ed4e6;
+      --cyan-dim: #2a5a6a;
+      --violet: #9a7bc4;
+      --violet-bright: #c4a7e7;
+      --amber: #d4a574;
+      --amber-bright: #ffe4b8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--void);
+      color: var(--glow);
+      font-family: var(--mono);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 0.6rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, #0a0a12, var(--void));
+      border-bottom: 1px solid rgba(74, 158, 173, 0.15);
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+    }
+
+    .title {
+      font-size: 0.85rem;
+      letter-spacing: 0.35em;
+      color: var(--glow);
+      font-weight: 300;
+    }
+
+    .subtitle {
+      font-size: 0.45rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 0.5rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.7rem;
+      background: transparent;
+      border: 1px solid var(--dim);
+      color: var(--glow);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 3px;
+    }
+
+    .btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan-bright);
+      box-shadow: 0 0 15px rgba(74, 158, 173, 0.2);
+    }
+
+    .btn.amber:hover {
+      border-color: var(--amber);
+      color: var(--amber-bright);
+      box-shadow: 0 0 15px rgba(212, 165, 116, 0.2);
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .panel-header {
+      padding: 0.65rem 1rem;
+      background: rgba(10, 10, 20, 0.8);
+      border-bottom: 1px solid rgba(74, 158, 173, 0.1);
+    }
+
+    .panel:first-child {
+      border-right: 1px solid rgba(74, 158, 173, 0.15);
+    }
+
+    .panel:first-child .panel-header {
+      border-bottom-color: rgba(74, 158, 173, 0.15);
+    }
+
+    .panel:last-child .panel-header {
+      border-bottom-color: rgba(212, 165, 116, 0.15);
+    }
+
+    .panel-title {
+      font-size: 0.5rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .panel:last-child .panel-title {
+      color: var(--amber);
+    }
+
+    .panel-sub {
+      font-size: 0.4rem;
+      letter-spacing: 0.15em;
+      color: var(--dim);
+      margin-top: 0.15rem;
+    }
+
+    .canvas-wrap {
+      flex: 1;
+      position: relative;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stats-bar {
+      padding: 0.5rem 1rem;
+      background: rgba(10, 10, 20, 0.9);
+      border-top: 1px solid rgba(212, 165, 116, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.45rem;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+    }
+
+    .stats-bar span {
+      color: var(--glow);
+    }
+
+    .config-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 3, 10, 0.9);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .config-overlay.visible { display: flex; }
+
+    .config-box {
+      background: var(--void-light);
+      border: 1px solid var(--dim);
+      border-radius: 6px;
+      padding: 1.5rem;
+      min-width: 260px;
+    }
+
+    .config-title {
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+    }
+
+    .config-row {
+      margin-bottom: 0.8rem;
+    }
+
+    .config-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.45rem;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      margin-bottom: 0.25rem;
+    }
+
+    .config-row label span:last-child {
+      color: var(--glow);
+    }
+
+    .config-row input[type="range"] {
+      width: 100%;
+      -webkit-appearance: none;
+      background: var(--void);
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    .config-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      background: var(--cyan);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .config-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .config-actions .btn { flex: 1; }
+
+    .hint {
+      position: absolute;
+      bottom: 0.6rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.4rem;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="title">THE UNFOLDING</div>
+      <div class="subtitle">Program · Trace · Self-reference</div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="btnConfig">Config</button>
+      <button class="btn amber" id="btnNew">New</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="panel" id="programPanel">
+      <div class="panel-header">
+        <div class="panel-title">Program</div>
+        <div class="panel-sub">The structure · Finite · Self-referencing</div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="programCanvas"></canvas>
+      </div>
+    </div>
+
+    <div class="panel" id="explorationPanel">
+      <div class="panel-header">
+        <div class="panel-title">Trace</div>
+        <div class="panel-sub">The unfolding · Growing · Your path</div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="exploreCanvas"></canvas>
+        <div class="hint">Click to explore · Drag to pan · Scroll to zoom</div>
+      </div>
+      <div class="stats-bar">
+        Explored <span id="statExplored">1</span> · 
+        Depth <span id="statDepth">0</span> ·
+        Copies <span id="statCopies">0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="config-overlay" id="configOverlay">
+    <div class="config-box">
+      <div class="config-title">Configuration</div>
+      <div class="config-row">
+        <label><span>Depth</span><span id="vDepth">3</span></label>
+        <input type="range" id="cDepth" min="2" max="5" value="3">
+      </div>
+      <div class="config-row">
+        <label><span>Branching</span><span id="vBranch">3</span></label>
+        <input type="range" id="cBranch" min="2" max="4" value="3">
+      </div>
+      <div class="config-row">
+        <label><span>Portals</span><span id="vPortal">40%</span></label>
+        <input type="range" id="cPortal" min="0" max="70" value="40">
+      </div>
+      <div class="config-actions">
+        <button class="btn" id="btnCancel">Cancel</button>
+        <button class="btn amber" id="btnApply">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ========== CONFIG ==========
+      const cfg = { depth: 3, branch: 3, portal: 0.4 };
+
+      // ========== COLORS ==========
+      const C = {
+        void: '#03030a',
+        voidLight: '#0a0a14',
+        cyan: '#4a9ead',
+        cyanBright: '#7ed4e6',
+        cyanDim: '#2a5a6a',
+        violet: '#9a7bc4',
+        violetBright: '#c4a7e7',
+        amber: '#d4a574',
+        amberBright: '#ffe4b8',
+        dim: '#2a2a3a',
+        glow: '#e8e4d9'
+      };
+
+      // ========== STATE ==========
+      let seed = { nodes: new Map(), root: null };
+      let expl = { nodes: new Map(), root: null, copies: 0 };
+      let selected = null;
+      let hovered = null;
+      let hoveredSeed = null;
+      let highlightSeed = null;
+      let time = 0;
+
+      // Camera
+      let cam = { x: 0, y: 0, z: 1 };
+      let drag = null;
+
+      // Particles
+      let progParticles = [];
+      let explParticles = [];
+      let journeyParticles = [];
+
+      // ========== CANVAS ==========
+      const progCvs = document.getElementById('programCanvas');
+      const progCtx = progCvs.getContext('2d');
+      const explCvs = document.getElementById('exploreCanvas');
+      const explCtx = explCvs.getContext('2d');
+      let pW, pH, eW, eH;
+
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+
+        const pc = progCvs.parentElement;
+        pW = pc.clientWidth; pH = pc.clientHeight;
+        progCvs.width = pW * dpr; progCvs.height = pH * dpr;
+        progCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const ec = explCvs.parentElement;
+        eW = ec.clientWidth; eH = ec.clientHeight;
+        explCvs.width = eW * dpr; explCvs.height = eH * dpr;
+        explCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        layoutSeed();
+        layoutExpl();
+      }
+
+      // ========== UTILS ==========
+      let _id = 0;
+      const id = () => 'n' + (_id++);
+
+      // ========== SEED ==========
+      function genSeed() {
+        seed.nodes.clear();
+        _id = 0;
+
+        function make(d, pid) {
+          const n = { id: id(), pid, children: [], portal: null, d, x: 0, y: 0 };
+          seed.nodes.set(n.id, n);
+
+          if (d < cfg.depth) {
+            const cnt = 2 + Math.floor(Math.random() * (cfg.branch - 1));
+            for (let i = 0; i < cnt; i++) {
+              const cid = make(d + 1, n.id);
+              n.children.push(cid);
+            }
+          } else if (Math.random() < cfg.portal) {
+            const targets = [...seed.nodes.values()].filter(x => x.children.length > 0);
+            if (targets.length) {
+              const t = targets[Math.floor(Math.random() * targets.length)];
+              n.portal = t.id;
+            }
+          }
+          return n.id;
+        }
+
+        seed.root = make(0, null);
+        initProgParticles();
+      }
+
+      function layoutSeed() {
+        if (!seed.root) return;
+        const lvlH = pH / (cfg.depth + 2);
+        const byLvl = [];
+        for (const n of seed.nodes.values()) {
+          (byLvl[n.d] ||= []).push(n);
+        }
+        byLvl.forEach((lvl, d) => {
+          const sp = pW / (lvl.length + 1);
+          lvl.forEach((n, i) => { n.x = sp * (i + 1); n.y = lvlH * (d + 1); });
+        });
+      }
+
+      // ========== EXPLORATION ==========
+      function initExpl() {
+        expl.nodes.clear();
+        expl.copies = 0;
+
+        const r = {
+          id: id(), seedId: seed.root, pid: null,
+          explored: true, d: 0, x: 0, y: 0, isPortal: false, children: []
+        };
+        expl.nodes.set(r.id, r);
+        expl.root = r.id;
+        addFrontier(r.id);
+        initExplParticles();
+        initJourneyParticles();
+      }
+
+      function addFrontier(pid) {
+        const p = expl.nodes.get(pid);
+        const sn = seed.nodes.get(p.seedId);
+
+        for (const cid of sn.children) {
+          const n = {
+            id: id(), seedId: cid, pid,
+            explored: false, d: p.d + 1, x: 0, y: 0, isPortal: false, children: []
+          };
+          expl.nodes.set(n.id, n);
+          p.children.push(n.id);
+        }
+
+        if (sn.portal) {
+          const n = {
+            id: id(), seedId: sn.portal, pid,
+            explored: false, d: p.d + 1, x: 0, y: 0, isPortal: true, children: []
+          };
+          expl.nodes.set(n.id, n);
+          p.children.push(n.id);
+        }
+      }
+
+      function canExplore(nid) {
+        const n = expl.nodes.get(nid);
+        if (n.explored) return false;
+        const p = expl.nodes.get(n.pid);
+        return p && p.explored;
+      }
+
+      function explore(nid) {
+        const n = expl.nodes.get(nid);
+        if (!canExplore(nid)) return;
+        n.explored = true;
+        if (n.isPortal) expl.copies++;
+        addFrontier(nid);
+        layoutExpl();
+        updateUI();
+        initExplParticles();
+        initJourneyParticles();
+      }
+
+      function layoutExpl() {
+        if (!expl.root) return;
+        const lvlH = 65, sibW = 42;
+
+        function calcW(nid) {
+          const n = expl.nodes.get(nid);
+          n._w = n.children.length ? n.children.reduce((s, c) => s + calcW(c), 0) : sibW;
+          return n._w;
+        }
+        calcW(expl.root);
+
+        function pos(nid, x, y) {
+          const n = expl.nodes.get(nid);
+          n.x = x; n.y = y;
+          if (!n.children.length) return;
+          let left = x - n._w / 2;
+          for (const cid of n.children) {
+            const c = expl.nodes.get(cid);
+            pos(cid, left + c._w / 2, y + lvlH);
+            left += c._w;
+          }
+        }
+        pos(expl.root, 0, 50);
+      }
+
+      // ========== PARTICLES ==========
+      function initProgParticles() {
+        progParticles = [];
+        for (const n of seed.nodes.values()) {
+          for (const cid of n.children) {
+            const cn = seed.nodes.get(cid);
+            for (let i = 0; i < 3; i++) {
+              progParticles.push({
+                type: 'edge', from: n, to: cn,
+                t: Math.random(), speed: 0.003 + Math.random() * 0.002
+              });
+            }
+          }
+          if (n.portal) {
+            const tn = seed.nodes.get(n.portal);
+            for (let i = 0; i < 4; i++) {
+              progParticles.push({
+                type: 'portal', from: n, to: tn,
+                t: Math.random(), speed: 0.004 + Math.random() * 0.002
+              });
+            }
+          }
+        }
+      }
+
+      function initExplParticles() {
+        explParticles = [];
+        if (!selected) return;
+        const path = [];
+        let cur = expl.nodes.get(selected);
+        while (cur.pid) {
+          const p = expl.nodes.get(cur.pid);
+          path.unshift({ from: p, to: cur });
+          cur = p;
+        }
+        for (const seg of path) {
+          for (let i = 0; i < 4; i++) {
+            explParticles.push({
+              from: seg.from, to: seg.to,
+              t: Math.random(), speed: 0.006 + Math.random() * 0.003
+            });
+          }
+        }
+      }
+
+      // ========== JOURNEY TRACE ==========
+      function computeJourneySequence() {
+        if (!selected) return [];
+        const journey = [];
+        const path = [];
+        let cur = expl.nodes.get(selected);
+        while (cur.pid) {
+          path.unshift(cur);
+          cur = expl.nodes.get(cur.pid);
+        }
+        for (const node of path) {
+          const parentSeedId = expl.nodes.get(node.pid).seedId;
+          journey.push({
+            fromSeedId: parentSeedId,
+            toSeedId: node.seedId,
+            isPortal: node.isPortal
+          });
+        }
+        return journey;
+      }
+
+      function initJourneyParticles() {
+        journeyParticles = [];
+        const journey = computeJourneySequence();
+        if (journey.length === 0) return;
+        const numParticles = 5;
+        for (let i = 0; i < numParticles; i++) {
+          journeyParticles.push({
+            journey: journey,
+            totalSegments: journey.length,
+            position: i / numParticles * journey.length,
+            speed: 0.025
+          });
+        }
+      }
+
+      function getJourneyEdges() {
+        const journey = computeJourneySequence();
+        const edges = new Map();
+        for (const seg of journey) {
+          const key = seg.fromSeedId + '->' + seg.toSeedId;
+          if (edges.has(key)) {
+            edges.get(key).count++;
+          } else {
+            edges.set(key, { count: 1, isPortal: seg.isPortal });
+          }
+        }
+        return edges;
+      }
+
+      // ========== PROGRAM TRACE ==========
+      function getPortalTargets() {
+        const targets = new Set();
+        for (const n of seed.nodes.values()) {
+          if (n.portal) targets.add(n.portal);
+        }
+        return targets;
+      }
+
+      function getPortalsTo(targetId) {
+        const portals = [];
+        for (const n of seed.nodes.values()) {
+          if (n.portal === targetId) portals.push(n.id);
+        }
+        return portals;
+      }
+
+      function computeEntanglement() {
+        if (!hoveredSeed) return { portalNode: null, targetNode: null, connectedPortals: [] };
+        const node = seed.nodes.get(hoveredSeed);
+        if (node.portal) {
+          return { portalNode: hoveredSeed, targetNode: node.portal, connectedPortals: [] };
+        }
+        const portalsTo = getPortalsTo(hoveredSeed);
+        if (portalsTo.length > 0) {
+          return { portalNode: null, targetNode: hoveredSeed, connectedPortals: portalsTo };
+        }
+        return { portalNode: null, targetNode: null, connectedPortals: [] };
+      }
+
+      function computeProgramTrace() {
+        if (!highlightSeed) return { nodes: new Set(), edges: new Set() };
+        const portalTargets = getPortalTargets();
+        const traceNodes = new Set();
+        const traceEdges = new Set();
+        let current = seed.nodes.get(highlightSeed);
+        traceNodes.add(current.id);
+        if (portalTargets.has(highlightSeed)) {
+          return { nodes: traceNodes, edges: traceEdges };
+        }
+        while (current.pid) {
+          traceEdges.add(current.pid + '->' + current.id);
+          current = seed.nodes.get(current.pid);
+          traceNodes.add(current.id);
+          if (portalTargets.has(current.id)) break;
+        }
+        return { nodes: traceNodes, edges: traceEdges };
+      }
+
+      // ========== DRAWING: PROGRAM ==========
+      function drawProg() {
+        progCtx.fillStyle = C.void;
+        progCtx.fillRect(0, 0, pW, pH);
+
+        const trace = computeProgramTrace();
+        const entangle = computeEntanglement();
+        const journeyEdges = getJourneyEdges();
+        const breath = 0.5 + 0.5 * Math.sin(time * 0.05);
+        const breathFast = 0.5 + 0.5 * Math.sin(time * 0.1);
+
+        // Grid
+        progCtx.strokeStyle = 'rgba(74, 158, 173, 0.03)';
+        progCtx.lineWidth = 1;
+        for (let x = 0; x < pW; x += 40) {
+          progCtx.beginPath();
+          progCtx.moveTo(x, 0); progCtx.lineTo(x, pH);
+          progCtx.stroke();
+        }
+        for (let y = 0; y < pH; y += 40) {
+          progCtx.beginPath();
+          progCtx.moveTo(0, y); progCtx.lineTo(pW, y);
+          progCtx.stroke();
+        }
+
+        // Edges
+        for (const n of seed.nodes.values()) {
+          for (const cid of n.children) {
+            const cn = seed.nodes.get(cid);
+            const edgeKey = n.id + '->' + cid;
+            const onTrace = trace.edges.has(edgeKey);
+            const journeyInfo = journeyEdges.get(edgeKey);
+            const onJourney = !!journeyInfo;
+
+            if (onJourney) {
+              progCtx.beginPath();
+              progCtx.moveTo(n.x, n.y); progCtx.lineTo(cn.x, cn.y);
+              progCtx.strokeStyle = `rgba(212, 165, 116, ${0.08 + 0.04 * Math.min(journeyInfo.count, 3)})`;
+              progCtx.lineWidth = 10;
+              progCtx.stroke();
+            }
+
+            if (onTrace) {
+              progCtx.beginPath();
+              progCtx.moveTo(n.x, n.y); progCtx.lineTo(cn.x, cn.y);
+              progCtx.strokeStyle = 'rgba(212, 165, 116, 0.15)';
+              progCtx.lineWidth = 8;
+              progCtx.stroke();
+            }
+
+            progCtx.beginPath();
+            progCtx.moveTo(n.x, n.y); progCtx.lineTo(cn.x, cn.y);
+            if (onTrace) {
+              progCtx.strokeStyle = 'rgba(212, 165, 116, 0.7)';
+              progCtx.lineWidth = 2.5;
+            } else if (onJourney) {
+              progCtx.strokeStyle = 'rgba(212, 165, 116, 0.4)';
+              progCtx.lineWidth = 2;
+            } else {
+              progCtx.strokeStyle = C.cyanDim;
+              progCtx.lineWidth = 1.5;
+            }
+            progCtx.stroke();
+          }
+
+          // Portal
+          if (n.portal) {
+            const tn = seed.nodes.get(n.portal);
+            const mx = (n.x + tn.x) / 2, my = (n.y + tn.y) / 2;
+            const dx = tn.x - n.x, dy = tn.y - n.y;
+            const cx = mx + (-dy * 0.4), cy = my + (dx * 0.4);
+
+            const portalKey = n.id + '->' + n.portal;
+            const portalJourneyInfo = journeyEdges.get(portalKey);
+            const portalOnJourney = portalJourneyInfo && portalJourneyInfo.isPortal;
+            const isEntangled = entangle.portalNode === n.id || entangle.connectedPortals.includes(n.id);
+
+            if (portalOnJourney && !isEntangled) {
+              progCtx.beginPath();
+              progCtx.moveTo(n.x, n.y);
+              progCtx.quadraticCurveTo(cx, cy, tn.x, tn.y);
+              progCtx.strokeStyle = `rgba(212, 165, 116, ${0.15 + 0.05 * Math.min(portalJourneyInfo.count, 3)})`;
+              progCtx.lineWidth = 8;
+              progCtx.stroke();
+            }
+
+            if (isEntangled) {
+              progCtx.beginPath();
+              progCtx.moveTo(n.x, n.y);
+              progCtx.quadraticCurveTo(cx, cy, tn.x, tn.y);
+              progCtx.strokeStyle = `rgba(196, 167, 231, ${0.1 + 0.15 * breath})`;
+              progCtx.lineWidth = 12 + 4 * breath;
+              progCtx.stroke();
+
+              progCtx.beginPath();
+              progCtx.moveTo(n.x, n.y);
+              progCtx.quadraticCurveTo(cx, cy, tn.x, tn.y);
+              progCtx.strokeStyle = `rgba(196, 167, 231, ${0.4 + 0.3 * breath})`;
+              progCtx.lineWidth = 3;
+              progCtx.stroke();
+            } else if (portalOnJourney) {
+              progCtx.beginPath();
+              progCtx.moveTo(n.x, n.y);
+              progCtx.quadraticCurveTo(cx, cy, tn.x, tn.y);
+              progCtx.strokeStyle = 'rgba(212, 165, 116, 0.5)';
+              progCtx.lineWidth = 2;
+              progCtx.stroke();
+            } else {
+              progCtx.beginPath();
+              progCtx.moveTo(n.x, n.y);
+              progCtx.quadraticCurveTo(cx, cy, tn.x, tn.y);
+              progCtx.strokeStyle = 'rgba(154, 123, 196, 0.25)';
+              progCtx.lineWidth = 1.5;
+              progCtx.stroke();
+            }
+          }
+        }
+
+        // Regular particles
+        for (const p of progParticles) {
+          p.t += p.speed;
+          if (p.t > 1) p.t -= 1;
+
+          let x, y;
+          if (p.type === 'edge') {
+            x = p.from.x + (p.to.x - p.from.x) * p.t;
+            y = p.from.y + (p.to.y - p.from.y) * p.t;
+            const edgeKey = p.from.id + '->' + p.to.id;
+            const onTrace = trace.edges.has(edgeKey);
+            progCtx.fillStyle = onTrace
+              ? `rgba(255, 228, 184, ${0.7 + Math.sin(p.t * Math.PI) * 0.3})`
+              : `rgba(126, 212, 230, ${0.6 + Math.sin(p.t * Math.PI) * 0.4})`;
+          } else {
+            const mx = (p.from.x + p.to.x) / 2, my = (p.from.y + p.to.y) / 2;
+            const dx = p.to.x - p.from.x, dy = p.to.y - p.from.y;
+            const cx = mx + (-dy * 0.4), cy = my + (dx * 0.4);
+            const t = p.t, mt = 1 - t;
+            x = mt * mt * p.from.x + 2 * mt * t * cx + t * t * p.to.x;
+            y = mt * mt * p.from.y + 2 * mt * t * cy + t * t * p.to.y;
+            const isEntangled = entangle.portalNode === p.from.id || entangle.connectedPortals.includes(p.from.id);
+            const alpha = 0.7 + Math.sin(p.t * Math.PI) * 0.3;
+            progCtx.fillStyle = isEntangled
+              ? `rgba(220, 190, 255, ${alpha})`
+              : `rgba(196, 167, 231, ${alpha})`;
+          }
+          progCtx.beginPath();
+          progCtx.arc(x, y, 2, 0, Math.PI * 2);
+          progCtx.fill();
+        }
+
+        // Journey particles
+        for (const p of journeyParticles) {
+          p.position += p.speed;
+          if (p.position >= p.totalSegments) p.position -= p.totalSegments;
+
+          const segIndex = Math.floor(p.position);
+          const segT = p.position - segIndex;
+          if (segIndex >= p.journey.length) continue;
+
+          const seg = p.journey[segIndex];
+          const fromNode = seed.nodes.get(seg.fromSeedId);
+          const toNode = seed.nodes.get(seg.toSeedId);
+          if (!fromNode || !toNode) continue;
+
+          let x, y;
+          if (seg.isPortal) {
+            const mx = (fromNode.x + toNode.x) / 2, my = (fromNode.y + toNode.y) / 2;
+            const dx = toNode.x - fromNode.x, dy = toNode.y - fromNode.y;
+            const cx = mx + (-dy * 0.4), cy = my + (dx * 0.4);
+            const t = segT, mt = 1 - t;
+            x = mt * mt * fromNode.x + 2 * mt * t * cx + t * t * toNode.x;
+            y = mt * mt * fromNode.y + 2 * mt * t * cy + t * t * toNode.y;
+          } else {
+            x = fromNode.x + (toNode.x - fromNode.x) * segT;
+            y = fromNode.y + (toNode.y - fromNode.y) * segT;
+          }
+
+          const glow = progCtx.createRadialGradient(x, y, 0, x, y, 12);
+          glow.addColorStop(0, 'rgba(255, 228, 184, 0.4)');
+          glow.addColorStop(1, 'transparent');
+          progCtx.fillStyle = glow;
+          progCtx.beginPath();
+          progCtx.arc(x, y, 12, 0, Math.PI * 2);
+          progCtx.fill();
+
+          progCtx.beginPath();
+          progCtx.arc(x, y, 4, 0, Math.PI * 2);
+          progCtx.fillStyle = 'rgba(255, 228, 184, 0.9)';
+          progCtx.fill();
+        }
+
+        // Nodes
+        for (const n of seed.nodes.values()) {
+          const isHi = n.id === highlightSeed;
+          const isHovered = n.id === hoveredSeed;
+          const onTrace = trace.nodes.has(n.id);
+
+          let onJourney = false;
+          for (const [key] of journeyEdges) {
+            const [from, to] = key.split('->');
+            if (from === n.id || to === n.id) { onJourney = true; break; }
+          }
+
+          const isEntangledPortal = entangle.portalNode === n.id || entangle.connectedPortals.includes(n.id);
+          const isEntangledTarget = entangle.targetNode === n.id;
+          const isEntangled = isEntangledPortal || isEntangledTarget;
+
+          const r = isHi ? 14 : (isHovered ? 14 : (onTrace || onJourney ? 12 : 11));
+
+          if (isEntangled && !isHi) {
+            const glowR = 25 + 10 * breath;
+            const g = progCtx.createRadialGradient(n.x, n.y, 0, n.x, n.y, glowR);
+            g.addColorStop(0, `rgba(196, 167, 231, ${0.3 + 0.2 * breath})`);
+            g.addColorStop(1, 'transparent');
+            progCtx.fillStyle = g;
+            progCtx.beginPath();
+            progCtx.arc(n.x, n.y, glowR, 0, Math.PI * 2);
+            progCtx.fill();
+          }
+
+          if (onJourney && !isHi && !isEntangled) {
+            const g = progCtx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 20);
+            g.addColorStop(0, 'rgba(212, 165, 116, 0.15)');
+            g.addColorStop(1, 'transparent');
+            progCtx.fillStyle = g;
+            progCtx.beginPath();
+            progCtx.arc(n.x, n.y, 20, 0, Math.PI * 2);
+            progCtx.fill();
+          }
+
+          if (isHi) {
+            const g = progCtx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 30);
+            g.addColorStop(0, 'rgba(212, 165, 116, 0.4)');
+            g.addColorStop(1, 'transparent');
+            progCtx.fillStyle = g;
+            progCtx.beginPath();
+            progCtx.arc(n.x, n.y, 30, 0, Math.PI * 2);
+            progCtx.fill();
+          } else if (onTrace && !isEntangled && !onJourney) {
+            const g = progCtx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 22);
+            g.addColorStop(0, 'rgba(212, 165, 116, 0.2)');
+            g.addColorStop(1, 'transparent');
+            progCtx.fillStyle = g;
+            progCtx.beginPath();
+            progCtx.arc(n.x, n.y, 22, 0, Math.PI * 2);
+            progCtx.fill();
+          }
+
+          progCtx.beginPath();
+          progCtx.arc(n.x, n.y, r, 0, Math.PI * 2);
+          progCtx.fillStyle = C.voidLight;
+          progCtx.fill();
+
+          let strokeColor, lineWidth = 1.5;
+          if (isHi) { strokeColor = C.amberBright; lineWidth = 2.5; }
+          else if (isEntangled) { strokeColor = C.violetBright; lineWidth = 2 + breath; }
+          else if (onTrace || onJourney) { strokeColor = C.amber; lineWidth = 2; }
+          else if (n.portal) { strokeColor = C.violet; }
+          else { strokeColor = C.cyan; }
+
+          progCtx.strokeStyle = strokeColor;
+          progCtx.lineWidth = lineWidth;
+          progCtx.stroke();
+
+          if (n.portal) {
+            const dotR = isEntangledPortal ? 4 + 2 * breathFast : 4;
+            progCtx.beginPath();
+            progCtx.arc(n.x, n.y, dotR, 0, Math.PI * 2);
+            progCtx.fillStyle = isEntangledPortal ? C.violetBright : C.violet;
+            progCtx.fill();
+          }
+
+          if (isEntangledTarget) {
+            const ringR = r + 4 + 3 * breath;
+            progCtx.beginPath();
+            progCtx.arc(n.x, n.y, ringR, 0, Math.PI * 2);
+            progCtx.strokeStyle = `rgba(196, 167, 231, ${0.4 + 0.3 * breath})`;
+            progCtx.lineWidth = 1.5;
+            progCtx.stroke();
+          }
+        }
+      }
+
+      // ========== DRAWING: EXPLORATION ==========
+      function w2s(x, y) {
+        return { x: (x - cam.x) * cam.z + eW / 2, y: (y - cam.y) * cam.z + eH / 2 };
+      }
+
+      function s2w(x, y) {
+        return { x: (x - eW / 2) / cam.z + cam.x, y: (y - eH / 2) / cam.z + cam.y };
+      }
+
+      function drawExpl() {
+        explCtx.fillStyle = C.void;
+        explCtx.fillRect(0, 0, eW, eH);
+
+        const pathSet = new Set();
+        if (selected) {
+          let cur = expl.nodes.get(selected);
+          while (cur) {
+            pathSet.add(cur.id);
+            cur = cur.pid ? expl.nodes.get(cur.pid) : null;
+          }
+        }
+
+        // Edges
+        for (const n of expl.nodes.values()) {
+          if (!n.pid) continue;
+          const p = expl.nodes.get(n.pid);
+          const from = w2s(p.x, p.y), to = w2s(n.x, n.y);
+          const onPath = pathSet.has(n.id) && pathSet.has(n.pid);
+
+          if (onPath) {
+            explCtx.beginPath();
+            explCtx.moveTo(from.x, from.y); explCtx.lineTo(to.x, to.y);
+            explCtx.strokeStyle = n.isPortal ? 'rgba(196, 167, 231, 0.7)' : 'rgba(212, 165, 116, 0.6)';
+            explCtx.lineWidth = 3 * cam.z;
+            explCtx.stroke();
+
+            explCtx.strokeStyle = n.isPortal ? 'rgba(196, 167, 231, 0.15)' : 'rgba(212, 165, 116, 0.15)';
+            explCtx.lineWidth = 10 * cam.z;
+            explCtx.stroke();
+          } else if (n.explored) {
+            explCtx.beginPath();
+            explCtx.moveTo(from.x, from.y); explCtx.lineTo(to.x, to.y);
+            explCtx.strokeStyle = n.isPortal ? 'rgba(154, 123, 196, 0.4)' : 'rgba(212, 165, 116, 0.3)';
+            explCtx.lineWidth = 1.5 * cam.z;
+            explCtx.stroke();
+          } else if (canExplore(n.id)) {
+            explCtx.beginPath();
+            explCtx.moveTo(from.x, from.y); explCtx.lineTo(to.x, to.y);
+            explCtx.strokeStyle = 'rgba(168, 168, 184, 0.25)';
+            explCtx.lineWidth = 1.5 * cam.z;
+            explCtx.stroke();
+          } else {
+            explCtx.beginPath();
+            explCtx.moveTo(from.x, from.y); explCtx.lineTo(to.x, to.y);
+            explCtx.strokeStyle = 'rgba(42, 42, 58, 0.3)';
+            explCtx.lineWidth = 1 * cam.z;
+            explCtx.stroke();
+          }
+        }
+
+        // Path particles
+        for (const p of explParticles) {
+          p.t += p.speed;
+          if (p.t > 1) p.t -= 1;
+          const from = w2s(p.from.x, p.from.y), to = w2s(p.to.x, p.to.y);
+          const x = from.x + (to.x - from.x) * p.t;
+          const y = from.y + (to.y - from.y) * p.t;
+          const isPortalEdge = expl.nodes.get(p.to.id)?.isPortal;
+          const alpha = 0.7 + Math.sin(p.t * Math.PI) * 0.3;
+          explCtx.beginPath();
+          explCtx.arc(x, y, 2.5 * cam.z, 0, Math.PI * 2);
+          explCtx.fillStyle = isPortalEdge
+            ? `rgba(196, 167, 231, ${alpha})`
+            : `rgba(255, 228, 184, ${alpha})`;
+          explCtx.fill();
+        }
+
+        // Nodes
+        for (const n of expl.nodes.values()) {
+          const pos = w2s(n.x, n.y);
+          const r = 12 * cam.z;
+          const isHov = n.id === hovered;
+          const isSel = n.id === selected;
+          const isFrontier = canExplore(n.id);
+          const onPath = pathSet.has(n.id);
+
+          if (isSel || onPath) {
+            const g = explCtx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, r * 2.5);
+            g.addColorStop(0, 'rgba(212, 165, 116, 0.25)');
+            g.addColorStop(1, 'transparent');
+            explCtx.fillStyle = g;
+            explCtx.beginPath();
+            explCtx.arc(pos.x, pos.y, r * 2.5, 0, Math.PI * 2);
+            explCtx.fill();
+          } else if (isFrontier && isHov) {
+            const g = explCtx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, r * 2);
+            g.addColorStop(0, 'rgba(168, 168, 184, 0.2)');
+            g.addColorStop(1, 'transparent');
+            explCtx.fillStyle = g;
+            explCtx.beginPath();
+            explCtx.arc(pos.x, pos.y, r * 2, 0, Math.PI * 2);
+            explCtx.fill();
+          }
+
+          explCtx.beginPath();
+          explCtx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
+          explCtx.fillStyle = n.explored ? '#0c0c12' : '#080810';
+          explCtx.fill();
+
+          if (n.explored) {
+            explCtx.strokeStyle = isSel ? C.amberBright : (onPath ? C.amber : C.amberDim || '#6a5040');
+            explCtx.lineWidth = isSel ? 3 : 2;
+          } else if (isFrontier) {
+            explCtx.strokeStyle = isHov ? '#b8b8c8' : '#7a7a8a';
+            explCtx.lineWidth = isHov ? 2.5 : 2;
+          } else {
+            explCtx.strokeStyle = 'rgba(42, 42, 58, 0.4)';
+            explCtx.lineWidth = 1;
+          }
+          explCtx.stroke();
+
+          if (n.isPortal) {
+            explCtx.beginPath();
+            explCtx.arc(pos.x + r * 0.65, pos.y - r * 0.65, 3 * cam.z, 0, Math.PI * 2);
+            explCtx.fillStyle = C.violet;
+            explCtx.fill();
+          }
+        }
+      }
+
+      // ========== UI ==========
+      function updateUI() {
+        const explored = [...expl.nodes.values()].filter(n => n.explored).length;
+        const maxD = Math.max(...[...expl.nodes.values()].map(n => n.d));
+        document.getElementById('statExplored').textContent = explored;
+        document.getElementById('statDepth').textContent = maxD;
+        document.getElementById('statCopies').textContent = expl.copies;
+      }
+
+      // ========== INPUT: PROGRAM ==========
+      function hitTestProg(x, y) {
+        for (const [nid, n] of seed.nodes) {
+          const dx = x - n.x, dy = y - n.y;
+          if (dx * dx + dy * dy < 15 * 15) return nid;
+        }
+        return null;
+      }
+
+      progCvs.addEventListener('mousemove', e => {
+        const rect = progCvs.getBoundingClientRect();
+        hoveredSeed = hitTestProg(e.clientX - rect.left, e.clientY - rect.top);
+        progCvs.style.cursor = hoveredSeed ? 'pointer' : 'default';
+      });
+
+      progCvs.addEventListener('mouseleave', () => { hoveredSeed = null; });
+
+      // ========== INPUT: EXPLORATION ==========
+      function hitTest(sx, sy) {
+        const w = s2w(sx, sy);
+        const r = 16 / cam.z;
+        for (const [nid, n] of expl.nodes) {
+          const dx = w.x - n.x, dy = w.y - n.y;
+          if (dx * dx + dy * dy < r * r) return nid;
+        }
+        return null;
+      }
+
+      explCvs.addEventListener('mousedown', e => {
+        drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y };
+        explCvs.style.cursor = 'grabbing';
+      });
+
+      explCvs.addEventListener('mousemove', e => {
+        if (drag) {
+          cam.x = drag.cx - (e.clientX - drag.x) / cam.z;
+          cam.y = drag.cy - (e.clientY - drag.y) / cam.z;
+        } else {
+          const rect = explCvs.getBoundingClientRect();
+          const newH = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+          if (newH !== hovered) {
+            hovered = newH;
+            if (hovered) highlightSeed = expl.nodes.get(hovered).seedId;
+            else if (selected) highlightSeed = expl.nodes.get(selected).seedId;
+            else highlightSeed = null;
+          }
+          const hn = hovered ? expl.nodes.get(hovered) : null;
+          explCvs.style.cursor = hn && (canExplore(hovered) || hn.explored) ? 'pointer' : 'grab';
+        }
+      });
+
+      explCvs.addEventListener('mouseup', e => {
+        if (drag) {
+          const dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y);
+          if (dx < 5 && dy < 5) {
+            const rect = explCvs.getBoundingClientRect();
+            const clicked = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+            if (clicked) {
+              const n = expl.nodes.get(clicked);
+              if (!n.explored && canExplore(clicked)) explore(clicked);
+              selected = clicked;
+              highlightSeed = n.seedId;
+              updateUI();
+              initExplParticles();
+              initJourneyParticles();
+            }
+          }
+        }
+        drag = null;
+        explCvs.style.cursor = 'grab';
+      });
+
+      explCvs.addEventListener('mouseleave', () => {
+        drag = null;
+        hovered = null;
+        if (selected) highlightSeed = expl.nodes.get(selected).seedId;
+      });
+
+      explCvs.addEventListener('wheel', e => {
+        e.preventDefault();
+        const f = e.deltaY > 0 ? 0.9 : 1.1;
+        const nz = Math.max(0.2, Math.min(3, cam.z * f));
+        const rect = explCvs.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        const before = s2w(mx, my);
+        cam.z = nz;
+        const after = s2w(mx, my);
+        cam.x -= after.x - before.x;
+        cam.y -= after.y - before.y;
+      }, { passive: false });
+
+      // ========== CONFIG ==========
+      const $ = id => document.getElementById(id);
+      $('btnConfig').onclick = () => $('configOverlay').classList.add('visible');
+      $('btnCancel').onclick = () => $('configOverlay').classList.remove('visible');
+      $('btnApply').onclick = () => {
+        cfg.depth = +$('cDepth').value;
+        cfg.branch = +$('cBranch').value;
+        cfg.portal = +$('cPortal').value / 100;
+        $('configOverlay').classList.remove('visible');
+        newGame();
+      };
+      $('btnNew').onclick = newGame;
+
+      function updateCfgUI() {
+        $('vDepth').textContent = $('cDepth').value;
+        $('vBranch').textContent = $('cBranch').value;
+        $('vPortal').textContent = $('cPortal').value + '%';
+      }
+      $('cDepth').oninput = updateCfgUI;
+      $('cBranch').oninput = updateCfgUI;
+      $('cPortal').oninput = updateCfgUI;
+
+      // ========== MAIN ==========
+      function newGame() {
+        selected = null;
+        hovered = null;
+        hoveredSeed = null;
+        highlightSeed = null;
+        _id = 0;
+
+        genSeed();
+        layoutSeed();
+        initExpl();
+        layoutExpl();
+
+        cam = { x: 0, y: 70, z: 1 };
+        selected = expl.root;
+        highlightSeed = seed.root;
+        updateUI();
+        initExplParticles();
+        initJourneyParticles();
+      }
+
+      function render() {
+        time++;
+        drawProg();
+        drawExpl();
+        requestAnimationFrame(render);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      updateCfgUI();
+      newGame();
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceTree · Into the Grove</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap');
+        
+        :root {
+            --void: #05060a;
+            --deep: #0a0c12;
+            --surface: #12141c;
+            --glow: #e8e4d9;
+            --dim: #4a4a5a;
+            --accent: #7eb8a2;
+            --accent-bright: #a8f0d4;
+            --hoist: #c4a7e7;
+            --hoist-bright: #e8d4ff;
+            --ref: #e0a86e;
+            --ref-bright: #ffd4a8;
+            --descent: #7aa2d4;
+            --descent-bright: #a8d4ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: var(--void);
+            color: var(--glow);
+            font-family: 'Crimson Pro', Georgia, serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        /* ══════════════════════════════════════════════════════════
+           GLOBAL AMBIENT CANVAS
+           ══════════════════════════════════════════════════════════ */
+        
+        #ambient-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* ══════════════════════════════════════════════════════════
+           HERO - THE GROVE ENTRANCE
+           ══════════════════════════════════════════════════════════ */
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .hero-tree-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        #hero-tree {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            margin-bottom: 0.5rem;
+            color: var(--glow);
+            text-shadow: 0 0 60px rgba(126, 184, 162, 0.5),
+                         0 0 120px rgba(126, 184, 162, 0.3);
+        }
+        
+        .logo span {
+            opacity: 0.4;
+        }
+        
+        .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.5em;
+            color: var(--dim);
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+        }
+        
+        .hero-poem {
+            max-width: 400px;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--glow);
+            opacity: 0.8;
+            line-height: 2.2;
+        }
+        
+        .hero-poem .line {
+            opacity: 0;
+            animation: fadeInLine 0.8s ease forwards;
+        }
+        
+        .hero-poem .line:nth-child(1) { animation-delay: 0.5s; }
+        .hero-poem .line:nth-child(2) { animation-delay: 1s; }
+        .hero-poem .line:nth-child(3) { animation-delay: 1.5s; }
+        .hero-poem .line:nth-child(4) { animation-delay: 2s; }
+        .hero-poem .line:nth-child(5) { animation-delay: 2.5s; }
+        
+        @keyframes fadeInLine {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 0.8; transform: translateY(0); }
+        }
+        
+        .scroll-cue {
+            position: absolute;
+            bottom: 3rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.4em;
+            color: var(--accent);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { opacity: 0.4; transform: translateY(0); }
+            50% { opacity: 0.8; transform: translateY(8px); }
+        }
+        
+        /* ══════════════════════════════════════════════════════════
+           EXPLORATION SECTION
+           ══════════════════════════════════════════════════════════ */
+        
+        .exploration {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        
+        .exploration-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+        
+        .exploration-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.5em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .exploration-description {
+            font-size: 1.2rem;
+            color: var(--glow);
+            opacity: 0.7;
+        }
+        
+        .exploration-hint {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--dim);
+            margin-top: 1rem;
+        }
+        
+        #exploration-canvas {
+            border-radius: 16px;
+            cursor: none;
+            background: radial-gradient(ellipse at center, rgba(126, 184, 162, 0.03) 0%, transparent 70%);
+        }
+        
+        .exploration-info {
+            margin-top: 2rem;
+            text-align: center;
+            min-height: 60px;
+        }
+        
+        .node-info {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .node-info.visible {
+            opacity: 1;
+        }
+        
+        .node-info .label {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .node-info .path {
+            color: var(--dim);
+            font-size: 0.7rem;
+        }
+        
+        /* ══════════════════════════════════════════════════════════
+           CONCEPT SECTIONS
+           ══════════════════════════════════════════════════════════ */
+        
+        section.concept-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        
+        .concept {
+            max-width: 650px;
+            text-align: left;
+            position: relative;
+        }
+        
+        .concept::before {
+            content: '';
+            position: absolute;
+            left: -100px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.5;
+        }
+        
+        .concept.descent::before { background: var(--descent); }
+        .concept.ascent::before { background: var(--accent); }
+        .concept.hoist::before { background: var(--hoist); }
+        .concept.reference::before { background: var(--ref); }
+        .concept.handle::before { background: var(--glow); }
+        
+        .concept-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .concept-label::before {
+            content: '';
+            width: 2rem;
+            height: 1px;
+        }
+        
+        .concept.descent .concept-label { color: var(--descent); }
+        .concept.descent .concept-label::before { background: var(--descent); }
+        
+        .concept.ascent .concept-label { color: var(--accent); }
+        .concept.ascent .concept-label::before { background: var(--accent); }
+        
+        .concept.hoist .concept-label { color: var(--hoist); }
+        .concept.hoist .concept-label::before { background: var(--hoist); }
+        
+        .concept.reference .concept-label { color: var(--ref); }
+        .concept.reference .concept-label::before { background: var(--ref); }
+        
+        .concept.handle .concept-label { color: var(--glow); }
+        .concept.handle .concept-label::before { background: var(--glow); }
+        
+        .concept h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            line-height: 1.3;
+        }
+        
+        .concept p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            color: var(--glow);
+            opacity: 0.85;
+            margin-bottom: 1.5rem;
+        }
+        
+        .concept em {
+            font-style: italic;
+            color: var(--accent);
+        }
+        
+        .concept.hoist em { color: var(--hoist); }
+        .concept.reference em { color: var(--ref); }
+        .concept.descent em { color: var(--descent); }
+        
+        .concept .aside {
+            font-size: 1rem;
+            color: var(--dim);
+            border-left: 2px solid var(--surface);
+            padding-left: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        /* ══════════════════════════════════════════════════════════
+           TRANSFORMATION FLOW
+           ══════════════════════════════════════════════════════════ */
+        
+        .flow {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+        
+        .flow::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 400px;
+            background: radial-gradient(ellipse at center, rgba(126, 184, 162, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        
+        .flow-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+        
+        .flow h2 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.5em;
+            color: var(--dim);
+            text-transform: uppercase;
+            margin-bottom: 4rem;
+        }
+        
+        .flow-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .flow-row {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .flow-box {
+            padding: 1.5rem 2.5rem;
+            border: 1px solid var(--surface);
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.1rem;
+            position: relative;
+            background: var(--void);
+            transition: all 0.4s ease;
+        }
+        
+        .flow-box:hover {
+            transform: translateY(-2px);
+        }
+        
+        .flow-box.input { border-color: var(--dim); }
+        .flow-box.transform { 
+            border-color: var(--accent); 
+            color: var(--accent);
+            box-shadow: 0 0 30px rgba(126, 184, 162, 0.1);
+        }
+        .flow-box.output { border-color: var(--glow); }
+        
+        .flow-arrow {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--dim);
+            font-size: 1.5rem;
+        }
+        
+        .flow-annotation {
+            font-size: 0.9rem;
+            color: var(--dim);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+        
+        .flow-stages {
+            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+        
+        .flow-stage {
+            padding: 1.5rem;
+            background: var(--deep);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flow-stage::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+        }
+        
+        .flow-stage.s1::before { background: linear-gradient(90deg, var(--descent), transparent); }
+        .flow-stage.s2::before { background: linear-gradient(90deg, var(--accent), transparent); }
+        .flow-stage.s3::before { background: linear-gradient(90deg, var(--hoist), transparent); }
+        .flow-stage.s4::before { background: linear-gradient(90deg, var(--ref), transparent); }
+        
+        .flow-stage h3 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+        
+        .flow-stage.s1 h3 { color: var(--descent); }
+        .flow-stage.s2 h3 { color: var(--accent); }
+        .flow-stage.s3 h3 { color: var(--hoist); }
+        .flow-stage.s4 h3 { color: var(--ref); }
+        
+        .flow-stage p {
+            font-size: 1rem;
+            color: var(--glow);
+            opacity: 0.8;
+        }
+        
+        /* ══════════════════════════════════════════════════════════
+           MEDITATION
+           ══════════════════════════════════════════════════════════ */
+        
+        .meditation {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .meditation-inner {
+            max-width: 600px;
+            position: relative;
+        }
+        
+        .meditation h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            color: var(--glow);
+        }
+        
+        .meditation p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: var(--glow);
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .meditation .final {
+            margin-top: 3rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-shadow: 0 0 30px rgba(126, 184, 162, 0.5);
+        }
+        
+        /* ══════════════════════════════════════════════════════════
+           FOOTER
+           ══════════════════════════════════════════════════════════ */
+        
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            color: var(--dim);
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: text-shadow 0.3s ease;
+        }
+        
+        footer a:hover {
+            text-shadow: 0 0 20px var(--accent);
+        }
+        
+        /* ══════════════════════════════════════════════════════════
+           CUSTOM CURSOR
+           ══════════════════════════════════════════════════════════ */
+        
+        .cursor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: screen;
+        }
+        
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease, opacity 0.3s ease;
+            box-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent);
+        }
+        
+        .cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(126, 184, 162, 0.4);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.15s ease-out;
+        }
+        
+        .cursor.hovering .cursor-ring {
+            transform: translate(-50%, -50%) scale(1.5);
+            border-color: var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            .cursor { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom cursor -->
+    <div class="cursor">
+        <div class="cursor-dot"></div>
+    </div>
+    <div class="cursor cursor-ring-wrapper">
+        <div class="cursor-ring"></div>
+    </div>
+    
+    <!-- Ambient particle canvas -->
+    <canvas id="ambient-canvas"></canvas>
+    
+    <div class="content">
+        <!-- ═══════════════════════════════════════════════════════════
+             HERO
+             ═══════════════════════════════════════════════════════════ -->
+        <section class="hero">
+            <div class="hero-tree-container">
+                <canvas id="hero-tree"></canvas>
+            </div>
+            
+            <div class="hero-content">
+                <h1 class="logo">SPACE<span>/</span>TREE</h1>
+                <p class="subtitle">Transduction</p>
+                
+                <p class="hero-poem">
+                    <span class="line">Trees go in.</span><br>
+                    <span class="line">Trees come out.</span><br>
+                    <span class="line">Context descends.</span><br>
+                    <span class="line">Synthesis ascends.</span><br>
+                    <span class="line">Structure escapes itself.</span>
+                </p>
+            </div>
+            
+            <span class="scroll-cue">↓ DESCEND INTO THE GROVE</span>
+        </section>
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             INTERACTIVE EXPLORATION
+             ═══════════════════════════════════════════════════════════ -->
+        <section class="exploration" id="explore">
+            <div class="exploration-header">
+                <div class="exploration-title">The Living Tree</div>
+                <p class="exploration-description">
+                    Move through the structure. Each node breathes. Each connection pulses with data flowing between parent and child.
+                </p>
+                <p class="exploration-hint">hover to illuminate · click to expand</p>
+            </div>
+            
+            <canvas id="exploration-canvas" width="900" height="600"></canvas>
+            
+            <div class="exploration-info">
+                <div class="node-info" id="node-info">
+                    <div class="label"></div>
+                    <div class="path"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             CONCEPTS
+             ═══════════════════════════════════════════════════════════ -->
+        <section class="concept-section" id="descent">
+            <div class="concept descent">
+                <div class="concept-label">I · Descent</div>
+                <h2>To transform is to go <em>into</em>.</h2>
+                <p>The address lengthens. Root becomes path becomes deeper path. Each step is a commitment — you cannot skip levels, cannot see around corners.</p>
+                <p>The parent enters the child and waits. Information flows downward: scope, environment, everything the parent chose to share. This is <em>inherited context</em>.</p>
+                <p>Like water finding its level. Like a message passed hand to hand into the depths of the tree.</p>
+            </div>
+        </section>
+        
+        <section class="concept-section" id="ascent">
+            <div class="concept ascent">
+                <div class="concept-label">II · Ascent</div>
+                <h2>What returns is not what descended.</h2>
+                <p>The child finishes its work. It returns something new: a transformed subtree, and — crucially — <em>transformed context</em>.</p>
+                <p>Names declared. Values computed. Metadata gathered. The child synthesizes, and the parent receives the synthesis. This is how information bubbles upward, like heat rising.</p>
+                <p>Parent and child communicate only through context. The child controls what it reveals. Encapsulation is preserved even as transformation flows.</p>
+            </div>
+        </section>
+        
+        <section class="concept-section" id="hoist">
+            <div class="concept hoist">
+                <div class="concept-label">III · Hoisting</div>
+                <h2>The local escapes its containment.</h2>
+                <p>Deep in the tree, a node makes a radical choice. It says: <em>this content does not belong here. It belongs at the root.</em></p>
+                <p>The nested becomes global. The child reaches past its parent, past all ancestors, and places something at the very top. Structure escaping structure.</p>
+                <p class="aside">Symbol tables. Style extraction. Import collection. Error accumulation. Anywhere the local must become global, hoisting provides the path out.</p>
+            </div>
+        </section>
+        
+        <section class="concept-section" id="reference">
+            <div class="concept reference">
+                <div class="concept-label">IV · Reference</div>
+                <h2>I am not here. I am <em>there</em>.</h2>
+                <p>A node may return not content, but a pointer. An address to somewhere else in the tree. "Don't look at me — look over there."</p>
+                <p>This is symbolic linkage. The tree contains addresses to itself. Structure becomes self-referential, recursive, capable of representing cycles and sharing.</p>
+                <p>Forward references work because hoisting completes first. By the time we resolve, the target exists.</p>
+            </div>
+        </section>
+        
+        <section class="concept-section" id="handle">
+            <div class="concept handle">
+                <div class="concept-label">V · The Handle</div>
+                <h2>Proof that you descended.</h2>
+                <p>When you enter a child, you receive a token. Opaque. Unforgeable. It proves you did the work.</p>
+                <p>You cannot fabricate handles. You cannot borrow them from elsewhere. You cannot carry them beyond your own transformation. They exist only in the moment of descent.</p>
+                <p>This is how the system maintains integrity. No shortcuts. No fabrication. Every placement in the output must trace back to an actual traversal of the input.</p>
+            </div>
+        </section>
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             THE FLOW
+             ═══════════════════════════════════════════════════════════ -->
+        <section class="flow">
+            <div class="flow-inner">
+                <h2>The Shape of Transformation</h2>
+                
+                <div class="flow-diagram">
+                    <div class="flow-row">
+                        <div class="flow-box input">Tree A</div>
+                        <span class="flow-arrow">→</span>
+                        <div class="flow-box transform">τ</div>
+                        <span class="flow-arrow">→</span>
+                        <div class="flow-box output">Tree B</div>
+                    </div>
+                    <p class="flow-annotation">transduction preserves tree-ness while changing everything else</p>
+                </div>
+                
+                <div class="flow-stages">
+                    <div class="flow-stage s1">
+                        <h3>DISPATCH</h3>
+                        <p>Each node has a label. The label determines which rule fires. Different labels, different transformations.</p>
+                    </div>
+                    <div class="flow-stage s2">
+                        <h3>RECURSE</h3>
+                        <p>Enter children. Pass context down. Receive results back. Combine them into a new structure.</p>
+                    </div>
+                    <div class="flow-stage s3">
+                        <h3>HOIST</h3>
+                        <p>Absolute paths lift content to the root. Applied after recursion completes. The nested escapes.</p>
+                    </div>
+                    <div class="flow-stage s4">
+                        <h3>RESOLVE</h3>
+                        <p>References become their targets. Cycles are detected. The symbolic becomes concrete.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             MEDITATION
+             ═══════════════════════════════════════════════════════════ -->
+        <section class="meditation">
+            <div class="meditation-inner">
+                <h2>Trees transform trees.</h2>
+                <p>The transducer is not outside the tree. It is <em>of</em> the tree — a rule that fires at each node, receiving from above, synthesizing for below.</p>
+                <p>Hoisting lets structure escape structure. References let structure point to itself. Handles ensure that transformation is <em>work</em>, not fabrication.</p>
+                <p>This is a grammar for change itself.</p>
+                <div class="final">Tree → τ → Tree → τ → Tree → ...</div>
+            </div>
+        </section>
+        
+        <footer>
+            SPACETREE · TRANSDUCTION · <a href="#explore">↑ RETURN TO THE GROVE</a>
+        </footer>
+    </div>
+    
+    <script>
+        // ═══════════════════════════════════════════════════════════
+        // CUSTOM CURSOR
+        // ═══════════════════════════════════════════════════════════
+        
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorRing = document.querySelector('.cursor-ring');
+        const cursorWrapper = document.querySelector('.cursor');
+        const cursorRingWrapper = document.querySelector('.cursor-ring-wrapper');
+        
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            cursorWrapper.style.left = mouseX + 'px';
+            cursorWrapper.style.top = mouseY + 'px';
+        });
+        
+        function animateCursor() {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+            
+            cursorRingWrapper.style.left = ringX + 'px';
+            cursorRingWrapper.style.top = ringY + 'px';
+            
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+        
+        // ═══════════════════════════════════════════════════════════
+        // AMBIENT PARTICLES
+        // ═══════════════════════════════════════════════════════════
+        
+        const ambientCanvas = document.getElementById('ambient-canvas');
+        const actx = ambientCanvas.getContext('2d');
+        
+        function resizeAmbient() {
+            ambientCanvas.width = window.innerWidth;
+            ambientCanvas.height = window.innerHeight;
+        }
+        resizeAmbient();
+        window.addEventListener('resize', resizeAmbient);
+        
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            
+            reset() {
+                this.x = Math.random() * ambientCanvas.width;
+                this.y = Math.random() * ambientCanvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3 - 0.1;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.hue = Math.random() > 0.7 ? 280 : (Math.random() > 0.5 ? 160 : 35);
+                this.pulse = Math.random() * Math.PI * 2;
+                this.pulseSpeed = Math.random() * 0.02 + 0.01;
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.pulse += this.pulseSpeed;
+                
+                // Drift toward mouse slightly
+                const dx = mouseX - this.x;
+                const dy = mouseY - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 200) {
+                    this.x += dx * 0.001;
+                    this.y += dy * 0.001;
+                }
+                
+                if (this.x < 0 || this.x > ambientCanvas.width || 
+                    this.y < 0 || this.y > ambientCanvas.height) {
+                    this.reset();
+                    this.y = ambientCanvas.height + 10;
+                }
+            }
+            
+            draw() {
+                const glow = Math.sin(this.pulse) * 0.3 + 0.7;
+                actx.beginPath();
+                actx.arc(this.x, this.y, this.size * glow, 0, Math.PI * 2);
+                actx.fillStyle = `hsla(${this.hue}, 60%, 70%, ${this.opacity * glow})`;
+                actx.fill();
+                
+                // Glow effect
+                actx.beginPath();
+                actx.arc(this.x, this.y, this.size * 3 * glow, 0, Math.PI * 2);
+                actx.fillStyle = `hsla(${this.hue}, 60%, 70%, ${this.opacity * 0.1 * glow})`;
+                actx.fill();
+            }
+        }
+        
+        const particles = Array.from({ length: 80 }, () => new Particle());
+        
+        function animateAmbient() {
+            actx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+            
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            
+            requestAnimationFrame(animateAmbient);
+        }
+        animateAmbient();
+        
+        // ═══════════════════════════════════════════════════════════
+        // HERO TREE - Organic growing tree
+        // ═══════════════════════════════════════════════════════════
+        
+        const heroCanvas = document.getElementById('hero-tree');
+        const hctx = heroCanvas.getContext('2d');
+        
+        function resizeHero() {
+            heroCanvas.width = window.innerWidth;
+            heroCanvas.height = window.innerHeight;
+        }
+        resizeHero();
+        window.addEventListener('resize', resizeHero);
+        
+        class TreeNode {
+            constructor(x, y, depth, angle, parent = null) {
+                this.x = x;
+                this.y = y;
+                this.targetX = x;
+                this.targetY = y;
+                this.depth = depth;
+                this.angle = angle;
+                this.parent = parent;
+                this.children = [];
+                this.pulse = Math.random() * Math.PI * 2;
+                this.pulseSpeed = 0.02 + Math.random() * 0.02;
+                this.size = Math.max(3, 12 - depth * 2);
+                this.grown = false;
+                this.growProgress = 0;
+                this.hue = depth < 2 ? 160 : (depth < 4 ? 280 : 35);
+            }
+            
+            grow() {
+                if (this.depth >= 5 || this.grown) return;
+                this.grown = true;
+                
+                const numChildren = this.depth === 0 ? 3 : (Math.random() > 0.3 ? 2 : 1);
+                const spread = Math.PI / (2 + this.depth);
+                
+                for (let i = 0; i < numChildren; i++) {
+                    const childAngle = this.angle + (i - (numChildren - 1) / 2) * spread + (Math.random() - 0.5) * 0.3;
+                    const length = 60 + Math.random() * 40 - this.depth * 8;
+                    const childX = this.x + Math.cos(childAngle) * length;
+                    const childY = this.y + Math.sin(childAngle) * length;
+                    
+                    const child = new TreeNode(childX, childY, this.depth + 1, childAngle, this);
+                    this.children.push(child);
+                    
+                    setTimeout(() => child.grow(), 200 + Math.random() * 400);
+                }
+            }
+            
+            update() {
+                this.pulse += this.pulseSpeed;
+                if (this.growProgress < 1) {
+                    this.growProgress += 0.02;
+                }
+                
+                // Slight sway
+                const sway = Math.sin(this.pulse + this.depth) * (2 + this.depth);
+                this.x = this.targetX + sway;
+                
+                this.children.forEach(c => c.update());
+            }
+            
+            draw() {
+                const glow = Math.sin(this.pulse) * 0.3 + 0.7;
+                const alpha = this.growProgress;
+                
+                // Draw connection to parent
+                if (this.parent) {
+                    const gradient = hctx.createLinearGradient(
+                        this.parent.x, this.parent.y, this.x, this.y
+                    );
+                    gradient.addColorStop(0, `hsla(${this.parent.hue}, 50%, 50%, ${0.3 * alpha})`);
+                    gradient.addColorStop(1, `hsla(${this.hue}, 50%, 50%, ${0.3 * alpha})`);
+                    
+                    hctx.beginPath();
+                    hctx.moveTo(this.parent.x, this.parent.y);
+                    hctx.lineTo(this.x, this.y);
+                    hctx.strokeStyle = gradient;
+                    hctx.lineWidth = Math.max(1, 4 - this.depth * 0.5);
+                    hctx.stroke();
+                }
+                
+                // Draw node
+                hctx.beginPath();
+                hctx.arc(this.x, this.y, this.size * glow * alpha, 0, Math.PI * 2);
+                hctx.fillStyle = `hsla(${this.hue}, 60%, 60%, ${0.8 * alpha})`;
+                hctx.fill();
+                
+                // Glow
+                hctx.beginPath();
+                hctx.arc(this.x, this.y, this.size * 2.5 * glow * alpha, 0, Math.PI * 2);
+                hctx.fillStyle = `hsla(${this.hue}, 60%, 60%, ${0.15 * alpha * glow})`;
+                hctx.fill();
+                
+                this.children.forEach(c => c.draw());
+            }
+        }
+        
+        const heroRoot = new TreeNode(
+            window.innerWidth / 2,
+            window.innerHeight / 2 - 50,
+            0,
+            -Math.PI / 2
+        );
+        
+        setTimeout(() => heroRoot.grow(), 500);
+        
+        function animateHeroTree() {
+            hctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+            heroRoot.update();
+            heroRoot.draw();
+            requestAnimationFrame(animateHeroTree);
+        }
+        animateHeroTree();
+        
+        // ═══════════════════════════════════════════════════════════
+        // EXPLORATION CANVAS - Interactive tree
+        // ═══════════════════════════════════════════════════════════
+        
+        const expCanvas = document.getElementById('exploration-canvas');
+        const ectx = expCanvas.getContext('2d');
+        const nodeInfo = document.getElementById('node-info');
+        
+        // High DPI
+        const dpr = window.devicePixelRatio || 1;
+        const expRect = expCanvas.getBoundingClientRect();
+        expCanvas.width = expRect.width * dpr;
+        expCanvas.height = expRect.height * dpr;
+        ectx.scale(dpr, dpr);
+        expCanvas.style.width = expRect.width + 'px';
+        expCanvas.style.height = expRect.height + 'px';
+        
+        const EW = expRect.width;
+        const EH = expRect.height;
+        
+        const explorationNodes = [
+            { id: 'root', label: 'module', x: EW/2, y: 60, children: ['imports', 'body', 'exports'], path: '/' },
+            { id: 'imports', label: 'imports', x: EW/4, y: 160, children: ['imp1', 'imp2'], path: '/imports' },
+            { id: 'body', label: 'body', x: EW/2, y: 160, children: ['fn1', 'fn2'], path: '/body' },
+            { id: 'exports', label: 'exports', x: 3*EW/4, y: 160, children: ['exp1'], path: '/exports' },
+            { id: 'imp1', label: '"react"', x: EW/6, y: 280, children: [], path: '/imports/0' },
+            { id: 'imp2', label: '"utils"', x: EW/3, y: 280, children: [], path: '/imports/1' },
+            { id: 'fn1', label: 'function', x: EW/2 - 60, y: 280, children: ['params', 'fnbody'], path: '/body/fn1' },
+            { id: 'fn2', label: 'const', x: EW/2 + 60, y: 280, children: [], path: '/body/fn2' },
+            { id: 'exp1', label: 'default', x: 3*EW/4, y: 280, children: [], path: '/exports/default' },
+            { id: 'params', label: '(x, y)', x: EW/2 - 100, y: 400, children: [], path: '/body/fn1/params' },
+            { id: 'fnbody', label: 'return', x: EW/2 - 20, y: 400, children: ['expr'], path: '/body/fn1/body' },
+            { id: 'expr', label: 'x + y', x: EW/2 - 20, y: 500, children: [], path: '/body/fn1/body/expr' }
+        ];
+        
+        // Add interactivity state
+        explorationNodes.forEach(n => {
+            n.pulse = Math.random() * Math.PI * 2;
+            n.hover = 0;
+            n.baseX = n.x;
+            n.baseY = n.y;
+            n.expanded = true;
+        });
+        
+        let hoveredNode = null;
+        let expMouseX = 0, expMouseY = 0;
+        
+        expCanvas.addEventListener('mousemove', (e) => {
+            const rect = expCanvas.getBoundingClientRect();
+            expMouseX = e.clientX - rect.left;
+            expMouseY = e.clientY - rect.top;
+            
+            hoveredNode = null;
+            for (const node of explorationNodes) {
+                const dx = expMouseX - node.x;
+                const dy = expMouseY - node.y;
+                if (Math.sqrt(dx*dx + dy*dy) < 30) {
+                    hoveredNode = node;
+                    break;
+                }
+            }
+            
+            if (hoveredNode) {
+                cursorWrapper.classList.add('hovering');
+                cursorRingWrapper.classList.add('hovering');
+                nodeInfo.classList.add('visible');
+                nodeInfo.querySelector('.label').textContent = hoveredNode.label;
+                nodeInfo.querySelector('.path').textContent = hoveredNode.path;
+            } else {
+                cursorWrapper.classList.remove('hovering');
+                cursorRingWrapper.classList.remove('hovering');
+                nodeInfo.classList.remove('visible');
+            }
+        });
+        
+        function getExpNode(id) {
+            return explorationNodes.find(n => n.id === id);
+        }
+        
+        function drawExpEdge(from, to, intensity = 1) {
+            const gradient = ectx.createLinearGradient(from.x, from.y, to.x, to.y);
+            gradient.addColorStop(0, `rgba(126, 184, 162, ${0.4 * intensity})`);
+            gradient.addColorStop(1, `rgba(126, 184, 162, ${0.2 * intensity})`);
+            
+            ectx.beginPath();
+            ectx.moveTo(from.x, from.y + 20);
+            ectx.lineTo(to.x, to.y - 20);
+            ectx.strokeStyle = gradient;
+            ectx.lineWidth = 2 * intensity;
+            ectx.stroke();
+            
+            // Data flow particles
+            if (intensity > 0.5) {
+                const t = (Date.now() % 2000) / 2000;
+                const px = from.x + (to.x - from.x) * t;
+                const py = from.y + 20 + (to.y - 20 - from.y - 20) * t;
+                
+                ectx.beginPath();
+                ectx.arc(px, py, 3, 0, Math.PI * 2);
+                ectx.fillStyle = `rgba(126, 184, 162, ${0.8 * intensity})`;
+                ectx.fill();
+            }
+        }
+        
+        function drawExpNode(node) {
+            const isHovered = node === hoveredNode;
+            const targetHover = isHovered ? 1 : 0;
+            node.hover += (targetHover - node.hover) * 0.1;
+            
+            node.pulse += 0.03;
+            const breathe = Math.sin(node.pulse) * 0.15 + 1;
+            
+            // Slight movement toward mouse when nearby
+            const dx = expMouseX - node.baseX;
+            const dy = expMouseY - node.baseY;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            if (dist < 150) {
+                const pull = (150 - dist) / 150 * 10;
+                node.x = node.baseX + (dx / dist) * pull;
+                node.y = node.baseY + (dy / dist) * pull;
+            } else {
+                node.x += (node.baseX - node.x) * 0.1;
+                node.y += (node.baseY - node.y) * 0.1;
+            }
+            
+            const size = 25 * breathe * (1 + node.hover * 0.3);
+            
+            // Outer glow
+            const glowSize = size * (1.5 + node.hover);
+            const gradient = ectx.createRadialGradient(node.x, node.y, 0, node.x, node.y, glowSize);
+            gradient.addColorStop(0, `rgba(126, 184, 162, ${0.3 + node.hover * 0.3})`);
+            gradient.addColorStop(0.5, `rgba(126, 184, 162, ${0.1 + node.hover * 0.1})`);
+            gradient.addColorStop(1, 'transparent');
+            
+            ectx.beginPath();
+            ectx.arc(node.x, node.y, glowSize, 0, Math.PI * 2);
+            ectx.fillStyle = gradient;
+            ectx.fill();
+            
+            // Node body
+            ectx.beginPath();
+            ectx.arc(node.x, node.y, size * 0.6, 0, Math.PI * 2);
+            ectx.fillStyle = `rgba(8, 8, 12, ${0.9})`;
+            ectx.fill();
+            ectx.strokeStyle = `rgba(126, 184, 162, ${0.6 + node.hover * 0.4})`;
+            ectx.lineWidth = 1 + node.hover;
+            ectx.stroke();
+            
+            // Label
+            ectx.font = `${12 + node.hover * 2}px JetBrains Mono`;
+            ectx.fillStyle = `rgba(232, 228, 217, ${0.8 + node.hover * 0.2})`;
+            ectx.textAlign = 'center';
+            ectx.textBaseline = 'middle';
+            ectx.fillText(node.label, node.x, node.y);
+        }
+        
+        function animateExploration() {
+            ectx.clearRect(0, 0, EW, EH);
+            
+            // Draw edges
+            for (const node of explorationNodes) {
+                for (const childId of node.children) {
+                    const child = getExpNode(childId);
+                    if (child) {
+                        const intensity = (node === hoveredNode || child === hoveredNode) ? 1 : 0.5;
+                        drawExpEdge(node, child, intensity);
+                    }
+                }
+            }
+            
+            // Draw nodes
+            for (const node of explorationNodes) {
+                drawExpNode(node);
+            }
+            
+            requestAnimationFrame(animateExploration);
+        }
+        animateExploration();
+        
+        // ═══════════════════════════════════════════════════════════
+        // SCROLL ANIMATIONS
+        // ═══════════════════════════════════════════════════════════
+        
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.concept').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

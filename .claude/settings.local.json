@@ -25,6 +25,6 @@
   },
   "env": {
     "ANTHROPIC_BASE_URL": "https://compat.bitagent.dev",
-    "ANTHROPIC_CUSTOM_HEADERS": "x-gateway-credential:gw_5a3c7461ef98dc4412e147373d815f628f94455a44861e169971cb84fcf08581"
+    "ANTHROPIC_CUSTOM_HEADERS": "x-gateway-credential:gw_d1ee24b6d5ab9669b1e13bc37a484ac0a740ff6a374328b6218bd136648690af"
   }
 }

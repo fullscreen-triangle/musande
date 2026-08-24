@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On Causality — A Concept Study in Four Movements</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #0d0a07;
+    --pitch: #07050300;
+    --surface: #181208;
+    --surface-2: #221a10;
+    --bone: #ede4d2;
+    --bone-dim: #b5a98f;
+    --muted: #7a7060;
+    --rule: #3a3024;
+    --rule-bright: #5a4a35;
+    --ember: #f5a93a;
+    --ember-2: #ffc966;
+    --ember-deep: #d97824;
+    --ember-dim: #7a4a1a;
+    --counter: #4a8fc7;
+    --counter-dim: #1f3a55;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--bone);
+    font-family: 'Spectral', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.65;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  /* Atmosphere — warm vignette */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(245, 169, 58, 0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 80% at 50% 100%, rgba(217, 120, 36, 0.03) 0%, transparent 60%);
+  }
+
+  /* Film grain */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.4;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 0 0.6 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  main { position: relative; z-index: 3; }
+
+  /* ============================ HERO ============================ */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    padding: 2.5rem 6vw 4rem;
+    position: relative;
+  }
+
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.9rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+  }
+
+  .meta-bar .ember-mark {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--ember);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--ember);
+    margin-right: 0.6rem;
+    vertical-align: middle;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; box-shadow: 0 0 4px var(--ember); }
+    50% { opacity: 1; box-shadow: 0 0 16px var(--ember); }
+  }
+
+  .hero-center {
+    display: grid;
+    align-content: center;
+    gap: 3rem;
+    padding: 8vh 0;
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 9vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: var(--bone);
+    max-width: 14ch;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--ember);
+    font-weight: 400;
+    text-shadow: 0 0 30px rgba(245, 169, 58, 0.3);
+  }
+
+  .hero-sub {
+    font-family: 'Spectral', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    color: var(--bone-dim);
+    max-width: 56ch;
+  }
+
+  .hero-figure {
+    margin: 4vh 0;
+  }
+
+  .chain {
+    width: 100%;
+    height: 80px;
+    overflow: visible;
+  }
+
+  .chain-line {
+    stroke: var(--rule);
+    stroke-width: 1;
+    fill: none;
+  }
+
+  .chain-line.lit {
+    stroke: var(--ember);
+    stroke-width: 1.5;
+    filter: drop-shadow(0 0 4px var(--ember));
+  }
+
+  .chain-dot {
+    fill: var(--surface-2);
+    stroke: var(--rule-bright);
+    stroke-width: 1;
+    transition: all 0.15s ease;
+  }
+
+  .chain-dot.lit {
+    fill: var(--ember);
+    stroke: var(--ember-2);
+    filter: drop-shadow(0 0 12px var(--ember));
+  }
+
+  .hero-foot {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: end;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  .hero-foot .toc {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-foot a {
+    color: var(--bone-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+
+  .hero-foot a:hover {
+    color: var(--ember);
+    border-bottom-color: var(--ember);
+  }
+
+  /* ============================ MOVEMENTS ============================ */
+  .movement {
+    padding: 8rem 6vw;
+    border-top: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .movement-header {
+    max-width: 1300px;
+    margin: 0 auto 4rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    align-items: end;
+  }
+
+  .movement-num {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(4rem, 9vw, 7rem);
+    line-height: 0.85;
+    color: var(--ember-dim);
+    letter-spacing: -0.03em;
+  }
+
+  .movement-num span {
+    color: var(--ember);
+  }
+
+  .movement-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--ember);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .movement-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin-bottom: 1.5rem;
+  }
+
+  .movement-title em {
+    font-style: italic;
+    color: var(--ember);
+  }
+
+  .movement-lede {
+    font-family: 'Spectral', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+    color: var(--bone-dim);
+    max-width: 56ch;
+    line-height: 1.55;
+  }
+
+  .demo-frame {
+    max-width: 1300px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 3rem 3rem 2rem;
+    position: relative;
+  }
+
+  .demo-frame::before {
+    content: attr(data-label);
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    background: var(--ember);
+    color: var(--void);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 5px 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .demo-frame::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    border-top: 1px solid var(--rule-bright);
+    border-right: 1px solid var(--rule-bright);
+  }
+
+  .reflection {
+    max-width: 1300px;
+    margin: 3rem auto 0;
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    line-height: 1.4;
+    color: var(--bone);
+    border-left: 2px solid var(--ember);
+    padding-left: 2rem;
+    max-width: 56ch;
+  }
+
+  /* ============================ MOVEMENT I — MICHOTTE ============================ */
+  .michotte-stage {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .michotte-stage::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rule-bright) 20%, var(--rule-bright) 80%, transparent);
+  }
+
+  .michotte-stage svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .ball {
+    transition: fill 0.2s;
+  }
+
+  .ball.a { fill: var(--ember); filter: drop-shadow(0 0 10px var(--ember-deep)); }
+  .ball.b { fill: var(--bone); filter: drop-shadow(0 0 6px rgba(237, 228, 210, 0.4)); }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .control-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .control-label .value {
+    color: var(--ember);
+    font-weight: 700;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 2px;
+    background: var(--rule-bright);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: var(--ember);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(245, 169, 58, 0.4);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: var(--ember);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(245, 169, 58, 0.4);
+  }
+
+  .verdict {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--void);
+    border: 1px solid var(--rule);
+    margin-top: 1.5rem;
+  }
+
+  .verdict-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .verdict-text {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    color: var(--ember);
+    transition: color 0.4s;
+  }
+
+  .verdict-text.weak { color: var(--bone-dim); }
+  .verdict-text.none { color: var(--muted); }
+
+  .play-btn {
+    background: transparent;
+    border: 1px solid var(--ember);
+    color: var(--ember);
+    padding: 0.75rem 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .play-btn:hover {
+    background: var(--ember);
+    color: var(--void);
+  }
+
+  /* ============================ MOVEMENT II — COUNTERFACTUAL ============================ */
+  .counterfactual {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .timeline {
+    background: var(--surface-2);
+    border: 1px solid var(--rule);
+    padding: 1.5rem 2rem;
+    position: relative;
+    min-height: 140px;
+  }
+
+  .timeline-label {
+    position: absolute;
+    top: 1rem;
+    left: 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+
+  .timeline.actual .timeline-label { color: var(--ember); }
+  .timeline.counter .timeline-label { color: var(--counter); }
+
+  .timeline-svg {
+    width: 100%;
+    height: 90px;
+    display: block;
+    margin-top: 1.5rem;
+  }
+
+  .domino {
+    fill: var(--surface);
+    stroke: var(--bone-dim);
+    stroke-width: 1.2;
+    transition: all 0.4s ease;
+    transform-origin: bottom center;
+    transform-box: fill-box;
+  }
+
+  .timeline.actual .domino.fallen {
+    fill: var(--ember-dim);
+    stroke: var(--ember);
+    transform: rotate(75deg) translateX(8px);
+  }
+
+  .spark {
+    fill: var(--ember);
+    filter: drop-shadow(0 0 12px var(--ember));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .spark.lit { opacity: 1; }
+
+  .gap-arrow {
+    width: 100%;
+    text-align: center;
+    margin: 0.5rem 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ember);
+  }
+
+  .gap-arrow span {
+    display: inline-block;
+    padding: 0 1.5rem;
+    background: var(--surface);
+    position: relative;
+  }
+
+  .cf-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .cf-readout {
+    font-family: 'Spectral', serif;
+    font-style: italic;
+    color: var(--bone-dim);
+    font-size: 0.95rem;
+  }
+
+  .cf-readout strong {
+    font-weight: 500;
+    font-style: normal;
+    color: var(--ember);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  /* ============================ MOVEMENT III — CONFOUNDER ============================ */
+  .confounder-stage {
+    position: relative;
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--rule);
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .confounder-stage svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .conf-line {
+    fill: none;
+    stroke-width: 2;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .conf-line.a { stroke: var(--ember); }
+  .conf-line.b { stroke: var(--bone); }
+  .conf-line.hidden { 
+    stroke: var(--counter); 
+    stroke-dasharray: 4 4;
+    opacity: 0;
+  }
+  .revealed .conf-line.hidden { opacity: 1; }
+
+  .conf-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    fill: var(--bone-dim);
+  }
+
+  .conf-label.hidden {
+    fill: var(--counter);
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  .revealed .conf-label.hidden { opacity: 1; }
+
+  .conf-arrow {
+    stroke: var(--counter);
+    stroke-width: 1.2;
+    fill: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    stroke-dasharray: 3 3;
+  }
+  .revealed .conf-arrow { opacity: 0.7; }
+
+  .conf-axis {
+    stroke: var(--rule-bright);
+    stroke-width: 1;
+  }
+
+  .conf-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0 0.5rem;
+  }
+
+  .conf-readout {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--bone-dim);
+    transition: color 0.5s;
+  }
+
+  .revealed .conf-readout { color: var(--ember); }
+
+  /* ============================ MOVEMENT IV — LIGHT CONE ============================ */
+  .lightcone-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    background: 
+      radial-gradient(ellipse at center, rgba(245, 169, 58, 0.04) 0%, transparent 50%),
+      var(--surface-2);
+    border: 1px solid var(--rule);
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .lightcone-stage svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+  }
+
+  .cone-region {
+    transition: opacity 0.3s;
+  }
+
+  .cone-fill-future { fill: rgba(245, 169, 58, 0.07); }
+  .cone-fill-past { fill: rgba(74, 143, 199, 0.06); }
+  .cone-line {
+    stroke: var(--ember);
+    stroke-width: 1;
+    fill: none;
+    stroke-dasharray: 4 3;
+    opacity: 0.6;
+  }
+
+  .cone-line.past {
+    stroke: var(--counter);
+  }
+
+  .cone-axis {
+    stroke: var(--rule-bright);
+    stroke-width: 0.8;
+  }
+
+  .cone-axis-label, .cone-region-label {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    fill: var(--bone-dim);
+  }
+
+  .cone-region-label-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    fill: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .cone-event {
+    fill: var(--bone);
+    filter: drop-shadow(0 0 8px var(--bone));
+  }
+
+  .cone-test {
+    fill: var(--ember);
+    stroke: var(--ember-2);
+    stroke-width: 1.5;
+    filter: drop-shadow(0 0 10px var(--ember));
+    cursor: grab;
+  }
+  .cone-test:active { cursor: grabbing; }
+
+  .cone-connector {
+    stroke: var(--ember);
+    stroke-width: 1;
+    fill: none;
+    stroke-dasharray: 2 3;
+    opacity: 0.6;
+  }
+
+  .cone-readout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 0 0.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .cone-readout-cell {
+    text-align: center;
+    padding: 1rem;
+    background: var(--void);
+    border: 1px solid var(--rule);
+    transition: all 0.3s;
+  }
+
+  .cone-readout-cell.active {
+    border-color: var(--ember);
+    background: rgba(245, 169, 58, 0.05);
+  }
+
+  .cone-readout-cell .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .cone-readout-cell.active .label { color: var(--ember); }
+
+  .cone-readout-cell .text {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--bone-dim);
+  }
+
+  .cone-readout-cell.active .text { color: var(--bone); }
+
+  /* ============================ CODA ============================ */
+  .coda {
+    padding: 10rem 6vw 6rem;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .coda-mark {
+    display: block;
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(180deg, transparent, var(--ember), transparent);
+    margin: 0 auto 4rem;
+  }
+
+  .coda-text {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    line-height: 1.35;
+    max-width: 30ch;
+    margin: 0 auto;
+    color: var(--bone);
+    letter-spacing: -0.01em;
+  }
+
+  .coda-text em {
+    color: var(--ember);
+    font-style: normal;
+  }
+
+  /* ============================ FOOTER ============================ */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 3rem 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  /* ============================ RESPONSIVE ============================ */
+  @media (max-width: 900px) {
+    .movement-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .controls { grid-template-columns: 1fr; gap: 1.25rem; }
+    .cone-readout { grid-template-columns: 1fr; }
+    .demo-frame { padding: 2.5rem 1.5rem 1.5rem; }
+    .hero-foot { grid-template-columns: 1fr; }
+    .meta-bar { flex-wrap: wrap; gap: 0.5rem; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <header class="meta-bar">
+    <span><span class="ember-mark"></span>Concept Study № 02</span>
+    <span>On Causality</span>
+    <span>MMXXVI</span>
+  </header>
+
+  <div class="hero-center">
+    <h1 class="hero-title">
+      Cause is the <em>shape</em> we give to <em>time</em>.
+    </h1>
+
+    <div class="hero-figure">
+      <svg class="chain" viewBox="0 0 800 80" preserveAspectRatio="xMidYMid meet">
+        <!-- lines first so dots sit on top -->
+        <line class="chain-line" data-i="0" x1="56" y1="40" x2="144" y2="40"/>
+        <line class="chain-line" data-i="1" x1="156" y1="40" x2="244" y2="40"/>
+        <line class="chain-line" data-i="2" x1="256" y1="40" x2="344" y2="40"/>
+        <line class="chain-line" data-i="3" x1="356" y1="40" x2="444" y2="40"/>
+        <line class="chain-line" data-i="4" x1="456" y1="40" x2="544" y2="40"/>
+        <line class="chain-line" data-i="5" x1="556" y1="40" x2="644" y2="40"/>
+        <line class="chain-line" data-i="6" x1="656" y1="40" x2="744" y2="40"/>
+        <!-- dots -->
+        <circle class="chain-dot" data-i="0" cx="50" cy="40" r="7"/>
+        <circle class="chain-dot" data-i="1" cx="150" cy="40" r="7"/>
+        <circle class="chain-dot" data-i="2" cx="250" cy="40" r="7"/>
+        <circle class="chain-dot" data-i="3" cx="350" cy="40" r="7"/>
+        <circle class="chain-dot" data-i="4" cx="450" cy="40" r="7"/>
+        <circle class="chain-dot" data-i="5" cx="550" cy="40" r="7"/>
+        <circle class="chain-dot" data-i="6" cx="650" cy="40" r="7"/>
+        <circle class="chain-dot" data-i="7" cx="750" cy="40" r="7"/>
+      </svg>
+    </div>
+
+    <p class="hero-sub">
+      Four propositions, drawn out in light. We will look at what we think we see when we say <em>A caused B</em>, and find that the picture is stranger than it first appeared — that causation is something we infer, something defined by what didn't happen, something easily mistaken for its shadow, and something the universe itself imposes hard limits upon.
+    </p>
+  </div>
+
+  <div class="hero-foot">
+    <div class="toc">
+      <a href="#m1">i. The Launching</a>
+      <a href="#m2">ii. The Shadow</a>
+      <a href="#m3">iii. The Hidden Hand</a>
+      <a href="#m4">iv. The Cone</a>
+    </div>
+    <span>Scroll →</span>
+  </div>
+</section>
+
+<!-- ============================ MOVEMENT I — MICHOTTE ============================ -->
+<section class="movement" id="m1">
+  <header class="movement-header">
+    <div class="movement-num">i<span>.</span></div>
+    <div>
+      <span class="movement-tag">Movement One — The Perception of Cause</span>
+      <h2 class="movement-title">The <em>Launching</em> Effect, after Michotte.</h2>
+      <p class="movement-lede">
+        Two dots. One moves, touches the other, and the second begins to move. We do not infer that the first caused the second — we <em>see</em> it. Or so it feels. Adjust the timing and the spacing. Watch causation appear and dissolve in your eye, while nothing in the world has changed but a few milliseconds.
+      </p>
+    </div>
+  </header>
+
+  <div class="demo-frame" data-label="Demonstration / Live">
+    <div class="michotte-stage">
+      <svg viewBox="0 0 700 220" preserveAspectRatio="xMidYMid meet">
+        <circle id="ball-a" class="ball a" cx="100" cy="110" r="18"/>
+        <circle id="ball-b" class="ball b" cx="400" cy="110" r="18"/>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <div class="control">
+        <div class="control-label">
+          <span>Temporal Gap τ</span>
+          <span class="value" id="tau-value">0 ms</span>
+        </div>
+        <input type="range" id="tau-slider" min="0" max="800" value="0" step="10">
+      </div>
+      <div class="control">
+        <div class="control-label">
+          <span>Spatial Gap δ</span>
+          <span class="value" id="delta-value">0 px</span>
+        </div>
+        <input type="range" id="delta-slider" min="0" max="120" value="0" step="2">
+      </div>
+      <button class="play-btn" id="michotte-replay">Replay</button>
+    </div>
+
+    <div class="verdict">
+      <span class="verdict-label">What you perceive</span>
+      <div class="verdict-text" id="verdict-text">Direct causation</div>
+    </div>
+  </div>
+
+  <p class="reflection">
+    Hume looked for causation in the world and could not find it — only succession, regularity, expectation. Here is succession in a glass jar: you can tune it until causation arrives, then tune a hair further, and watch it leave.
+  </p>
+</section>
+
+<!-- ============================ MOVEMENT II — COUNTERFACTUAL ============================ -->
+<section class="movement" id="m2">
+  <header class="movement-header">
+    <div class="movement-num">ii<span>.</span></div>
+    <div>
+      <span class="movement-tag">Movement Two — Causation as Difference</span>
+      <h2 class="movement-title">The <em>shadow</em> world; the unborn alternative.</h2>
+      <p class="movement-lede">
+        To say <em>A caused B</em> is to say: had A not occurred, B would not have either. Causation lives in the gap between worlds — between what happened, and what would have happened otherwise. Below, two lanes. Above, the world that contains the spark. Below, the same world without it.
+      </p>
+    </div>
+  </header>
+
+  <div class="demo-frame" data-label="Demonstration / Two Worlds">
+    <div class="counterfactual" id="cf-stage">
+      <div class="timeline actual">
+        <span class="timeline-label">▲ Actual world — the spark occurred</span>
+        <svg class="timeline-svg" viewBox="0 0 700 90" preserveAspectRatio="xMidYMid meet">
+          <!-- baseline -->
+          <line x1="20" y1="80" x2="680" y2="80" stroke="var(--rule)" stroke-width="0.5"/>
+          <!-- spark -->
+          <g class="spark-group">
+            <circle class="spark" id="spark-a" cx="50" cy="50" r="9"/>
+          </g>
+          <!-- dominoes — 8 of them -->
+          <rect class="domino" data-i="0" x="120" y="30" width="10" height="50"/>
+          <rect class="domino" data-i="1" x="180" y="30" width="10" height="50"/>
+          <rect class="domino" data-i="2" x="240" y="30" width="10" height="50"/>
+          <rect class="domino" data-i="3" x="300" y="30" width="10" height="50"/>
+          <rect class="domino" data-i="4" x="360" y="30" width="10" height="50"/>
+          <rect class="domino" data-i="5" x="420" y="30" width="10" height="50"/>
+          <rect class="domino" data-i="6" x="480" y="30" width="10" height="50"/>
+          <rect class="domino" data-i="7" x="540" y="30" width="10" height="50"/>
+          <rect class="domino" data-i="8" x="600" y="30" width="10" height="50"/>
+        </svg>
+      </div>
+
+      <div class="timeline counter">
+        <span class="timeline-label">▽ Counterfactual — the spark removed</span>
+        <svg class="timeline-svg" viewBox="0 0 700 90" preserveAspectRatio="xMidYMid meet">
+          <line x1="20" y1="80" x2="680" y2="80" stroke="var(--rule)" stroke-width="0.5"/>
+          <!-- ghost spark — empty silhouette -->
+          <circle cx="50" cy="50" r="9" fill="none" stroke="var(--counter-dim)" stroke-width="1" stroke-dasharray="2 2"/>
+          <!-- dominoes — never fall -->
+          <rect class="domino" x="120" y="30" width="10" height="50"/>
+          <rect class="domino" x="180" y="30" width="10" height="50"/>
+          <rect class="domino" x="240" y="30" width="10" height="50"/>
+          <rect class="domino" x="300" y="30" width="10" height="50"/>
+          <rect class="domino" x="360" y="30" width="10" height="50"/>
+          <rect class="domino" x="420" y="30" width="10" height="50"/>
+          <rect class="domino" x="480" y="30" width="10" height="50"/>
+          <rect class="domino" x="540" y="30" width="10" height="50"/>
+          <rect class="domino" x="600" y="30" width="10" height="50"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="cf-controls">
+      <p class="cf-readout">
+        <strong>The causal effect</strong> is precisely the difference between these two scenes — eight fallen tiles where there might have been none.
+      </p>
+      <button class="play-btn" id="cf-replay">Replay</button>
+    </div>
+  </div>
+
+  <p class="reflection">
+    Notice that to identify any cause is to imagine a world in which it didn't occur. We rarely speak this aloud, but every causal claim we make has a ghost-twin we never visit — the world without the cause, holding still.
+  </p>
+</section>
+
+<!-- ============================ MOVEMENT III — CONFOUNDER ============================ -->
+<section class="movement" id="m3">
+  <header class="movement-header">
+    <div class="movement-num">iii<span>.</span></div>
+    <div>
+      <span class="movement-tag">Movement Three — Spurious Causation</span>
+      <h2 class="movement-title">Two lines that move <em>together</em> are not always speaking to each other.</h2>
+      <p class="movement-lede">
+        Ice cream sales rise. Drownings rise. They march in step through every summer. But ice cream is innocent. Both are answering to a third voice that the eye cannot see at first — the heat. Causation is often somewhere other than where the correlation points.
+      </p>
+    </div>
+  </header>
+
+  <div class="demo-frame" data-label="Demonstration / Reveal">
+    <div class="confounder-stage" id="confounder">
+      <svg viewBox="0 0 700 320" preserveAspectRatio="xMidYMid meet">
+        <!-- axes -->
+        <line class="conf-axis" x1="60" y1="40" x2="60" y2="280"/>
+        <line class="conf-axis" x1="60" y1="280" x2="660" y2="280"/>
+        
+        <!-- the hidden cause line at the top (hidden by default) -->
+        <path class="conf-line hidden" id="line-c" 
+              d="M 70 80 L 130 75 L 190 90 L 250 70 L 310 60 L 370 65 L 430 80 L 490 95 L 550 85 L 610 75 L 660 70"/>
+        <text class="conf-label hidden" x="668" y="74">C — heat</text>
+        
+        <!-- visible line A -->
+        <path class="conf-line a" id="line-a"
+              d="M 70 220 L 130 215 L 190 225 L 250 210 L 310 200 L 370 205 L 430 215 L 490 225 L 550 220 L 610 210 L 660 205"/>
+        <text class="conf-label" x="668" y="209" style="fill:var(--ember)">A — ice cream</text>
+        
+        <!-- visible line B -->
+        <path class="conf-line b" id="line-b"
+              d="M 70 250 L 130 245 L 190 255 L 250 240 L 310 230 L 370 235 L 430 245 L 490 255 L 550 250 L 610 240 L 660 235"/>
+        <text class="conf-label" x="668" y="239" style="fill:var(--bone)">B — drownings</text>
+        
+        <!-- arrows from C to A and B (hidden by default) -->
+        <path class="conf-arrow" d="M 200 95 Q 200 150 200 215" marker-end="url(#cf-arrowhead)"/>
+        <path class="conf-arrow" d="M 200 95 Q 200 175 200 245" marker-end="url(#cf-arrowhead)"/>
+        <path class="conf-arrow" d="M 500 95 Q 500 150 500 220" marker-end="url(#cf-arrowhead)"/>
+        <path class="conf-arrow" d="M 500 95 Q 500 175 500 250" marker-end="url(#cf-arrowhead)"/>
+        
+        <!-- the question mark (visible when not revealed) -->
+        <text id="false-arrow" x="160" y="240" font-family="DM Serif Display" font-style="italic" font-size="14" fill="var(--muted)">A → B  ?</text>
+        
+        <defs>
+          <marker id="cf-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--counter)"/>
+          </marker>
+        </defs>
+        
+        <!-- y-axis label -->
+        <text class="cone-axis-label" x="50" y="155" transform="rotate(-90 50 155)" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="Space Mono, monospace" letter-spacing="0.15em">VALUE →</text>
+        <!-- x-axis label -->
+        <text class="cone-axis-label" x="360" y="305" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="Space Mono, monospace" letter-spacing="0.15em">TIME (months)</text>
+      </svg>
+    </div>
+
+    <div class="conf-controls">
+      <p class="conf-readout" id="conf-readout">
+        A and B move together. The eye sees a relation. It does not see what causes that relation.
+      </p>
+      <button class="play-btn" id="reveal-btn">Reveal the hidden cause</button>
+    </div>
+  </div>
+
+  <p class="reflection">
+    Every visible correlation is the surface of something. Sometimes the surface goes all the way down, and A truly causes B. Often it does not, and the truth is hiding above, or beneath, or to the side — pulling on both at once.
+  </p>
+</section>
+
+<!-- ============================ MOVEMENT IV — LIGHT CONE ============================ -->
+<section class="movement" id="m4">
+  <header class="movement-header">
+    <div class="movement-num">iv<span>.</span></div>
+    <div>
+      <span class="movement-tag">Movement Four — The Limits of Cause</span>
+      <h2 class="movement-title">There are events from which you are <em>causally</em> sealed off.</h2>
+      <p class="movement-lede">
+        Causation has a maximum velocity: the speed of light. From any event in spacetime, only certain other events lie within reach — those in its future cone, which it can affect, and those in its past cone, which can have affected it. The rest is the <em>elsewhere</em>: a vast middle that no cause can ever cross. Drag the test point. See which events you can talk to.
+      </p>
+    </div>
+  </header>
+
+  <div class="demo-frame" data-label="Demonstration / Spacetime">
+    <div class="lightcone-stage">
+      <svg id="cone-svg" viewBox="0 0 800 550" preserveAspectRatio="xMidYMid meet">
+        <!-- region fills (drawn first so they sit underneath) -->
+        <!-- True 45° cones: from (400, 275), reach y=0 at x=125 and x=675; reach y=550 at x=125 and x=675 -->
+        <polygon class="cone-region cone-fill-future" points="400,275 125,0 675,0"/>
+        <polygon class="cone-region cone-fill-past" points="400,275 125,550 675,550"/>
+        
+        <!-- axes -->
+        <line class="cone-axis" x1="400" y1="20" x2="400" y2="530"/>
+        <line class="cone-axis" x1="40" y1="275" x2="760" y2="275"/>
+        
+        <!-- axis labels -->
+        <text class="cone-axis-label" x="408" y="32" font-size="14">future ↑ time</text>
+        <text class="cone-axis-label" x="408" y="528" font-size="14">↓ past</text>
+        <text class="cone-axis-label" x="755" y="270" font-size="14" text-anchor="end">space →</text>
+        
+        <!-- light cone lines at true 45° -->
+        <line class="cone-line" x1="400" y1="275" x2="125" y2="0"/>
+        <line class="cone-line" x1="400" y1="275" x2="675" y2="0"/>
+        <line class="cone-line past" x1="400" y1="275" x2="125" y2="550"/>
+        <line class="cone-line past" x1="400" y1="275" x2="675" y2="550"/>
+        
+        <!-- region labels -->
+        <text class="cone-region-label" x="400" y="100" text-anchor="middle" font-size="20">future cone</text>
+        <text class="cone-region-label-tag" x="400" y="120" text-anchor="middle">events you can affect</text>
+        
+        <text class="cone-region-label" x="400" y="460" text-anchor="middle" font-size="20">past cone</text>
+        <text class="cone-region-label-tag" x="400" y="480" text-anchor="middle">events that can have affected you</text>
+        
+        <text class="cone-region-label" x="100" y="290" text-anchor="middle" font-size="18">elsewhere</text>
+        <text class="cone-region-label-tag" x="100" y="308" text-anchor="middle">causally severed</text>
+        
+        <text class="cone-region-label" x="700" y="290" text-anchor="middle" font-size="18">elsewhere</text>
+        <text class="cone-region-label-tag" x="700" y="308" text-anchor="middle">causally severed</text>
+        
+        <!-- connector line from origin to test point -->
+        <line id="cone-connector" class="cone-connector" x1="400" y1="275" x2="600" y2="180"/>
+        
+        <!-- the central event (origin) -->
+        <circle class="cone-event" cx="400" cy="275" r="6"/>
+        <text x="408" y="270" font-family="Space Mono, monospace" font-size="9" fill="var(--bone-dim)" letter-spacing="0.15em">HERE-NOW</text>
+        
+        <!-- draggable test point -->
+        <circle id="cone-test" class="cone-test" cx="600" cy="180" r="9"/>
+      </svg>
+    </div>
+
+    <div class="cone-readout" id="cone-readout">
+      <div class="cone-readout-cell" data-region="future">
+        <span class="label">If in future cone</span>
+        <span class="text">You could yet cause it.</span>
+      </div>
+      <div class="cone-readout-cell" data-region="past">
+        <span class="label">If in past cone</span>
+        <span class="text">It could have caused you.</span>
+      </div>
+      <div class="cone-readout-cell" data-region="elsewhere">
+        <span class="label">If in elsewhere</span>
+        <span class="text">No causal relation possible.</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="reflection">
+    The universe does not allow every event to be in causal conversation with every other. Most of the cosmos, at any given moment, is unreachable by you and unreachable from you — not because of distance alone, but because light, the fastest messenger, has not had time to make the trip.
+  </p>
+</section>
+
+<!-- ============================ CODA ============================ -->
+<section class="coda">
+  <span class="coda-mark"></span>
+  <p class="coda-text">
+    Causation is not a thing we find. It is a <em>shape</em> we cast over time — sometimes truly, sometimes mistakenly, always within limits set by a universe that is patient with light.
+  </p>
+</section>
+
+<footer>
+  <span>Concept Study № 02</span>
+  <span>On Causality / Four Movements</span>
+  <span>Anno MMXXVI</span>
+</footer>
+
+</main>
+
+<script>
+// ====================== HERO CHAIN ANIMATION ======================
+(function heroChain() {
+  const dots = Array.from(document.querySelectorAll('.chain-dot'));
+  const lines = Array.from(document.querySelectorAll('.chain-line'));
+  let idx = 0;
+
+  function tick() {
+    // light current dot
+    if (idx < dots.length) {
+      dots[idx].classList.add('lit');
+    }
+    // light line BEFORE current dot (connecting prev to current)
+    if (idx > 0 && idx - 1 < lines.length) {
+      lines[idx - 1].classList.add('lit');
+    }
+    idx++;
+    if (idx > dots.length + 1) {
+      // pause then reset
+      setTimeout(() => {
+        dots.forEach(d => d.classList.remove('lit'));
+        lines.forEach(l => l.classList.remove('lit'));
+        idx = 0;
+        setTimeout(tick, 600);
+      }, 800);
+      return;
+    }
+    setTimeout(tick, 220);
+  }
+  setTimeout(tick, 1000);
+})();
+
+// ====================== MOVEMENT I — MICHOTTE ======================
+(function michotte() {
+  const ballA = document.getElementById('ball-a');
+  const ballB = document.getElementById('ball-b');
+  const tauSlider = document.getElementById('tau-slider');
+  const deltaSlider = document.getElementById('delta-slider');
+  const tauValue = document.getElementById('tau-value');
+  const deltaValue = document.getElementById('delta-value');
+  const verdictText = document.getElementById('verdict-text');
+  const replayBtn = document.getElementById('michotte-replay');
+
+  // Stage coordinates (SVG viewBox is 0 0 700 220)
+  const Y = 110;
+  const A_START = 100;
+  const B_BASE = 400;
+  const A_RADIUS = 18;
+  const B_RADIUS = 18;
+  const A_TRAVEL_TIME = 1200; // ms
+
+  let animId = null;
+  let tau = 0;
+  let delta = 0;
+  let phase = 'idle';
+  let phaseStart = 0;
+
+  function setVerdict() {
+    let verdict = '';
+    let cls = '';
+    
+    if (tau < 80 && delta < 6) {
+      verdict = 'Direct causation';
+      cls = '';
+    } else if (tau < 80 && delta < 30) {
+      verdict = 'Launching at a distance';
+      cls = '';
+    } else if (tau < 200 && delta < 30) {
+      verdict = 'Delayed launching — still causal';
+      cls = '';
+    } else if (tau < 400 && delta < 60) {
+      verdict = 'Weak causal link';
+      cls = 'weak';
+    } else if (tau < 600 || delta < 90) {
+      verdict = 'Two events, barely related';
+      cls = 'weak';
+    } else {
+      verdict = 'Independent motion';
+      cls = 'none';
+    }
+    
+    verdictText.textContent = verdict;
+    verdictText.className = 'verdict-text ' + cls;
+  }
+
+  function updateValues() {
+    tau = parseInt(tauSlider.value);
+    delta = parseInt(deltaSlider.value);
+    tauValue.textContent = tau + ' ms';
+    deltaValue.textContent = delta + ' px';
+    setVerdict();
+  }
+
+  function bTargetX() { return B_BASE + delta; }
+  function bExitX() { return bTargetX() + 280; }
+  function aContactX() { return bTargetX() - A_RADIUS - B_RADIUS; }
+
+  function reset() {
+    ballA.setAttribute('cx', A_START);
+    ballB.setAttribute('cx', bTargetX());
+  }
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 2); }
+  function easeIn(t) { return t * t; }
+
+  function frame(now) {
+    const elapsed = now - phaseStart;
+    
+    if (phase === 'a-moving') {
+      const t = Math.min(elapsed / A_TRAVEL_TIME, 1);
+      const x = lerp(A_START, aContactX(), easeOut(t));
+      ballA.setAttribute('cx', x);
+      if (t >= 1) {
+        phase = 'pause';
+        phaseStart = now;
+      }
+    } else if (phase === 'pause') {
+      if (elapsed >= tau) {
+        phase = 'b-moving';
+        phaseStart = now;
+      }
+    } else if (phase === 'b-moving') {
+      const t = Math.min(elapsed / 1000, 1);
+      const x = lerp(bTargetX(), bExitX(), easeIn(t * 0.7) + t * 0.3);
+      ballB.setAttribute('cx', x);
+      if (t >= 1) {
+        phase = 'rest';
+        phaseStart = now;
+      }
+    } else if (phase === 'rest') {
+      if (elapsed >= 800) {
+        // restart
+        reset();
+        phase = 'a-moving';
+        phaseStart = now;
+      }
+    }
+    
+    animId = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (animId) cancelAnimationFrame(animId);
+    reset();
+    phase = 'a-moving';
+    phaseStart = performance.now();
+    animId = requestAnimationFrame(frame);
+  }
+
+  tauSlider.addEventListener('input', updateValues);
+  deltaSlider.addEventListener('input', () => {
+    updateValues();
+    // adjust ball B position immediately if at rest
+    if (phase === 'rest' || phase === 'idle' || phase === 'pause') {
+      ballB.setAttribute('cx', bTargetX());
+    }
+  });
+  replayBtn.addEventListener('click', start);
+
+  updateValues();
+  reset();
+  start();
+})();
+
+// ====================== MOVEMENT II — COUNTERFACTUAL ======================
+(function counterfactual() {
+  const spark = document.getElementById('spark-a');
+  const dominoes = document.querySelectorAll('.timeline.actual .domino');
+  const replayBtn = document.getElementById('cf-replay');
+
+  let timeoutIds = [];
+
+  function clearTimers() {
+    timeoutIds.forEach(id => clearTimeout(id));
+    timeoutIds = [];
+  }
+
+  function reset() {
+    clearTimers();
+    spark.classList.remove('lit');
+    dominoes.forEach(d => d.classList.remove('fallen'));
+  }
+
+  function play() {
+    reset();
+    // light spark
+    timeoutIds.push(setTimeout(() => {
+      spark.classList.add('lit');
+    }, 300));
+    
+    // fall dominoes in sequence
+    dominoes.forEach((d, i) => {
+      timeoutIds.push(setTimeout(() => {
+        d.classList.add('fallen');
+      }, 700 + i * 250));
+    });
+    
+    // restart after settle
+    timeoutIds.push(setTimeout(() => {
+      play();
+    }, 700 + dominoes.length * 250 + 2200));
+  }
+
+  replayBtn.addEventListener('click', play);
+
+  // intersection observer to start when scrolled into view
+  const stage = document.getElementById('cf-stage');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        play();
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.4 });
+  obs.observe(stage);
+})();
+
+// ====================== MOVEMENT III — CONFOUNDER ======================
+(function confounder() {
+  const stage = document.getElementById('confounder');
+  const btn = document.getElementById('reveal-btn');
+  const readout = document.getElementById('conf-readout');
+  const falseArrow = document.getElementById('false-arrow');
+  let revealed = false;
+
+  function toggle() {
+    revealed = !revealed;
+    if (revealed) {
+      stage.classList.add('revealed');
+      readout.innerHTML = 'A third hand was always there. C drives both — A and B were never in conversation.';
+      falseArrow.style.opacity = '0';
+      btn.textContent = 'Hide it again';
+    } else {
+      stage.classList.remove('revealed');
+      readout.innerHTML = 'A and B move together. The eye sees a relation. It does not see what causes that relation.';
+      falseArrow.style.opacity = '1';
+      btn.textContent = 'Reveal the hidden cause';
+    }
+  }
+
+  btn.addEventListener('click', toggle);
+})();
+
+// ====================== MOVEMENT IV — LIGHT CONE ======================
+(function lightcone() {
+  const svg = document.getElementById('cone-svg');
+  const test = document.getElementById('cone-test');
+  const connector = document.getElementById('cone-connector');
+  const cells = document.querySelectorAll('.cone-readout-cell');
+
+  // Origin event in SVG coords:
+  const ORIGIN = { x: 400, y: 275 };
+  // Slope of cone is 1:1 in this layout (35° half-angle visually, but we treat |dx| < |dy| as inside cone)
+
+  let dragging = false;
+
+  function classify(x, y) {
+    const dx = x - ORIGIN.x;
+    const dy = y - ORIGIN.y; // negative = future (up), positive = past (down)
+    if (Math.abs(dx) > Math.abs(dy)) return 'elsewhere';
+    if (dy < 0) return 'future';
+    if (dy > 0) return 'past';
+    return 'origin';
+  }
+
+  function updateReadout(region) {
+    cells.forEach(cell => {
+      cell.classList.toggle('active', cell.dataset.region === region);
+    });
+  }
+
+  function setTestPosition(x, y) {
+    // clamp to SVG bounds
+    x = Math.max(20, Math.min(780, x));
+    y = Math.max(15, Math.min(535, y));
+    test.setAttribute('cx', x);
+    test.setAttribute('cy', y);
+    connector.setAttribute('x2', x);
+    connector.setAttribute('y2', y);
+    
+    const region = classify(x, y);
+    updateReadout(region);
+  }
+
+  function getSVGPoint(evt) {
+    const pt = svg.createSVGPoint();
+    const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+    const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+    pt.x = clientX;
+    pt.y = clientY;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    return pt.matrixTransform(ctm.inverse());
+  }
+
+  // Mouse + touch handlers
+  function onDown(evt) {
+    dragging = true;
+    evt.preventDefault();
+  }
+  function onMove(evt) {
+    if (!dragging) return;
+    const p = getSVGPoint(evt);
+    if (p) setTestPosition(p.x, p.y);
+    evt.preventDefault();
+  }
+  function onUp() { dragging = false; }
+
+  test.addEventListener('mousedown', onDown);
+  test.addEventListener('touchstart', onDown, { passive: false });
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('touchmove', onMove, { passive: false });
+  window.addEventListener('mouseup', onUp);
+  window.addEventListener('touchend', onUp);
+  
+  // Also allow clicking anywhere on the SVG to move the point
+  svg.addEventListener('click', (evt) => {
+    if (evt.target === test) return;
+    const p = getSVGPoint(evt);
+    if (p) setTestPosition(p.x, p.y);
+  });
+
+  // initial classify
+  updateReadout(classify(600, 180));
+})();
+</script>
+</body>
+</html>
