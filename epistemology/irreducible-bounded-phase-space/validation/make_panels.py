@@ -1,7 +1,7 @@
 """
 make_panels.py -- render the 6 validation panels.
 
-Each panel: one row of 4 charts, at least one 3D, white background, minimal
+Each panel: a 2x2 grid of 4 charts, at least one 3D, white background, minimal
 text (short axis labels only; no titles, legends-as-prose, tables, or
 conceptual diagrams). Every chart is driven by figure_data.json, produced from
 the concrete bounded-resolvable-space model.
@@ -23,8 +23,12 @@ plt.rcParams.update({
     "figure.facecolor": "white",
     "axes.facecolor": "white",
     "savefig.facecolor": "white",
-    "font.size": 9,
-    "axes.linewidth": 0.8,
+    "font.size": 13,
+    "axes.linewidth": 1.0,
+    "axes.labelsize": 14,
+    "xtick.labelsize": 12,
+    "ytick.labelsize": 12,
+    "legend.fontsize": 12,
     "axes.edgecolor": "#444444",
     "xtick.color": "#444444",
     "ytick.color": "#444444",
@@ -61,7 +65,7 @@ def trisurf(ax, x, y, z, cmap="viridis"):
 
 
 def newrow():
-    fig = plt.figure(figsize=(18, 4.5))
+    fig = plt.figure(figsize=(13, 10))
     return fig
 
 
@@ -72,7 +76,7 @@ def panel1():
     d = D["panel1_boundary_thickness"]
     fig = newrow()
 
-    ax = fig.add_subplot(1, 4, 1)
+    ax = fig.add_subplot(2, 2, 1)
     s = d["scatter_thickness_vs_mumin"]
     mm = np.array(s["mu_min"]); th = np.array(s["thickness"])
     ax.scatter(mm, th, s=8, c=INK, alpha=0.35, edgecolors="none")
@@ -80,19 +84,19 @@ def panel1():
     ax.plot([lo, hi], [lo, hi], color=INK2, lw=1.6)  # thickness = mu_min line
     style(ax); ax.set_xlabel(r"$\mu_{\min}$"); ax.set_ylabel(r"$\beta_\mathscr{P}(A)$")
 
-    ax = fig.add_subplot(1, 4, 2)
+    ax = fig.add_subplot(2, 2, 2)
     r = np.array(d["hist_ratio"]["ratio_thickness_over_mumin"])
     ax.hist(r, bins=40, color=INK, alpha=0.85)
     ax.axvline(1.0, color=INK2, lw=1.6)
     style(ax); ax.set_xlabel(r"$\beta / \mu_{\min}$"); ax.set_ylabel("count")
 
-    ax = fig.add_subplot(1, 4, 3)
+    ax = fig.add_subplot(2, 2, 3)
     s = d["scatter_scale_vs_thickness"]
     ax.scatter(s["scale"], s["thickness"], s=8, c=INK3, alpha=0.35,
                edgecolors="none")
     style(ax); ax.set_xlabel(r"$\sigma(A)$"); ax.set_ylabel(r"$\beta_\mathscr{P}(A)$")
 
-    ax = fig.add_subplot(1, 4, 4, projection="3d")
+    ax = fig.add_subplot(2, 2, 4, projection="3d")
     s = d["surface_ncells_mumin_minthick"]
     trisurf(ax, s["n_cells"], s["mu_min"], s["min_thickness"], "viridis")
     ax.set_xlabel("cells"); ax.set_ylabel(r"$\mu_{\min}$"); ax.set_zlabel(r"$\min\beta$")
@@ -110,7 +114,7 @@ def panel2():
     d = D["panel2_floor_agreement"]
     fig = newrow()
 
-    ax = fig.add_subplot(1, 4, 1)
+    ax = fig.add_subplot(2, 2, 1)
     s = d["geo_vs_rep"]
     g = np.array(s["geo_floor"]); r = np.array(s["rep_floor"])
     ax.scatter(g, r, s=12, c=INK, alpha=0.45, edgecolors="none")
@@ -118,7 +122,7 @@ def panel2():
     ax.plot([0, m], [0, m], color=INK2, lw=1.4)
     style(ax); ax.set_xlabel("geometric floor"); ax.set_ylabel("representational")
 
-    ax = fig.add_subplot(1, 4, 2)
+    ax = fig.add_subplot(2, 2, 2)
     s = d["geo_vs_cost"]
     g = np.array(s["geo_floor"]); c = np.array(s["cost_floor"])
     ax.scatter(g, c, s=12, c=INK3, alpha=0.45, edgecolors="none")
@@ -126,13 +130,13 @@ def panel2():
     ax.plot([0, m], [0, m], color=INK2, lw=1.4)
     style(ax); ax.set_xlabel("geometric floor"); ax.set_ylabel("cost floor")
 
-    ax = fig.add_subplot(1, 4, 3)
+    ax = fig.add_subplot(2, 2, 3)
     s = d["cost_divergence"]
     ax.plot(s["t"], s["g"], color=INK, lw=2)
     ax.set_xscale("log")
     style(ax); ax.set_xlabel(r"$t$"); ax.set_ylabel(r"$g(t)=-\log t$")
 
-    ax = fig.add_subplot(1, 4, 4, projection="3d")
+    ax = fig.add_subplot(2, 2, 4, projection="3d")
     s = d["surface_three_floors"]
     trisurf(ax, s["geo"], s["rep"], s["cost"], "plasma")
     ax.set_xlabel("geo"); ax.set_ylabel("rep"); ax.set_zlabel("cost")
@@ -150,7 +154,7 @@ def panel3():
     d = D["panel3_detectability"]
     fig = newrow()
 
-    ax = fig.add_subplot(1, 4, 1)
+    ax = fig.add_subplot(2, 2, 1)
     s = d["sigma_vs_betaA"]
     sig = np.array(s["sigma"]); bA = np.array(s["beta_A"])
     it = np.array(s["interior"])
@@ -163,20 +167,20 @@ def panel3():
     ax.plot([0, m], [0, m], color="#222222", lw=1.4)  # sigma = beta_A boundary
     style(ax); ax.set_xlabel(r"$\sigma(A)$"); ax.set_ylabel(r"$\beta_A$")
 
-    ax = fig.add_subplot(1, 4, 2)
+    ax = fig.add_subplot(2, 2, 2)
     s = d["interior_vs_margin"]
     ax.scatter(s["margin_sigma_minus_betaA"], s["interior"], s=10, c=INK3,
                alpha=0.4, edgecolors="none")
     ax.axvline(0, color=INK2, lw=1.4)
     style(ax); ax.set_xlabel(r"$\sigma-\beta_A$"); ax.set_ylabel("interior")
 
-    ax = fig.add_subplot(1, 4, 3)
+    ax = fig.add_subplot(2, 2, 3)
     t = np.array(d["tau_hist"]["tau"])
     ax.hist(t, bins=45, color=INK, alpha=0.85)
     ax.axvline(1.0, color=INK2, lw=1.6)
     style(ax); ax.set_xlabel(r"$\tau=\beta/\sigma$"); ax.set_ylabel("count")
 
-    ax = fig.add_subplot(1, 4, 4, projection="3d")
+    ax = fig.add_subplot(2, 2, 4, projection="3d")
     s = d["surface_sigma_beta_interior"]
     trisurf(ax, s["sigma"], s["beta_A"], s["interior"], "cividis")
     ax.set_xlabel(r"$\sigma$"); ax.set_ylabel(r"$\beta_A$"); ax.set_zlabel("int.")
@@ -194,24 +198,24 @@ def panel4():
     d = D["panel4_sorites"]
     fig = newrow()
 
-    ax = fig.add_subplot(1, 4, 1)
+    ax = fig.add_subplot(2, 2, 1)
     s = d["tau_descent"]
     ax.plot(s["step"], s["tau"], color=INK, lw=1.8)
     ax.axhline(1.0, color=INK2, lw=1.4)
     style(ax); ax.set_xlabel("grains added"); ax.set_ylabel(r"$\tau$")
 
-    ax = fig.add_subplot(1, 4, 2)
+    ax = fig.add_subplot(2, 2, 2)
     s = d["sigma_vs_tau"]
     ax.plot(s["sigma"], s["tau"], color=INK3, lw=1.8)
     ax.axhline(1.0, color=INK2, lw=1.4)
     style(ax); ax.set_xlabel(r"$\sigma(A_n)$"); ax.set_ylabel(r"$\tau$")
 
-    ax = fig.add_subplot(1, 4, 3)
+    ax = fig.add_subplot(2, 2, 3)
     s = d["tau_jump"]
     ax.plot(s["step"], s["jump"], color=INK, lw=1.2)
     style(ax); ax.set_xlabel("grains added"); ax.set_ylabel(r"$|\Delta\tau|$")
 
-    ax = fig.add_subplot(1, 4, 4, projection="3d")
+    ax = fig.add_subplot(2, 2, 4, projection="3d")
     cs = d["surface_orders_tau"]
     cmaps = [INK, INK2, INK3]
     for i, (k, c) in enumerate(zip(sorted(cs), cmaps)):
@@ -234,26 +238,26 @@ def panel5():
     d = D["panel5_locating_visiting"]
     fig = newrow()
 
-    ax = fig.add_subplot(1, 4, 1)
+    ax = fig.add_subplot(2, 2, 1)
     s = d["locate_cost_vs_K"]
     ax.step(s["K"], s["locate_cost"], color=INK, lw=1.8, where="post")
     ax.plot(s["K"], s["visit_cost"], color=INK2, lw=2)  # zero line = free
     ax.set_xscale("log")
     style(ax); ax.set_xlabel(r"$K$"); ax.set_ylabel("cost")
 
-    ax = fig.add_subplot(1, 4, 2)
+    ax = fig.add_subplot(2, 2, 2)
     s = d["cost_vs_loginvp"]
     ax.scatter(s["log2_inv_p"], s["locate_cost"], s=10, c=INK3,
                edgecolors="none")
     style(ax); ax.set_xlabel(r"$\log_2(1/p)$"); ax.set_ylabel("locate cost")
 
-    ax = fig.add_subplot(1, 4, 3)
+    ax = fig.add_subplot(2, 2, 3)
     s = d["freq_vs_rarity"]
     ax.plot(s["p"], s["visiting_frequency"], color=INK, lw=2)
     ax.set_xscale("log"); ax.set_yscale("log")
     style(ax); ax.set_xlabel(r"$p(W)$"); ax.set_ylabel(r"$\bar f_W$")
 
-    ax = fig.add_subplot(1, 4, 4, projection="3d")
+    ax = fig.add_subplot(2, 2, 4, projection="3d")
     s = d["surface_cost_K_beta"]
     trisurf(ax, np.log2(s["K"]), s["beta"], s["locate_cost"], "magma")
     ax.set_xlabel(r"$\log_2 K$"); ax.set_ylabel(r"$\beta$"); ax.set_zlabel("cost")
@@ -271,19 +275,19 @@ def panel6():
     d = D["panel6_nonreturn_cessation"]
     fig = newrow()
 
-    ax = fig.add_subplot(1, 4, 1)
+    ax = fig.add_subplot(2, 2, 1)
     s = d["monotone_record"]
     ax.step(s["step"], s["record"], color=INK, lw=1.8, where="post")
     ax.scatter(s["step"][-1], s["record"][-1], s=40, c=INK2, zorder=5)  # undo
     style(ax); ax.set_xlabel("step"); ax.set_ylabel(r"$M$")
 
-    ax = fig.add_subplot(1, 4, 2)
+    ax = fig.add_subplot(2, 2, 2)
     s = d["cost_vs_thickness"]
     ax.plot(s["t"], s["cost"], color=INK, lw=2)
     ax.set_xscale("log")
     style(ax); ax.set_xlabel(r"$t$"); ax.set_ylabel(r"$g(t)$")
 
-    ax = fig.add_subplot(1, 4, 3)
+    ax = fig.add_subplot(2, 2, 3)
     s = d["marginal_return"]
     ax.plot(s["t"], s["marginal_return_per_cost"], color=INK3, lw=2)
     for ts in s["t_star"]:
@@ -291,7 +295,7 @@ def panel6():
     ax.set_xscale("log")
     style(ax); ax.set_xlabel(r"$t$"); ax.set_ylabel("return / cost")
 
-    ax = fig.add_subplot(1, 4, 4, projection="3d")
+    ax = fig.add_subplot(2, 2, 4, projection="3d")
     s = d["surface_marginal_t_theta"]
     trisurf(ax, np.log10(s["t"]), s["theta"], s["marginal"], "viridis")
     ax.set_xlabel(r"$\log_{10}t$"); ax.set_ylabel(r"$\theta$")

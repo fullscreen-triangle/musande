@@ -88,51 +88,42 @@ Kundai Farai Sachikonye\\
 % =====================================================================
 \begin{abstract}
 \noindent
-We study \emph{individuation} in a bounded resolvable space: the act of
-separating a part from the whole when no element of the space is
-distinguished in advance. We prove that, in a bounded space carrying a
-finite resolution, individuation can proceed only by negation---a part is
-fixed as the complement of everything it is not---and that every such
-separation deposits content of strictly positive measure into a boundary.
-This content, the \emph{resolution floor} $\thick>0$, is the central
-invariant of the paper. We establish a \emph{Boundary--Thickness Theorem}
-(no separator between a part and its complement has zero content), a
-\emph{Non-Instantaneity Theorem} (a separation that yields a genuine part
-cannot be completed in zero steps, and what the process leaves untouched is
-an irreducible residue), and a \emph{Detectability Theorem} (a part is
-distinguishable exactly when its own scale exceeds its boundary thickness;
-sub-floor parts are engulfed by their separator). The classical sorites is a
-corollary: there is no sharp count at which an aggregate becomes
-distinguishable, because the separating boundary has positive width and
-distinguishability is emergence from that width. We give three independent
-derivations of the floor---representational, cardinality-theoretic, and a
-cost argument by which compressing a separator to zero content diverges---and
-prove they bound the same constant. We then separate two relations a region may
-bear: being \emph{located} by an agent that individuates it, which is costly and
-whose cost grows with the logarithm of the region's rarity, and being
-\emph{visited} by a measure-preserving traversal, which is free and scales with
-rarity only in frequency; from this asymmetry we classify three invalid
-inferences that transfer a cost of locating onto being reached. We then identify
-the deepest obstruction:
-to \emph{verify} that a part is what it is requires deciding its membership
-in the very collection that constitutes it (its negation), a self-referential
-question with no consistent value. We prove, by a self-contained diagonal
-argument, that no verifier can be both total and closed under its own diagonal;
-\emph{under the explicit hypothesis} that an agent's verifying behaviour is itself
-realisable as a region---which embedding makes natural but which we do not claim
-to discharge in general---the irreducible residue is therefore not a locatable set
-but a self-referential impossibility that cannot be exhibited, only bounded below
-by $\thick$. The positivity of $\thick$ itself is established earlier and
-unconditionally. From this we obtain a \emph{Non-Return Theorem}---the count of
-committed separations is monotone non-decreasing under every traversal, so no
-process returns to a prior individuation state, and resemblance never entails
-identity---and an \emph{Inquiry--Cessation Theorem}: thinning a separator
-toward zero content has diverging cost and bounded return, so a finite agent
-halts at the floor, and knowledge thereafter attaches to bounded wholes and
-never to their sub-floor parts. Every claim is proved from stated definitions
-and is additionally verified on explicitly constructed instances of the
-hypothesis, where an exhaustive numerical check finds every measured quantity in
-agreement with the predicted bound; uncertain material has been omitted.
+We study \emph{individuation} in a bounded resolvable space: separating a part
+from the whole when no element is distinguished in advance. We prove that
+individuation can then proceed only by negation---a part is fixed as the
+complement of everything it is not---and that every such separation deposits
+content of strictly positive measure into a boundary. This content, the
+\emph{resolution floor} $\thick>0$, is the central invariant of the paper.
+
+We establish a \emph{Boundary--Thickness Theorem} (no separator has zero
+content), a \emph{Non-Instantaneity Theorem} (a separation yielding a genuine
+part cannot complete in zero steps, and what it leaves untouched is an
+irreducible residue), and a \emph{Detectability Theorem} (a part is
+distinguishable exactly when its scale exceeds its boundary thickness).
+The classical sorites follows as a corollary. Three independent derivations
+of the floor---representational, cardinality-theoretic, and by divergence of
+compression cost---are shown to bound the same constant.
+
+We then distinguish two relations a region may bear: being \emph{located} by
+an agent, which is costly and grows with the logarithm of the region's rarity,
+and being \emph{visited} by a measure-preserving traversal, which is free and
+scales with rarity only in frequency; this asymmetry classifies three invalid
+inferences. Verifying that a part is what it is requires deciding its
+membership in the very collection that constitutes it, a self-referential
+question with no consistent value: a self-contained diagonal argument shows no
+verifier is both total and closed under its own diagonal. \emph{Under the
+explicit hypothesis} that a verifying behaviour is itself realisable as a
+region---natural under embedding, but not discharged here in general---the
+residue is accordingly not a locatable set but an impossibility, boundable only
+below by $\thick$. The positivity of $\thick$ is established earlier and
+unconditionally.
+
+Finally, a \emph{Non-Return Theorem} (the count of committed separations is
+monotone under every traversal, so resemblance never entails identity) and an
+\emph{Inquiry--Cessation Theorem} (thinning a separator has diverging cost and
+bounded return, so a finite agent halts at the floor). Every claim is proved
+from stated definitions and verified numerically on explicitly constructed
+instances of the hypothesis.
 \end{abstract}
 
 \noindent\textbf{Keywords:} bounded resolvable space; individuation;
@@ -140,7 +131,8 @@ negation; topological boundary; boundary thickness; resolution floor; sorites
 paradox; vagueness; self-reference; diagonal argument; irreducible residue;
 monotone individuation.
 
-\tableofcontents
+% Table of contents removed at review; the prose roadmap in
+% \Cref{sec:intro} (Organisation) serves the same purpose more compactly.
 
 % =====================================================================
 \section{Introduction}
@@ -428,8 +420,14 @@ Fix a partition $\Part$ with resolution $\reso$. A region $A$ is
 \emph{$\Part$-separator} of a $\Part$-realisable $A$ is the set of cells of
 $\Part$ that meet both $A$ and $\Space\setminus A$ in the closure---formally,
 \[
-\Sigma_\Part(A)\;=\;\bigcup\bigl\{\cell\in\Part:\ \cl(\cell)\cap\cl(A)\neq\varnothing
-\ \text{and}\ \cl(\cell)\cap\cl(\Space\setminus A)\neq\varnothing\bigr\}.
+\Sigma_\Part(A)\;=\;\bigcup\;\bigl\{\,\cell\in\Part\ :\ \cell
+\text{ straddles } A \,\bigr\},
+\]
+where a cell $\cell$ \emph{straddles} $A$ when
+\[
+\cl(\cell)\cap\cl(A)\neq\varnothing
+\quad\text{and}\quad
+\cl(\cell)\cap\cl(\Space\setminus A)\neq\varnothing .
 \]
 Because a finite-resolution agent can only point to cells, $\Sigma_\Part(A)$ is
 the thinnest separator it can name.
@@ -488,7 +486,7 @@ Let $(\Space,d,\mu)$ be a connected bounded resolvable space satisfying
 with minimum cell measure $\mu_{\min}>0$. Then for every $\Part$-realisable
 region $A$ with $\mu(A)>0$ and $\mu(\Space\setminus A)>0$,
 \[
-\boxed{\ \thick_\Part(A)\ \ge\ \mu_{\min}\ >\ 0.\ }
+\thick_\Part(A)\ \ge\ \mu_{\min}\ >\ 0 .
 \]
 In particular no realisable separator is sharp: $\mu(\Sigma_\Part(A))=0$ is
 impossible.
@@ -551,12 +549,13 @@ bound vanish, and that limit is excluded for any embedded agent.
 
 \begin{figure*}[!htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/panel_1.png}
+    \includegraphics[width=0.93\textwidth]{figures/panel_1.png}
     \caption{\textbf{The Boundary--Thickness Theorem: every realisable separator clears the floor.}
     (\textbf{A})~Measured boundary thickness $\beta_{\mathscr{P}}(A)$ on the linear $y$-axis ($1.5$ to $72$) versus the minimum cell measure $\mu_{\min}$ on the linear $x$-axis ($0.5$ to $8$), one point per realisable region over $\sim\!400$ instances ($15{,}057$ regions). The solid red line is the equality $\beta_{\mathscr{P}}(A)=\mu_{\min}$; every measured point lies on or above it, the exact content of Theorem~\ref{thm:thickness}, $\beta_{\mathscr{P}}(A)\ge\mu_{\min}>0$. No point falls below the line, so no realisable separator is sharp.
     (\textbf{B})~Distribution of the dimensionless ratio $\beta/\mu_{\min}$ on the linear $x$-axis ($3$ to $9$), counts on the linear $y$-axis, with the threshold $\beta/\mu_{\min}=1$ marked (red). The histogram is supported entirely at and above $1$: across all regions tested the thickness never drops below one minimum cell, confirming the no-sharp-cut clause of Theorem~\ref{thm:thickness} with no exceptions.
     (\textbf{C})~Boundary thickness $\beta_{\mathscr{P}}(A)$ on the linear $y$-axis ($1.5$ to $72$) versus region scale $\sigma(A)=\mu(A)$ on the linear $x$-axis ($0.5$ to $48$). Thickness stays bounded below by the floor independently of scale: small regions are not exempt, the geometric basis of the engulfment phenomenon developed in Section~\ref{sec:detect}.
-    (\textbf{D})~Three-dimensional surface of the per-instance minimum thickness $\min_{A}\beta_{\mathscr{P}}(A)$ over cell count ($4$ to $100$) and $\mu_{\min}$ ($0.5$ to $8$), $400$ instances, viridis colourmap. The surface is strictly positive everywhere (minimum elevation $1.5$, never $0$) and rises with $\mu_{\min}$: the floor is positive on every instance and tracks the coarsest cell, as Definition~\ref{def:floor} and Theorem~\ref{thm:thickness} require. Viewing angle: elevation $22^{\circ}$, azimuth $-60^{\circ}$.}
+    (\textbf{D})~Three-dimensional surface of the per-instance minimum thickness $\min_{A}\beta_{\mathscr{P}}(A)$ over cell count ($4$ to $100$) and $\mu_{\min}$ ($0.5$ to $8$), $400$ instances, viridis colourmap. The surface is strictly positive everywhere (minimum elevation $1.5$, never $0$) and rises with $\mu_{\min}$: the floor is positive on every instance and tracks the coarsest cell, as Definition~\ref{def:floor} and Theorem~\ref{thm:thickness} require. Viewing angle: elevation $22^{\circ}$, azimuth $-60^{\circ}$.
+    \emph{Panels are arranged in a $2\times2$ grid and labelled \textup{(A)}--\textup{(D)} in reading order: top-left, top-right, bottom-left, bottom-right.}}
     \label{fig:panel-thickness}
 \end{figure*}
 
@@ -755,12 +754,13 @@ along the process; it is taken up again as the central object of
 
 \begin{figure*}[!htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/panel_3.png}
+    \includegraphics[width=0.93\textwidth]{figures/panel_3.png}
     \caption{\textbf{Detectability: a region is distinguishable exactly when it clears its own separator.}
     (\textbf{A})~Own-separator share $\beta_{A}=\mu(A\cap\Sigma_{\mathscr{P}}(A))$ on the linear $y$-axis ($0.5$ to $16$) versus region scale $\sigma(A)$ on the linear $x$-axis ($0.5$ to $28$), $12{,}500$ regions, coloured by distinguishability: distinguishable regions (positive interior content) and engulfed regions sit on opposite sides of the equality line $\sigma=\beta_{A}$ (black). This is the equivalence of Theorem~\ref{thm:detectability}: $A$ is distinguishable iff $\sigma(A)>\beta_{A}$.
     (\textbf{B})~Interior content $\mu(A\setminus\Sigma_{\mathscr{P}}(A))$ on the linear $y$-axis ($0$ to $12$) versus the margin $\sigma(A)-\beta_{A}$ on the linear $x$-axis ($0$ to $12$), with the threshold $\sigma-\beta_{A}=0$ marked (red). Interior content is positive precisely when the margin is positive---in fact the two coincide by the cell decomposition $\sigma=\text{interior}+\beta_{A}$---making the detectability criterion an identity rather than an approximation.
     (\textbf{C})~Distribution of relative thickness $\tau=\beta_{\mathscr{P}}(A)/\sigma(A)$ on the linear $x$-axis ($0.86$ to $5$), counts on the linear $y$-axis, threshold $\tau=1$ marked (red). The histogram separates the engulfed regime $\tau\ge1$ from the distinguishable regime $\tau<1$ about the single threshold of Theorem~\ref{thm:detectability}.
-    (\textbf{D})~Three-dimensional surface of interior content over scale $\sigma(A)$ ($0.5$ to $28$) and own-separator share $\beta_{A}$ ($0.5$ to $16$), $12{,}500$ regions, cividis colourmap. Interior content is zero on and below the ridge $\sigma=\beta_{A}$ (the engulfed regime) and rises with the margin above it, the surface form of the detectability equivalence. Viewing angle: elevation $24^{\circ}$, azimuth $-58^{\circ}$.}
+    (\textbf{D})~Three-dimensional surface of interior content over scale $\sigma(A)$ ($0.5$ to $28$) and own-separator share $\beta_{A}$ ($0.5$ to $16$), $12{,}500$ regions, cividis colourmap. Interior content is zero on and below the ridge $\sigma=\beta_{A}$ (the engulfed regime) and rises with the margin above it, the surface form of the detectability equivalence. Viewing angle: elevation $24^{\circ}$, azimuth $-58^{\circ}$.
+    \emph{Panels are arranged in a $2\times2$ grid and labelled \textup{(A)}--\textup{(D)} in reading order: top-left, top-right, bottom-left, bottom-right.}}
     \label{fig:panel-detectability}
 \end{figure*}
 
@@ -945,12 +945,13 @@ positive together.
 
 \begin{figure*}[!htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/panel_2.png}
+    \includegraphics[width=0.93\textwidth]{figures/panel_2.png}
     \caption{\textbf{The three derivations of the floor bound one constant.}
     (\textbf{A})~Representational floor on the linear $y$-axis ($1.5$ to $8$) versus geometric floor on the linear $x$-axis ($1.5$ to $24$), one point per instance ($300$ spaces), with the equality diagonal (red). Both floors are strictly positive and the representational residue never undercuts the geometric floor, the agreement asserted by Theorem~\ref{thm:floor-agree}: the best name a finite scheme gives a region differs from it by at least a separator's worth of content (Proposition~\ref{prop:rep-residue}).
     (\textbf{B})~Cost floor on the linear $y$-axis ($0.5$ to $8$) versus geometric floor on the linear $x$-axis ($1.5$ to $24$), $300$ instances, equality diagonal (red). The cost-limited thickness coincides with $\mu_{\min}$ on every instance, confirming that the optimisation floor of Theorem~\ref{thm:cost} equals the geometric one of Theorem~\ref{thm:thickness}.
     (\textbf{C})~The refinement cost $g(t)=-\log t$ on the linear $y$-axis ($0$ to $\sim\!13.7$) versus separator thickness $t$ on a logarithmic $x$-axis ($10^{-6}$ to $1$). The cost diverges monotonically as $t\to0^{+}$, the content of Theorem~\ref{thm:cost}: no finite-cost separation process reaches a sharp cut, so the attainable thickness is bounded below by a strictly positive $\beta$.
-    (\textbf{D})~Three-dimensional point cloud of the three floors per instance---geometric, representational, cost---as the coordinate triple over $300$ spaces, plasma colourmap. The cloud is confined to the strictly positive octant and stays close to the joint diagonal, displaying Theorem~\ref{thm:floor-agree}: the three rise and fall together and are positive together, vanishing only in the excluded limit $\delta\to0$. Viewing angle: elevation $20^{\circ}$, azimuth $-50^{\circ}$.}
+    (\textbf{D})~Three-dimensional point cloud of the three floors per instance---geometric, representational, cost---as the coordinate triple over $300$ spaces, plasma colourmap. The cloud is confined to the strictly positive octant and stays close to the joint diagonal, displaying Theorem~\ref{thm:floor-agree}: the three rise and fall together and are positive together, vanishing only in the excluded limit $\delta\to0$. Viewing angle: elevation $20^{\circ}$, azimuth $-50^{\circ}$.
+    \emph{Panels are arranged in a $2\times2$ grid and labelled \textup{(A)}--\textup{(D)} in reading order: top-left, top-right, bottom-left, bottom-right.}}
     \label{fig:panel-floor-agreement}
 \end{figure*}
 
@@ -999,8 +1000,11 @@ Let $(\Space,d,\mu)$ satisfy \Cref{ax:brs} and be connected, and let $\Part$ hav
 floor $\thick$. A $\Part$-realisable region $A$ is distinguishable if and only if
 its scale exceeds its boundary thickness:
 \[
-A \text{ distinguishable}\quad\Longleftrightarrow\quad \sigma(A)>\thick_\Part(A),
-\qquad\text{equivalently}\qquad \tau_\Part(A)<1 .
+\begin{aligned}
+A \text{ distinguishable}
+&\iff \sigma(A)>\thick_\Part(A)\\[2pt]
+&\iff \tau_\Part(A)<1 .
+\end{aligned}
 \]
 In particular every region with $\sigma(A)\le\thick$ is engulfed and not
 distinguishable: below the floor, a region cannot be told from its own boundary.
@@ -1104,16 +1108,41 @@ many-valued truth (against degree theories), and no need for admissible
 precisifications (against supervaluation); there is a band of positive width
 $\thick$ across which a region emerges from its boundary. The dissolution is a
 theorem about separators, not a logic of partial truth.
+
+It is worth stating explicitly why the fuzzy-set apparatus
+of~\citet{zadeh1965} is not employed here, since the two frameworks address
+overlapping phenomena by different means. A fuzzy set replaces the
+characteristic function $\chi_A\colon\Space\to\{0,1\}$ by a membership grade
+$m_A\colon\Space\to[0,1]$, so that indeterminacy is carried by the
+\emph{values} a membership function may take at a point. In the present
+setting membership remains two-valued---every region considered is
+$\Part$-realisable, hence a union of cells, and each cell either belongs to a
+region or does not---and indeterminacy is carried instead by the
+\emph{granularity} of the domain on which membership can be declared at all.
+The two devices are therefore not variants of one another: a graded membership
+function is defined pointwise and presupposes that points are available as
+arguments, whereas \ref{brs:res} denies exactly that, since an agent of finite
+resolution cannot name sub-cell sets (\Cref{def:realisable}). Our floor
+$\thick>0$ is a lower bound on the \emph{measure} of a separator
+(\Cref{thm:thickness}), not a bound on any membership grade, and it is
+attained by counting cells rather than by aggregating values. A graded
+reformulation is possible---one may read $\tau_\Part(A)=\thick_\Part(A)/\sigma(A)$
+of \Cref{thm:detectability} as a degree of indistinctness, with $\tau\ge1$
+marking engulfment---but nothing in the results below requires it, and adopting
+it would obscure the point that the obstruction is measure-theoretic rather
+than semantic. We therefore cite~\citet{zadeh1965} as a contrasting treatment
+of the same phenomena and do not build on it.
 \end{remark}
 
 \begin{figure*}[!htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/panel_4.png}
+    \includegraphics[width=0.93\textwidth]{figures/panel_4.png}
     \caption{\textbf{The sorites dissolved: emergence across a band, with no decisive grain.}
     (\textbf{A})~Relative thickness $\tau=\beta/\sigma$ on the linear $y$-axis ($0.03$ to $4$) versus the number of sub-floor grains added on the linear $x$-axis ($0$ to $142$), for an aggregate grown one unit at a time on a $12\times12$ instance. The curve starts well above the threshold $\tau=1$ (red)---a tiny aggregate is all boundary---and descends smoothly through it; there is no single grain at which $\tau$ leaps across $1$, the content of Corollary~\ref{cor:sorites}(i).
     (\textbf{B})~The same trajectory plotted as $\tau$ on the linear $y$-axis ($0.03$ to $4$) versus aggregate scale $\sigma(A_{n})$ on the linear $x$-axis ($1$ to $143$), threshold $\tau=1$ marked (red). Distinguishability is reached once $\sigma$ exceeds the boundary, across a band of positive width set by the floor, not at a point (Corollary~\ref{cor:sorites}(ii)).
     (\textbf{C})~Per-step change $|\Delta\tau|$ on the linear $y$-axis ($0$ to $1.33$) versus grains added on the linear $x$-axis ($0$ to $141$). The increments are bounded and decay once the aggregate clears its boundary, so no individual sub-floor grain carries the aggregate across the threshold: the grain is silent because its own boundary is thick relative to it (Corollary~\ref{cor:sorites}(iii)).
-    (\textbf{D})~Three-dimensional overlay of three independent accretion orders (random orderings of the same atoms), each a curve of $\tau$ over aggregate scale $\sigma$ ($1$ to $\sim\!143$) at a fixed order-index $y$-coordinate. All three descend through the same $\tau\approx1$ band regardless of accretion order, showing the dissolution is a property of the geometry, not of any particular sequence of additions. Viewing angle: elevation $20^{\circ}$, azimuth $-62^{\circ}$.}
+    (\textbf{D})~Three-dimensional overlay of three independent accretion orders (random orderings of the same atoms), each a curve of $\tau$ over aggregate scale $\sigma$ ($1$ to $\sim\!143$) at a fixed order-index $y$-coordinate. All three descend through the same $\tau\approx1$ band regardless of accretion order, showing the dissolution is a property of the geometry, not of any particular sequence of additions. Viewing angle: elevation $20^{\circ}$, azimuth $-62^{\circ}$.
+    \emph{Panels are arranged in a $2\times2$ grid and labelled \textup{(A)}--\textup{(D)} in reading order: top-left, top-right, bottom-left, bottom-right.}}
     \label{fig:panel-sorites}
 \end{figure*}
 
@@ -1332,19 +1361,19 @@ second.
 \begin{proof}
 \Cref{thm:asymmetry}(ii) provides a standing counterexample: under any traversal,
 the position $T^{n}(x)$ at each step is a maximally fine, individually rare
-location that no agent located---it is visited, not located. Hence a region can be
-as rare as one likes while having been singled out by no one. Rarity is $p(W)$;
-arrangement is agency; rarity does not imply agency.
+location that no agent located: it is visited, not located. Hence a region can
+be as rare as one likes while having been singled out by no one. Rarity is
+$p(W)$; arrangement is agency; the first does not imply the second.
 \end{proof}
 
 \begin{proposition}[A region cannot be made probable at fixed log-measure]
 \label{prop:cannot-raise}
 There is no operation that makes a rare region the most probable destination while
 it remains rare. ``Most probable'' is largest measure and ``rare'' is smallest
-measure; by \Cref{rem:one-quantity} these are the same scale, so the demand is that
-one region be simultaneously least and most. Any construction appearing to achieve
-it has enlarged the region---changed $\mu(W)$, hence $S(W)$ and $p(W)$ together---and
-so has replaced the rare region by a different, common one.
+measure; by \Cref{rem:one-quantity} these are the same scale, so the demand is
+that one region be simultaneously least and most. Any construction appearing to
+achieve it has enlarged the region, changing $\mu(W)$, and hence $S(W)$ and
+$p(W)$ together, so replacing the rare region by a different, common one.
 \end{proposition}
 
 \begin{proof}
@@ -1396,12 +1425,13 @@ cannot be certified away from within.
 
 \begin{figure*}[!htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/panel_5.png}
+    \includegraphics[width=0.93\textwidth]{figures/panel_5.png}
     \caption{\textbf{Locating versus visiting: cost rises with rarity; being reached does not.}
     (\textbf{A})~Cost on the linear $y$-axis ($0$ to $8$) versus number of alternatives $K$ on a logarithmic $x$-axis ($2$ to $256$). The locating cost (blue step) follows $\beta\lceil\log_{2}K\rceil$ from Theorem~\ref{thm:locating-cost}, while the visiting cost (red) is identically zero for all $K$: singling a region out is priced and the price grows with the alternatives, whereas a traversal's passing through it is free (Theorem~\ref{thm:asymmetry}).
     (\textbf{B})~Locating cost on the linear $y$-axis ($1$ to $8$) versus $\log_{2}(1/p)$ on the linear $x$-axis ($1$ to $8$), where $p=1/K$ is the target's probability. The relation is linear with slope $\beta$: the cost of locating scales with the logarithm of the target's rarity, the quantitative refinement of detectability promised in Theorem~\ref{thm:locating-cost}.
     (\textbf{C})~Visiting frequency $\bar f_{W}$ on a logarithmic $y$-axis ($\sim\!3.9\times10^{-3}$ to $0.5$) versus region probability $p(W)$ on a logarithmic $x$-axis (same range). The data lie exactly on the identity $\bar f_{W}=p(W)$, the ergodic-average clause of Theorem~\ref{thm:asymmetry}(iii): rarity enters a visit only through its frequency, never through its cost or possibility.
-    (\textbf{D})~Three-dimensional surface of locating cost $\beta\lceil\log_{2}K\rceil$ over $\log_{2}K$ ($1$ to $8$) and floor $\beta$ ($0.5$ to $2$), magma colourmap. The cost rises linearly in both $\log_{2}K$ and $\beta$ and is bounded away from zero whenever $\beta>0$: there is no free locating, and the dependence on rarity is logarithmic throughout. Viewing angle: elevation $22^{\circ}$, azimuth $-55^{\circ}$.}
+    (\textbf{D})~Three-dimensional surface of locating cost $\beta\lceil\log_{2}K\rceil$ over $\log_{2}K$ ($1$ to $8$) and floor $\beta$ ($0.5$ to $2$), magma colourmap. The cost rises linearly in both $\log_{2}K$ and $\beta$ and is bounded away from zero whenever $\beta>0$: there is no free locating, and the dependence on rarity is logarithmic throughout. Viewing angle: elevation $22^{\circ}$, azimuth $-55^{\circ}$.
+    \emph{Panels are arranged in a $2\times2$ grid and labelled \textup{(A)}--\textup{(D)} in reading order: top-left, top-right, bottom-left, bottom-right.}}
     \label{fig:panel-locating-visiting}
 \end{figure*}
 
@@ -1660,8 +1690,12 @@ Fix a refinement chain of realisable partitions
 $\Part_0\succeq\Part_1\succeq\cdots$. The \emph{committed record} after a finite
 sequence of individuation steps is the count
 \[
-M\;:=\;\#\{\text{separator cells committed across all steps so far}\}\in\N,
+M\;:=\;\#\,\mathcal{C}\;\in\;\N,
+\qquad
+\mathcal{C}\;:=\;\bigcup_{i}\,\mathcal{C}_i ,
 \]
+where $\mathcal{C}_i$ is the set of separator cells committed at step $i$ and
+$\mathcal{C}$ is their union over all steps so far;
 the number of cells moved out of an approximant's separator over the process
 \textup{(}\Cref{def:process}, \Cref{cor:monotone-commit}\textup{)}.
 \end{definition}
@@ -1747,12 +1781,13 @@ floor is positive.
 
 \begin{figure*}[!htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/panel_6.png}
+    \includegraphics[width=0.93\textwidth]{figures/panel_6.png}
     \caption{\textbf{Non-return and cessation: the record only grows, and inquiry rationally halts.}
     (\textbf{A})~Committed record $M$ on the linear $y$-axis ($4$ to $378$) versus process step on the linear $x$-axis ($0$ to $60$). The record is monotone non-decreasing along the whole separation process, and the final marked point is an attempted ``undo'' that nonetheless increments $M$---the content of Theorem~\ref{thm:nonreturn}: a step intended to reverse a commitment is itself a committed step, so no traversal returns the record to a prior value.
     (\textbf{B})~The cost $g(t)=-\log t$ on the linear $y$-axis ($\sim\!0.12$ to $12.6$) versus separator thickness $t$ on a logarithmic $x$-axis ($\sim\!3.5\times10^{-6}$ to $0.89$), reproducing the divergence of Theorem~\ref{thm:cost} on the instance used for cessation.
     (\textbf{C})~Marginal return per unit cost on the linear $y$-axis ($\sim\!8$ to $869$) versus thickness $t$ on a logarithmic $x$-axis (same range), with several halting thicknesses $\beta_{\ast}=e^{-\mu(\Omega)/\theta}$ marked (red) for thresholds $\theta\in\{0.5,1,2,4\}$. Because the return is bounded by $\mu(\Omega)<\infty$ while the cost diverges, the marginal return falls toward zero and a finite agent with any positive cost-per-return threshold halts at a strictly positive $\beta_{\ast}$ (Theorem~\ref{thm:cessation}).
-    (\textbf{D})~Three-dimensional surface of marginal return per cost over $\log_{10}t$ ($\sim\!-5.4$ to $-0.05$) and threshold $\theta$ ($0.5$ to $4$), viridis colourmap. The surface falls to a low plateau as $t\to0$ for every $\theta$: the diverging-cost, bounded-return economy forces a halt across the whole range of thresholds, no agent driving the separator to zero. Viewing angle: elevation $24^{\circ}$, azimuth $-58^{\circ}$.}
+    (\textbf{D})~Three-dimensional surface of marginal return per cost over $\log_{10}t$ ($\sim\!-5.4$ to $-0.05$) and threshold $\theta$ ($0.5$ to $4$), viridis colourmap. The surface falls to a low plateau as $t\to0$ for every $\theta$: the diverging-cost, bounded-return economy forces a halt across the whole range of thresholds, no agent driving the separator to zero. Viewing angle: elevation $24^{\circ}$, azimuth $-58^{\circ}$.
+    \emph{Panels are arranged in a $2\times2$ grid and labelled \textup{(A)}--\textup{(D)} in reading order: top-left, top-right, bottom-left, bottom-right.}}
     \label{fig:panel-nonreturn-cessation}
 \end{figure*}
 
@@ -1868,6 +1903,43 @@ and point-surjection that the classical fixed-point theorem of~\citet{lawvere196
 needs, and mark every conclusion that depends on it. The positive floor and all
 results of \Cref{sec:thickness,sec:floor,sec:detect,sec:locating,sec:inquiry}
 stand independently of \ref{sa:closed}.
+
+\subsection{Directions}
+\label{sec:directions}
+
+\Cref{ax:brs} is the load-bearing hypothesis of the paper, and its first
+clause---boundedness with compact closure---admits refinement in a way the
+present treatment does not exploit. We record three directions this suggests.
+
+\emph{Covering variants.} Compactness enters here only through the existence
+of a finite realisable partition at each resolution. One may instead impose
+the weaker covering properties and ask which results survive: whether
+\Cref{thm:thickness} holds when $\Space$ is merely Lindel\"of, so that
+partitions are countable rather than finite; whether a
+$\sigma$-compact $\Space$ still forces a uniform floor, or only a floor on
+each compact piece. Since \Cref{thm:thickness} is proved from a minimum cell
+measure $\mu_{\min}>0$, the substantive question is under which covering
+hypothesis such a minimum is available, and we expect the answer to
+distinguish a \emph{local} floor, valid on each member of a cover, from the
+\emph{global} floor obtained here.
+
+\emph{Paracompactness and refinement chains.} \Cref{ax:brs}\ref{brs:hier}
+posits a refining chain of partitions. Paracompactness supplies locally
+finite open refinements of arbitrary covers, and it is natural to ask whether
+a paracompact $\Space$ admits a canonical such chain, so that the refinement
+hypothesis becomes a consequence rather than an assumption. A partition of
+unity subordinate to a locally finite refinement would additionally furnish a
+graded assignment on the separator, which may be the natural setting in which
+to compare the present measure-theoretic floor with the graded treatments
+discussed in \Cref{rem:vagueness}.
+
+\emph{Uniformity classes.} Different strengthenings of \Cref{ax:brs}---countable
+compactness, sequential compactness, or a uniformity with a countable base---will
+in general yield different floors, and classifying which of the results of
+\Cref{sec:thickness,sec:detect,sec:residue} are stable across that hierarchy
+would delimit the exact topological strength of the resolution floor. We regard
+this as the most promising continuation of the present work and do not pursue
+it here.
 
 \subsection{Conclusion}
 
