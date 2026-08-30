@@ -20,6 +20,9 @@
 \usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \usepackage[round]{natbib}
 \usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
 \usepackage[nameinlink,capitalise]{cleveref}
 
 % ---------- theorem environments ----------
@@ -78,6 +81,8 @@ from Individuation in a Bounded Whole}}
 \small \texttt{kundai.sachikonye@wzw.tum.de}}
 
 \date{\today}
+
+\input{figures/panel-captions}
 
 \begin{document}
 \maketitle
@@ -2445,8 +2450,245 @@ is the same regime, viewed at a thing that happens to take no part.
 \end{remark}
 
 % =====================================================================
-\part*{Part VII --- Discussion}
-\addcontentsline{toc}{part}{Part VII --- Discussion}
+\part*{Part VII --- Numerical Validation}
+\addcontentsline{toc}{part}{Part VII --- Numerical Validation}
+% =====================================================================
+
+\section{Method}
+\label{sec:validation-method}
+
+Every claim of Parts I--VI that admits finite instantiation has been checked by
+exhaustive or randomised enumeration over small finite wholes. The purpose is
+not illustration but audit: each experiment is written to \emph{falsify} the
+claim as literally stated, and reports failure rather than confirming a
+weakened variant. Several claims of an earlier draft were withdrawn as a result,
+and we record those withdrawals here alongside the results, since a reader is
+entitled to know which formulations were tested and rejected.
+
+Three conventions govern the suite. First, structures are built by brute force
+from \Cref{def:individuation} and \Cref{def:resolution} rather than by
+re-deriving the algebra of the proofs, so that agreement between theorem and
+computation is not circular. Second, wherever a theorem asserts that some
+structural feature is doing the work, the suite also runs a \emph{falsifier}: a
+modified structure in which that feature is removed, checked to fail. A theorem
+whose falsifier also passes would be vacuous, and we report the falsifier counts
+so that this can be judged. Third, symbolic identities are verified with a
+computer algebra system against the expressions as typeset.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Validation summary. ``Falsifier'' reports the count of cases in which
+a deliberately weakened structure fails, confirming that the corresponding
+theorem is not vacuous.}
+\label{tab:validation}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\# & Claim & Type & Falsifier \\
+\midrule
+R01 & \Cref{lem:availability-antitone} & exhaustive & --- \\
+R02 & \Cref{thm:asymmetry} & search & $90$ \\
+R03 & \Cref{lem:transversal}, \Cref{thm:fresh-witness} & exhaustive & --- \\
+R04 & \Cref{thm:order} & exhaustive & $34/34$ \\
+R05 & \Cref{thm:nonidem} & randomised & $320$ \\
+R06 & \Cref{lem:ranges}, \Cref{def:coords} & exhaustive & --- \\
+R07 & \Cref{thm:floor-metric} & exhaustive & --- \\
+R08 & \Cref{thm:triple} & exhaustive & $212$ \\
+R09 & \Cref{thm:rest} & randomised & --- \\
+R10 & \Cref{thm:ground} & exhaustive & --- \\
+R11 & \Cref{prop:static} & exhaustive & --- \\
+R12 & \Cref{thm:fisher}, \Cref{cor:geodesic} & symbolic & --- \\
+\midrule
+\multicolumn{2}{r}{\textbf{Pass rate}} & & \textbf{12/12} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+\label{sec:validation-results}
+
+\subsection{Accumulation and irreversibility}
+
+Experiment R01 verifies \Cref{lem:availability-antitone} over all one-step
+extensions of randomly generated histories in wholes of size $4$ to $8$: the
+inclusion $\Delta(h)\subseteq\Delta(h\cdot s')$ holds in every case, and no
+individuation of $\Delta(h)$ reappears in $\Av(h\cdot s')$.
+
+Experiment R02 searches all continuations of length up to two for a restoration
+of a determined alternative and finds none, confirming
+$B(h\to h')=\varnothing$. The falsifier is decisive here: replacing the union in
+\Cref{def:availability} by a symmetric difference --- an operation admitting
+deletion --- produces restoration in $90$ of the tested configurations. The
+emptiness of $B$ is therefore a consequence of accumulation, as
+\Cref{rem:asym-work} claims, and not of any incompatibility internal to
+\Cref{def:fwd-bwd}.
+
+\subsection{The transversal characterisation}
+
+Experiment R03 is the most informative in the suite. It verifies
+\Cref{lem:transversal} by comparing, for every history and next state, the set
+$\Det(s_{r}\to s')\setminus\Delta(h)$ against the independently computed set of
+individuations whose interior is a transversal of the step-pairs avoiding
+$\{s_{r},s'\}$. The two agree exactly, with no mismatch over the full
+enumeration.
+
+It further verifies the biconditional of \Cref{thm:fresh-witness}. This
+warrants emphasis, because an earlier draft of this paper asserted the
+unconditional claim that every step determines something new, and the suite
+refutes it: a step re-traversing a step-pair contributes nothing, and the
+difference set is then empty. \Cref{thm:fresh-witness} states the exact
+condition, and R03 confirms it with no counterexample. The correction is not
+cosmetic --- \Cref{cor:monotone}, \Cref{thm:nonidem} and the whole of Part VI
+depend on the non-repetition hypothesis, which the unconditional claim would
+have hidden.
+
+\subsection{The order}
+
+Experiment R04 verifies that $\prec$ on histories is irreflexive, asymmetric
+and transitive, and that $\Delta$ grows strictly across exactly the
+non-repeating extensions. It also re-tests the relation on \emph{states}
+proposed in an earlier draft, namely $s\prec s'$ iff
+$\Det(s\to s')\neq\varnothing$, and finds it symmetric on all $34$ pairs
+examined in wholes of size $3$ to $6$. That formulation is therefore false, as
+\Cref{rem:order-on-histories} records, and the order is carried by histories.
+
+\subsection{Return and configuration}
+
+Experiment R05 confirms \Cref{thm:nonidem}: a traversal leaving and returning
+to a state yields a different configuration whenever it contains a non-repeating
+step. It also tests the disjointness claim
+$\Det(s\to s_{1})\cap\Delta(h)=\varnothing$ used in an earlier proof, and finds
+it false in $320$ configurations. The revised proof does not use it, routing
+instead through \Cref{thm:order}(iii); \Cref{rem:nonidem-honest} records the
+defect.
+
+\subsection{Coordinates and metric}
+
+Experiment R06 confirms the ranges of \Cref{lem:ranges} and that the
+coordinates of \Cref{def:coords} lie in $[0,1]$ throughout the nondegenerate
+domain. Experiment R07 confirms the bound of \Cref{thm:floor-metric}: over all
+interior configurations for $3\leq D\leq13$ the coordinates remain at distance
+at least $\varepsilon=1/(2D)$ from the boundary of the cube, with the minimum
+attained on the orientation coordinate at extremal $m$. It further confirms
+that the interior is empty at $D=2$, which is why \Cref{rem:D3} requires
+$D\geq3$ rather than inheriting the weaker hypothesis of \Cref{ax:bounded}.
+
+Experiment R08 verifies the injectivity of the oscillatory presentation. With
+the modulation datum of \Cref{def:three-desc} there are no collisions. Without
+it --- presenting an object by frequency and phase alone, as an earlier draft
+did --- there are $212$, the smallest occurring at $n=3$ where $(\ell,m)=(1,-1)$
+and $(\ell,m)=(2,-2)$ share a phase. \Cref{rem:osc-modulation} is therefore not
+an optional refinement but a requirement of the theorem.
+
+Experiment R12 verifies symbolically that the Fisher information of the
+two-point model is $1/(S(1-S))$, that the Christoffel symbol is
+$(2S-1)/(2S(1-S))$ as stated in \Cref{cor:geodesic}, that
+$S(\lambda)=\sin^{2}(a\lambda+b)$ annihilates the geodesic equation exactly, and
+that the capacity formulas of \Cref{prop:capacity} are correct. We stress the
+caveat of \Cref{rem:bernoulli-force}: these identities are correct \emph{given}
+\Cref{ax:sampling}, and the computation tests the algebra, not the
+applicability of the uniqueness theorem.
+
+\subsection{Rest}
+
+Experiment R09 constructs non-participants by the transversal recipe of
+\Cref{prop:nonparticipants-exist} and verifies \Cref{thm:rest}: across every
+non-repeating extension the interior is literally unchanged while the situation
+differs, so the standing is never repeated.
+
+Experiment R10 verifies the dichotomy of \Cref{thm:ground}. The maintenance
+$\left|\Delta(h\cdot s')\setminus\Delta(h)\right|$ is zero exactly at
+repetitions, with no mismatch; and where nonzero it doubles with each unit
+increase in $\left|\med\right|$, so it is unbounded in the finite proxies and
+infinite in the infinite whole. No positive finite value occurs. This is the
+computational content of \Cref{rem:two-floors}: the maintenance floor is not a
+least positive quantity, and differs in kind from the thickness floor of
+\Cref{thm:floor}.
+
+Experiment R11 confirms \Cref{prop:static}: along a history alternating between
+two states, every step after the first is a repetition, $\Delta$ is stationary,
+and no standing changes.
+
+\begin{remark}[What the suite does not establish]
+\label{rem:validation-limits}
+Finite enumeration cannot verify claims whose content is infinitary. Three in
+particular are outside its reach and are marked as such.
+
+\Cref{thm:nonenum} asserts that $\Alt(s)$ is infinite. The suite verifies the
+exact finite formula $\left|\Alt(s)\right|=2^{\left|\med\right|-1}-1$ and hence
+the injection used in the proof, but the infinitude itself is a consequence of
+that formula together with the hypothesis that $\med$ is infinite, not
+something the computation observes.
+
+\Cref{thm:ground}(ii) asserts that a non-repeating step determines infinitely
+much. The suite observes doubling with $\left|\med\right|$, which is consistent
+with the claim and inconsistent with any fixed finite bound, but is not a proof
+of infinitude.
+
+\Cref{ax:sampling} is not testable at all, being an assumption about the
+existence of a structure rather than a claim about one. Its status is discussed
+in \Cref{sec:limitations} and it remains the principal open question.
+\end{remark}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/panel_1_floor_individuation.png}
+\caption{\captionPanelOne}
+\label{fig:panel1}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/panel_2_accumulation.png}
+\caption{\captionPanelTwo}
+\label{fig:panel2}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/panel_3_transversal.png}
+\caption{\captionPanelThree}
+\label{fig:panel3}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/panel_4_coordinates.png}
+\caption{\captionPanelFour}
+\label{fig:panel4}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/panel_5_metric.png}
+\caption{\captionPanelFive}
+\label{fig:panel5}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/panel_6_rest.png}
+\caption{\captionPanelSix}
+\label{fig:panel6}
+\end{figure*}
+
+\section{Reproducibility}
+\label{sec:reproducibility}
+
+The suite is implemented in Python with \texttt{sympy} for the symbolic
+checks, is deterministically seeded, and persists every experiment as a JSON
+record under \texttt{validation/results\_revised/}. Reproduction:
+\begin{verbatim}
+python validation/revised_validation.py
+\end{verbatim}
+An earlier suite auditing the first draft is retained at
+\texttt{validation/occupation\_validation.py}, with its records under
+\texttt{validation/results/}; the withdrawn formulations discussed above are
+documented there.
+
+% =====================================================================
+\part*{Part VIII --- Discussion}
+\addcontentsline{toc}{part}{Part VIII --- Discussion}
 % =====================================================================
 
 \section{Summary of the derivation}
