@@ -1,0 +1,42 @@
+{
+  "id": "r06_ranges",
+  "claim": "lem:ranges + def:coords -- ranges coherent, coordinates in [0,1]",
+  "status": "PASS",
+  "range_violations": [],
+  "coordinate_violations": [],
+  "rows": [
+    {
+      "D": 2,
+      "n_admissible_(n,l,m)": 13
+    },
+    {
+      "D": 3,
+      "n_admissible_(n,l,m)": 29
+    },
+    {
+      "D": 4,
+      "n_admissible_(n,l,m)": 54
+    },
+    {
+      "D": 5,
+      "n_admissible_(n,l,m)": 90
+    },
+    {
+      "D": 6,
+      "n_admissible_(n,l,m)": 139
+    },
+    {
+      "D": 7,
+      "n_admissible_(n,l,m)": 203
+    },
+    {
+      "D": 8,
+      "n_admissible_(n,l,m)": 284
+    },
+    {
+      "D": 9,
+      "n_admissible_(n,l,m)": 384
+    }
+  ],
+  "note": "Coordinates were rebased on the corrected ranges (St = l/n, Se = (m+k)/2k with k = n-l) to match lem:ranges."
+}

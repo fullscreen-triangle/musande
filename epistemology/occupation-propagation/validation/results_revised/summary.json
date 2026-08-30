@@ -1,0 +1,92 @@
+{
+  "paper": "propagation-of-occupation.tex (revised)",
+  "n_experiments": 12,
+  "status_counts": {
+    "PASS": 12
+  },
+  "repairs_verified": {
+    "thm:asymmetry": "now proved from lem:availability-antitone (accumulation), not from a self-contradictory definition; falsifier test confirms non-vacuity (r02)",
+    "thm:order": "moved from states to histories; old state-order re-tested and confirmed symmetric, i.e. the original claim was false (r04)",
+    "thm:fresh-witness": "unconditional strict growth was FALSE; exact iff condition (non-repetition) established and verified (r03)",
+    "thm:nonidem": "proof rerouted through thm:order(iii); old disjointness premise re-tested and confirmed false (r05)",
+    "thm:trichotomy": "now requires W infinite; branching data formally defined; ranges verified (r06)",
+    "thm:floor-metric": "D>=3 required explicitly; eps=1/(2D) verified (r07)",
+    "thm:triple": "modulation datum added; injectivity verified, and the freq+phase-only collisions of the original exhibited (r08)",
+    "prop:consistency": "admissible partition family made part of def:whole-amended",
+    "lem:bernoulli": "downgraded to a two-point outcome model; ax:sampling isolated as an explicit optional axiom (r12 caveat)"
+  },
+  "new_material": {
+    "thm:rest": "non-participant has invariant interior, novel standing (r09)",
+    "thm:maintenance": "persistence never coincides with stasis",
+    "thm:ground": "maintenance is 0 or unbounded, never positive finite (r10)",
+    "prop:static": "purely repeating history is the degenerate boundary (r11)"
+  },
+  "remaining_open": [
+    "ax:sampling is assumed, not derived -- the principal open question",
+    "product-metric hypothesis in thm:fisher is assumed",
+    "trichotomy for wholes with nontrivial Aut(W), or blocks of intermediate cardinality, is undetermined",
+    "whether rest is generative (Mnt nonempty) or merely parasitic is open"
+  ],
+  "experiments": [
+    {
+      "id": "r01_antitone",
+      "claim": "lem:availability-antitone -- Delta accumulates; nothing determined is restored",
+      "status": "PASS"
+    },
+    {
+      "id": "r02_asymmetry",
+      "claim": "thm:asymmetry -- B(h->h') empty, proved via accumulation not contradiction",
+      "status": "PASS"
+    },
+    {
+      "id": "r03_transversal",
+      "claim": "lem:transversal + thm:fresh-witness -- fresh = transversal; nonempty iff non-repetition",
+      "status": "PASS"
+    },
+    {
+      "id": "r04_order",
+      "claim": "thm:order -- strict order on HISTORIES (irreflexive, asymmetric, transitive)",
+      "status": "PASS"
+    },
+    {
+      "id": "r05_nonidem",
+      "claim": "thm:nonidem -- returning traversal is not the identity on configurations",
+      "status": "PASS"
+    },
+    {
+      "id": "r06_ranges",
+      "claim": "lem:ranges + def:coords -- ranges coherent, coordinates in [0,1]",
+      "status": "PASS"
+    },
+    {
+      "id": "r07_floor_metric",
+      "claim": "thm:floor-metric -- coordinates in [eps,1-eps]^3 with eps=1/(2D), D>=3",
+      "status": "PASS"
+    },
+    {
+      "id": "r08_triple",
+      "claim": "thm:triple -- Osc presentation (freq, phase, modulation) is injective",
+      "status": "PASS"
+    },
+    {
+      "id": "r09_rest",
+      "claim": "thm:rest -- non-participant: interior invariant, standing never repeated",
+      "status": "PASS"
+    },
+    {
+      "id": "r10_ground",
+      "claim": "thm:ground -- maintenance is 0 at repetitions, else unbounded (never positive finite)",
+      "status": "PASS"
+    },
+    {
+      "id": "r11_static",
+      "claim": "prop:static -- a purely repeating history leaves Delta and all standings fixed",
+      "status": "PASS"
+    },
+    {
+      "id": "r12_metric_symbolic",
+      "claim": "thm:fisher / cor:geodesic / prop:capacity -- symbolic identities",
+      "status": "PASS"
+    }
+  ]
+}

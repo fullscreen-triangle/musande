@@ -1,0 +1,303 @@
+{
+  "id": "exp10_triple",
+  "claim": "thm:triple -- Osc equivalence via (n,l,m,s) -> (2^-n, 2*pi*Se)",
+  "line": 1501,
+  "status": "FAIL_AS_STATED",
+  "injective_on_objects": false,
+  "n_collisions": 34,
+  "collisions": [
+    {
+      "freq_phase": [
+        "1/8",
+        "0"
+      ],
+      "preimages": [
+        [
+          3,
+          1,
+          -1
+        ],
+        [
+          3,
+          2,
+          -2
+        ]
+      ],
+      "n_preimages": 2
+    },
+    {
+      "freq_phase": [
+        "1/8",
+        "1/2"
+      ],
+      "preimages": [
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          3,
+          2,
+          0
+        ]
+      ],
+      "n_preimages": 2
+    },
+    {
+      "freq_phase": [
+        "1/8",
+        "1"
+      ],
+      "preimages": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          2,
+          2
+        ]
+      ],
+      "n_preimages": 2
+    },
+    {
+      "freq_phase": [
+        "1/16",
+        "0"
+      ],
+      "preimages": [
+        [
+          4,
+          1,
+          -1
+        ],
+        [
+          4,
+          2,
+          -2
+        ],
+        [
+          4,
+          3,
+          -3
+        ]
+      ],
+      "n_preimages": 3
+    },
+    {
+      "freq_phase": [
+        "1/16",
+        "1/2"
+      ],
+      "preimages": [
+        [
+          4,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          0
+        ],
+        [
+          4,
+          3,
+          0
+        ]
+      ],
+      "n_preimages": 3
+    },
+    {
+      "freq_phase": [
+        "1/16",
+        "1"
+      ],
+      "preimages": [
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          2
+        ],
+        [
+          4,
+          3,
+          3
+        ]
+      ],
+      "n_preimages": 3
+    },
+    {
+      "freq_phase": [
+        "1/32",
+        "0"
+      ],
+      "preimages": [
+        [
+          5,
+          1,
+          -1
+        ],
+        [
+          5,
+          2,
+          -2
+        ],
+        [
+          5,
+          3,
+          -3
+        ],
+        [
+          5,
+          4,
+          -4
+        ]
+      ],
+      "n_preimages": 4
+    },
+    {
+      "freq_phase": [
+        "1/32",
+        "1/2"
+      ],
+      "preimages": [
+        [
+          5,
+          1,
+          0
+        ],
+        [
+          5,
+          2,
+          0
+        ],
+        [
+          5,
+          3,
+          0
+        ],
+        [
+          5,
+          4,
+          0
+        ]
+      ],
+      "n_preimages": 4
+    },
+    {
+      "freq_phase": [
+        "1/32",
+        "1"
+      ],
+      "preimages": [
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          5,
+          2,
+          2
+        ],
+        [
+          5,
+          3,
+          3
+        ],
+        [
+          5,
+          4,
+          4
+        ]
+      ],
+      "n_preimages": 4
+    },
+    {
+      "freq_phase": [
+        "1/32",
+        "1/4"
+      ],
+      "preimages": [
+        [
+          5,
+          2,
+          -1
+        ],
+        [
+          5,
+          4,
+          -2
+        ]
+      ],
+      "n_preimages": 2
+    },
+    {
+      "freq_phase": [
+        "1/32",
+        "3/4"
+      ],
+      "preimages": [
+        [
+          5,
+          2,
+          1
+        ],
+        [
+          5,
+          4,
+          2
+        ]
+      ],
+      "n_preimages": 2
+    },
+    {
+      "freq_phase": [
+        "1/64",
+        "0"
+      ],
+      "preimages": [
+        [
+          6,
+          1,
+          -1
+        ],
+        [
+          6,
+          2,
+          -2
+        ],
+        [
+          6,
+          3,
+          -3
+        ],
+        [
+          6,
+          4,
+          -4
+        ],
+        [
+          6,
+          5,
+          -5
+        ]
+      ],
+      "n_preimages": 5
+    }
+  ],
+  "diagnosis": "Osc data is (frequency, phase). Frequency recovers n. Phase gives Se = (m+l)/2l, one equation in the two unknowns l and m, so distinct (l,m) with the same ratio collide. The proof recovers l from (n, St) -- but St is NOT part of the Osc presentation. The functor is therefore not injective on objects and the claimed equivalence fails.",
+  "additional_defects": [
+    "Se is undefined at l=0 (prop:degenerate), so the assignment is not total on Q.",
+    "'parity carried as the sign of the phase datum, two liftings' -- a phase in [0,2pi) is a single value; no second datum is carried by the object as defined."
+  ]
+}

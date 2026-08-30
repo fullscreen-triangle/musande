@@ -1,0 +1,13 @@
+{
+  "id": "r02_asymmetry",
+  "claim": "thm:asymmetry -- B(h->h') empty, proved via accumulation not contradiction",
+  "status": "PASS",
+  "n_trials": 240,
+  "n_violations": 0,
+  "violations": [],
+  "falsifier": {
+    "description": "If Delta were formed by symmetric difference (admitting deletion), restoration WOULD occur -- showing the theorem depends on a structural feature, not on an empty definition.",
+    "cases_where_deletion_occurs": 90,
+    "confirms_nonvacuity": true
+  }
+}

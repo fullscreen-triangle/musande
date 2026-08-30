@@ -1,0 +1,13 @@
+{
+  "id": "r05_nonidem",
+  "claim": "thm:nonidem -- returning traversal is not the identity on configurations",
+  "status": "PASS",
+  "n_trials": 320,
+  "n_violations": 0,
+  "old_disjointness_claim": {
+    "description": "The ORIGINAL proof asserted Det(s0->s1) INTERSECT Delta(h) = empty, from an unstated premise.",
+    "cases_where_intersection_nonempty": 320,
+    "claim_is_false": true,
+    "conclusion": "Revised proof routes through thm:order(iii) instead; rem:nonidem-honest states the old defect."
+  }
+}

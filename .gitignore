@@ -167,8 +167,13 @@ _ReSharper*/
 *.orig
 *.rej
 
-# Purpose (Tool B) local index cache
-.purpose/
+# Purpose local caches. lens.toml is a reviewable decision — keep it.
+.purpose/*
+!.purpose/lens.toml
+
+# spraypaint local cache. scenes.toml is a reviewable decision — keep it.
+.spraypaint/*
+!.spraypaint/scenes.toml
 
 # Musande specific
 /research/data/

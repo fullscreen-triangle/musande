@@ -1,0 +1,84 @@
+{
+  "id": "exp06_trichotomy",
+  "claim": "thm:trichotomy -- shape decomposes into exactly (n,l,m,s); no further invariant",
+  "line": 866,
+  "status": "FAIL_AS_STATED",
+  "step1_orbit_equals_shape": "not contested; standard symmetric-group orbit argument",
+  "step2_diagnosis": "For finite W the shape is a sequence of n+1 cardinalities. Many distinct shapes share the same nest length n, so the block sizes |A_j| are independent invariants not recoverable from (n,l,m,s). Step 5's completeness claim therefore fails for finite W. The paper never states whether W is finite or infinite in this theorem (it assumes only |W|>=3, D>=2).",
+  "definitional_gap": "articulation (l), orientation (m), parity (s) are introduced only as prose inside the proof (lines 903-912) and are never formally defined anywhere in the paper. A classification whose classifying functions lack definitions is not established.",
+  "graded_gap": "def:invariant requires |X|>=2 for a graded invariant. At l=0 the range of m is a single point, so m is NOT graded there -- contradicting the flat claim at line 878. The trichotomy holds only on a proper subdomain.",
+  "rows": [
+    {
+      "|W|": 4,
+      "n_nests_depth<=3": 74,
+      "n_distinct_shapes": 7
+    },
+    {
+      "|W|": 5,
+      "n_nests_depth<=3": 420,
+      "n_distinct_shapes": 14
+    },
+    {
+      "|W|": 6,
+      "n_nests_depth<=3": 2162,
+      "n_distinct_shapes": 25
+    },
+    {
+      "|W|": 7,
+      "n_nests_depth<=3": 10332,
+      "n_distinct_shapes": 41
+    },
+    {
+      "|W|": 8,
+      "n_nests_depth<=3": 46874,
+      "n_distinct_shapes": 63
+    }
+  ],
+  "shape_detail": [
+    {
+      "|W|": 4,
+      "distinct_shapes_by_nest_length": {
+        "1": 3,
+        "2": 3,
+        "3": 1
+      },
+      "max_shapes_sharing_one_n": 3
+    },
+    {
+      "|W|": 5,
+      "distinct_shapes_by_nest_length": {
+        "1": 4,
+        "2": 6,
+        "3": 4
+      },
+      "max_shapes_sharing_one_n": 6
+    },
+    {
+      "|W|": 6,
+      "distinct_shapes_by_nest_length": {
+        "1": 5,
+        "2": 10,
+        "3": 10
+      },
+      "max_shapes_sharing_one_n": 10
+    },
+    {
+      "|W|": 7,
+      "distinct_shapes_by_nest_length": {
+        "1": 6,
+        "2": 15,
+        "3": 20
+      },
+      "max_shapes_sharing_one_n": 20
+    },
+    {
+      "|W|": 8,
+      "distinct_shapes_by_nest_length": {
+        "1": 7,
+        "2": 21,
+        "3": 35
+      },
+      "max_shapes_sharing_one_n": 35
+    }
+  ]
+}

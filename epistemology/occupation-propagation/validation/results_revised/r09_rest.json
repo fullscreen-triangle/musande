@@ -1,0 +1,9 @@
+{
+  "id": "r09_rest",
+  "claim": "thm:rest -- non-participant: interior invariant, standing never repeated",
+  "status": "PASS",
+  "n_trials": 400,
+  "n_violations": 0,
+  "violations": [],
+  "note": "The apparent contradiction ('unique at every stage yet invariant') is dissolved by predicating invariance of the INTERIOR and novelty of the STANDING (interior + situation)."
+}

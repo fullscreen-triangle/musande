@@ -1,0 +1,7 @@
+# Scene labels. NOTE (0.1.0): this file LABELS scenes; it does not EXCLUDE.
+# Unlisted directories are relabelled "(unscoped)", NOT skipped.
+[scenes]
+papers   = ["docs", "epistemology"]
+code     = ["crates", "src", "examples"]
+web      = ["web", "smith-ide", "demos"]
+tools    = ["tools", "README.md"]

@@ -1,0 +1,2640 @@
+\documentclass[11pt,a4paper]{article}
+
+% =====================================================================
+%  THE PROPAGATION OF OCCUPATION
+%  A derivation of the ternary resolution coordinates from individuation
+% =====================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{stmaryrd}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[round]{natbib}
+\usepackage{microtype}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+% ---------- theorem environments ----------
+\newtheoremstyle{tstyle}{\topsep}{\topsep}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{tstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{tstyle}
+\newtheorem{axiom}{Axiom}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{construction}[theorem]{Construction}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{notation}[theorem]{Notation}
+
+% ---------- operators ----------
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\img}{im}
+\DeclareMathOperator{\idd}{id}
+\DeclareMathOperator{\depth}{dep}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\Occ}{Occ}
+\DeclareMathOperator{\thick}{thk}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Det}{Det}
+\DeclareMathOperator{\Av}{Av}
+\DeclareMathOperator{\Mnt}{Mnt}
+
+% ---------- symbols ----------
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\Natural}{\mathbb{N}}
+\newcommand{\Integer}{\mathbb{Z}}
+\newcommand{\med}{\mathcal{W}}
+\newcommand{\Sub}{\mathcal{S}}
+\newcommand{\Sk}{S_{k}}
+\newcommand{\Stt}{S_{t}}
+\newcommand{\Se}{S_{e}}
+\newcommand{\Stuple}{\mathbf{S}}
+\newcommand{\fl}{\beta}
+\newcommand{\Cube}{\mathbb{K}}
+
+\title{\textbf{The Propagation of Occupation:\\[4pt]
+\large A Derivation of the Ternary Resolution Coordinates\\
+from Individuation in a Bounded Whole}}
+
+\author{Kundai Farai Sachikonye\\
+\small Technical University of Munich\\
+\small Chair of Proteomics and Bioanalytics\\
+\small \texttt{kundai.sachikonye@wzw.tum.de}}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a mathematical account of how a process advances when what it
+propagates is invariant, and of what is involved in a thing's not advancing at
+all. The account rests on one generative axiom, \emph{occupation begets
+alternatives}: to occupy a state is to constitute the alternatives to occupying
+it. From this axiom, with a boundedness hypothesis on the ambient whole, we
+derive: (i) a \emph{floor theorem}, that every individuation carries positive
+thickness, so that no individuation is realised at a point; (ii) a
+\emph{non-enumerability theorem}, that the alternative-set of a state is
+infinite while the occupied set is finite, whence categorical content is not a
+countable quantity and cannot be the unit of a process; (iii) an
+\emph{asymmetry theorem}, that no continuation of a history restores a
+determined alternative to availability, the obstruction being that the
+determined set is an accumulating union; (iv) a \emph{transversal theorem}
+characterising exactly when a step determines something new --- precisely when
+it is not a repetition of an earlier step-pair --- from which a strict order on
+histories follows with no time parameter and no observer; (v) a
+\emph{trichotomy theorem}, that individuation in a bounded infinite whole
+admits exactly three graded invariants and one binary invariant, the binary one
+being a sign rather than an axis; and (vi) a \emph{metric theorem}, that the
+three graded invariants normalise to resolved-fractions on which, given an
+explicitly isolated sampling axiom, the unique Markov-invariant product metric
+is the Fisher form $ds^{2}=\sum_{i}dS_{i}^{2}/(S_{i}(1-S_{i}))$. The floor
+reappears as the statement that the coordinates never reach the boundary at
+which this metric degenerates. We prove a \emph{non-idempotence theorem}, that
+a returning traversal is never the identity on configurations, which answers
+the motivating question without counting anything; and we then treat
+\emph{rest}: a thing participating in no step nevertheless occupies a distinct
+standing at every stage, its interior invariant and its situation never
+repeated, so that one mechanism --- the monotone accumulation of the determined
+set --- distinguishes the stages of everything in the whole whether or not it
+takes part. We show the maintenance cost of persistence is never a positive
+finite quantity: a step determines nothing or infinitely much. The development
+is purely mathematical; no physical, cosmological, or empirical claim is made
+or required.
+\end{abstract}
+
+\noindent\textbf{Keywords:} individuation, negation, occupation, resolution
+floor, bounded whole, ternary coordinates, Fisher metric, {\v C}encov
+uniqueness, non-idempotent return, order without measure.
+
+\vspace{4pt}
+\tableofcontents
+\vspace{6pt}
+\hrule
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+% =====================================================================
+
+\subsection{The question}
+
+A process propagates something invariant. If the invariant does not change, and
+if the invariant were all there were, then no two stages of the process could
+be told apart, and the process would not be a process. If on the other hand the
+invariant did change, it would not be invariant. This is the difficulty the
+present paper is written to resolve, and we state it sharply before proceeding.
+
+\begin{quote}
+\emph{Let a process propagate a quantity conserved under every step. By what
+structure are two stages of the process distinct?}
+\end{quote}
+
+Three familiar answers are unavailable to us, and it is worth saying at once
+why.
+
+The first is \emph{time}: the stages differ because they occur at different
+times. This is unavailable because it presupposes what is to be explained. A
+time parameter is an ordered set given in advance; to index stages by it is to
+assume the order rather than derive it. We want the order to be a consequence
+of the structure of the process, not a coordinate imposed on it.
+
+The second is \emph{an observer}: the stages differ because a distinguishing
+system has recorded a difference. This is unavailable because it makes the
+distinctness of stages relative to the presence of a distinguisher, and we
+require an account on which a process has distinct stages whether or not
+anything records them. We recover the observer-relative account as a special
+case (\Cref{sec:observer}), but we do not begin there.
+
+The third is \emph{counting}: the stages differ because a monotone counter has
+advanced. This is closer to correct, and much of the literature on
+irreversibility proceeds this way. But as stated it is circular, and the
+circularity is the substance of this paper. A counter counts \emph{units}; to
+count steps one must already possess a criterion by which one step is one step.
+The counter therefore presupposes the individuation of the step and cannot
+supply it. Worse---and this we prove in \Cref{sec:nonenum}---the natural
+candidate for the thing counted is not a countable object at all.
+
+\subsection{The answer}
+
+Our answer begins from a single observation, which we promote to an axiom.
+Suppose a system is in some state. Merely by being in that state, and without
+anything further happening, a distinction is constituted: the state it is in,
+and the states it is not in. This distinction is not made by anyone. It is not
+a record. It is not an event. It is what being in a state consists of. A state
+not distinct from any alternative would not be a state.
+
+We call this principle \emph{occupation begets alternatives}
+(\Cref{ax:occupation}) and take it as the sole generative axiom. Everything
+else is derived from it together with a boundedness hypothesis
+(\Cref{ax:bounded}) and classical mathematics.
+
+The axiom has one property we exploit repeatedly and which distinguishes it
+from the alternatives above: it is \emph{generative without antecedent}. It
+requires no prior step, no prior residue, no prior distinction. It requires
+only that something be the case. A theory whose generator required an
+antecedent event could not account for a first step; a theory whose generator
+is occupation itself has no such difficulty, occupation being a condition
+rather than an event.
+
+From the axiom we derive, in order:
+
+\begin{enumerate}[nosep,leftmargin=2em,label=(\arabic*)]
+\item \textbf{The floor} (\Cref{thm:floor}). Every individuation has strictly
+positive thickness; a distinction of zero thickness distinguishes nothing.
+Consequently no individuation is carried by a single element
+(\Cref{thm:region}).
+
+\item \textbf{Non-enumerability} (\Cref{thm:nonenum}). For any state the
+alternative-set is infinite while the occupied set is finite. Categorical
+content is therefore not a countable quantity and cannot be the unit of the
+process.
+
+\item \textbf{Asymmetry} (\Cref{thm:asymmetry}). No continuation of a history
+restores a determined alternative to availability. The obstruction is that the
+determined set is an accumulating union, and the proof exhibits it rather than
+deriving a contradiction from a definition.
+
+\item \textbf{Transversality and order} (\Cref{thm:fresh-witness},
+\Cref{thm:order}). A step determines something new exactly when it is not a
+repetition of an earlier step-pair; the newly determined individuations are
+exactly those whose interior is a transversal of the step-pairs. The order on
+histories is then strict, with no time parameter and no observer.
+
+\item \textbf{Trichotomy} (\Cref{thm:trichotomy}). Individuation in a bounded
+infinite whole admits exactly three graded invariants and one binary invariant.
+The binary one is a sign, not an axis, because complementation is an involution
+without induced order.
+
+\item \textbf{The metric} (\Cref{thm:fisher}). The graded invariants normalise
+to resolved-fractions; given the explicitly isolated \Cref{ax:sampling}, the
+unique Markov-invariant product metric on the cube is the Fisher form. The
+floor reappears as the statement that the coordinates never reach the boundary
+where this metric degenerates (\Cref{thm:floor-metric}).
+
+\item \textbf{Non-idempotence} (\Cref{thm:nonidem}). A returning traversal is
+never the identity on configurations.
+
+\item \textbf{Rest} (\Cref{thm:rest}, \Cref{thm:ground}). A thing
+participating in no step still occupies a distinct standing at every
+non-repeating stage: its interior invariant, its situation never repeated. The
+maintenance cost of persistence is never a positive finite quantity.
+\end{enumerate}
+
+Item (7) answers the opening question. The propagated invariant is not a
+quantity carried along; it is the thickness of individuation, the same at every
+stage. Stages are nevertheless distinct because return is not idempotent: what
+a stage determines not to occur is not undone by any later stage. Same
+invariant, distinct stages, no time parameter, no observer, nothing counted.
+
+\subsection{What is not assumed}
+
+The results are strong and the reader is entitled to know what does the work.
+
+We do not assume a time parameter, a metric, a measure, a topology on the state
+space, a probability distribution, an observer, a dynamical law, or any
+cardinality axiom beyond the elementary theory of infinite sets
+\citep{jech2003set}. We do not assume the coordinates $(\Sk,\Stt,\Se)$; they
+are constructed in \Cref{sec:trichotomy}. We do not assume the Fisher metric;
+it is derived in \Cref{sec:metric} from the {\v C}encov uniqueness theorem
+\citep{cencov2000statistical,campbell1986extended} applied to objects shown to
+be Bernoulli parameters. We do not assume the equivalence of the three
+descriptions of state; it is proved as \Cref{thm:triple} from the trichotomy.
+
+We assume one generative axiom, one boundedness hypothesis, and classical
+mathematics.
+
+\subsection{Relation to standard mathematics}
+
+The results touch several established literatures without, we believe,
+duplicating them, and we record the relations at the outset rather than
+claiming novelty where none exists.
+
+The lattice-theoretic material of \Cref{sec:individuation} is elementary and
+standard \citep{birkhoff1967lattice,gratzer2011lattice,daveypriestley2002}; the
+contribution is not the lattice theory but the identification of individuation
+with a lattice operation carrying positive thickness. The uniqueness theorem
+for the Fisher metric is {\v C}encov's \citep{cencov2000statistical}, with
+Campbell's extension \citep{campbell1986extended}; the contribution is the
+demonstration that the coordinates constructed here satisfy its hypotheses,
+which is what licenses its application. The categorical equivalences of
+\Cref{sec:triple} use only standard notions
+\citep{maclane1998categories,borceux1994handbook}. The distinction between
+order-theoretic and cardinality-theoretic readings of inexhaustibility follows
+standard descriptive set theory \citep{kechris1995classical}.
+
+One departure from a familiar formulation is deliberate. It is common to
+express irreversibility results as a divergent ratio of forward to backward
+possibilities. We avoid this. A ratio whose numerator is infinite is not a real
+number, and an argument manipulating it as though it were is not a proof.
+\Cref{thm:asymmetry} is therefore stated and proved as the non-existence of an
+injection: weaker in its assumptions, stronger in its conclusion, and free of
+arithmetic on infinities.
+
+% =====================================================================
+\part*{Part I --- Occupation and the Floor}
+\addcontentsline{toc}{part}{Part I --- Occupation and the Floor}
+% =====================================================================
+
+\section{Individuation in a whole}
+\label{sec:individuation}
+
+We fix the primitive vocabulary. It is small, and nothing in it is metrical.
+
+\begin{definition}[Whole; state; occupation]
+\label{def:whole}
+A \emph{whole} is a nonempty set $\med$ whose elements are \emph{states}. A
+distinguished nonempty subset $\Occ\subseteq\med$ is the \emph{occupied set};
+$s$ is \emph{occupied} if $s\in\Occ$. We write $\Sub$ for the powerset of
+$\med$ ordered by inclusion, a complete lattice
+\citep{birkhoff1967lattice}.
+\end{definition}
+
+We stress that ``occupied'' carries no dynamical or epistemic content here. It
+is a distinguished subset and nothing more; \Cref{ax:occupation} gives it its
+force.
+
+\begin{definition}[Individuation by negation]
+\label{def:individuation}
+Let $A\subseteq\med$ satisfy $\varnothing\neq A\neq\med$. The
+\emph{individuation} of $A$ in $\med$ is the ordered pair
+\[
+  \iota(A) \;=\; \bigl(A,\;\med\setminus A\bigr),
+\]
+and $\med\setminus A$ is the \emph{negation-set} of $A$. A subset that is empty
+or improper is not individuated: $\varnothing$ has no interior, and $\med$ has
+no negation-set.
+\end{definition}
+
+\begin{remark}[Why the pair and not the part]
+\label{rem:pair}
+It is essential that individuation be the pair and not its first component. A
+part considered alone carries nothing distinguishing it; what distinguishes $A$
+is precisely that it is not $\med\setminus A$. This is the sense in which
+individuation is \emph{by negation}, and it is the reason
+(\Cref{thm:region}) that no individuation is carried by a single element: an
+individuation is two-sided by construction, and a one-element structure has
+only one side.
+\end{remark}
+
+\begin{definition}[Partition; refinement]
+\label{def:refinement}
+A \emph{partition} of $\med$ is a family $P=\{A_{i}\}_{i\in I}$ of pairwise
+disjoint nonempty subsets with union $\med$. A partition $Q$ \emph{refines}
+$P$, written $Q\preceq P$, if every block of $Q$ lies in a block of $P$. The
+partitions of $\med$ under $\preceq$ form a lattice
+\citep{gratzer2011lattice,stanley2011enumerative}.
+\end{definition}
+
+\begin{definition}[Refinement chain; depth]
+\label{def:depth}
+A \emph{refinement chain} is a finite sequence
+$P_{0}\succeq P_{1}\succeq\cdots\succeq P_{n}$ of partitions with
+$P_{0}=\{\med\}$, each $P_{j+1}$ strictly refining $P_{j}$. The \emph{depth} of
+a state $s$ along the chain is the number of indices $j<n$ at which the block
+of $P_{j}$ containing $s$ strictly contains the block of $P_{j+1}$ containing
+$s$. Depth is a nonnegative integer.
+\end{definition}
+
+\begin{remark}[Depth is countable; content is not]
+\label{rem:depth-countable}
+We prove in \Cref{sec:nonenum} that the categorical content of a state is not
+a countable quantity. It is worth marking now that \emph{depth} is a different
+object and is countable: it counts strict refinements along a chain, of which
+there are finitely many. The distinction between countable depth and
+non-enumerable content is what permits the coordinates of
+\Cref{sec:trichotomy} to be well defined although the content they
+coordinatise is not enumerable. Conflating the two is the principal error this
+development is designed to avoid, and we return to it in
+\Cref{rem:why-not-count}.
+\end{remark}
+
+\section{The generative axiom}
+\label{sec:axiom}
+
+\begin{axiom}[Occupation begets alternatives]
+\label{ax:occupation}
+For every occupied state $s\in\Occ$ the set
+\[
+  \Alt(s)\;=\;\bigl\{\,\iota(A) \;:\; \varnothing\neq A\neq\med,\ s\notin A\,\bigr\}
+\]
+of \emph{alternatives to} $s$ is nonempty. Occupation of $s$ constitutes
+$\Alt(s)$: its members require no antecedent occupation, event, or
+distinguishing system for their constitution.
+\end{axiom}
+
+\begin{remark}[Three readings to avoid]
+\label{rem:reading-axiom}
+First, the axiom does not say alternatives are \emph{realised}; it says they
+are \emph{constituted}. An alternative is a distinction available, not a state
+occupied. Second, the axiom requires no agent: ``constitutes'' is not an action
+verb here, and $\Alt(s)$ is defined by a condition on subsets rather than by an
+operation performed upon them. Third, the axiom is not epistemic: nothing in it
+refers to a knower, and \Cref{sec:observer} shows the epistemic case to be a
+specialisation rather than the general case.
+\end{remark}
+
+\begin{proposition}[Content of the axiom]
+\label{prop:axiom-content}
+\Cref{ax:occupation} holds for a whole $\med$ with $\Occ\neq\varnothing$ if
+and only if $|\med|\geq2$.
+\end{proposition}
+
+\begin{proof}
+($\Leftarrow$) Suppose $|\med|\geq2$ and let $s\in\Occ$. Choose
+$u\in\med\setminus\{s\}$ and put $A=\{u\}$. Then $A\neq\varnothing$; and
+$A\neq\med$ since $s\notin A$ while $s\in\med$. Hence $A$ is individuated and
+$s\notin A$, so $\iota(A)\in\Alt(s)$ and $\Alt(s)\neq\varnothing$.
+
+($\Rightarrow$) Suppose $|\med|=1$, say $\med=\{s\}$, and let $s\in\Occ$. Any
+$A$ with $s\notin A$ satisfies $A\subseteq\med\setminus\{s\}=\varnothing$, so
+$A=\varnothing$, which is not individuated by \Cref{def:individuation}. Hence
+$\Alt(s)=\varnothing$ and the axiom fails.
+\end{proof}
+
+\begin{remark}[Why an axiom and not a theorem]
+\label{rem:why-axiom}
+\Cref{prop:axiom-content} shows the axiom is \emph{extensionally} equivalent to
+$|\med|\geq2$. Its content is not extensional but directional: it asserts that
+the plurality of states is constituted \emph{by} occupation rather than
+presupposed independently of it. This directional claim cannot be proved from
+the definition of a state without circularity, since any prior notion of what
+it is for a state to be occupied already carries the distinction between the
+occupied state and the others, which is what the axiom asserts. We therefore
+take it as primitive.
+
+The directional reading is what the development uses. In particular it is what
+supplies a first step (\Cref{prop:first-step}) without an antecedent, and it
+is why the theory does not require a prior residue in order to begin.
+\end{remark}
+
+\begin{proposition}[Generation without antecedent]
+\label{prop:first-step}
+Let $\med$ be a whole with $\Occ=\{s_{0}\}$ a single occupied state and with no
+individuation yet drawn, i.e.\ with the trivial partition $P_{0}=\{\med\}$ the
+only one given. If $|\med|\geq2$ then $\Alt(s_{0})\neq\varnothing$.
+\end{proposition}
+
+\begin{proof}
+Immediate from \Cref{prop:axiom-content}. The hypothesis that no individuation
+has been drawn plays no role in the conclusion: $\Alt(s_{0})$ is constituted by
+the occupation of $s_{0}$ and the plurality of $\med$, neither of which
+requires a previously drawn individuation.
+\end{proof}
+
+\begin{remark}[The significance of \Cref{prop:first-step}]
+\label{rem:first-step}
+This is the technical form of the claim that the theory needs no antecedent.
+Accounts which ground the advance of a process in an accumulated residue face
+the difficulty that at a first stage there is no accumulated residue, and hence
+no ground for a first advance. \Cref{prop:first-step} shows that occupation
+supplies alternatives even in a configuration where nothing has yet been
+distinguished. Generation is thus prior to accumulation; accumulation
+(\Cref{sec:asymmetry}) is what generation looks like once more than one state
+has been occupied.
+\end{remark}
+
+\begin{axiom}[Boundedness of the whole]
+\label{ax:bounded}
+There is a finite $D\in\Natural$, the \emph{capacity} of $\med$, such that
+every refinement chain in $\med$ has length at most $D$.
+\end{axiom}
+
+\begin{remark}[Boundedness is an order condition]
+\label{rem:bounded-order}
+\Cref{ax:bounded} constrains the \emph{length of chains}, not the
+\emph{cardinality} of $\med$. It says individuation cannot be refined without
+limit, not that there are finitely many states. This is deliberate: the results
+of \Cref{sec:nonenum} require $\med$ to be large, while those of
+\Cref{sec:trichotomy} require chains to be short. Both hold simultaneously
+because they constrain different structures, one the cardinality and the other
+the order. No contradiction arises, and we verify the consistency of the two
+axioms explicitly in \Cref{prop:consistency}.
+\end{remark}
+
+\begin{proposition}[Consistency of the axioms]
+\label{prop:consistency}
+There exists a whole satisfying \Cref{ax:occupation} and \Cref{ax:bounded}
+simultaneously, with $\med$ infinite.
+\end{proposition}
+
+\begin{proof}
+Let $\med=\Natural$ and $\Occ=\{0\}$. Since $|\med|\geq2$,
+\Cref{ax:occupation} holds by \Cref{prop:axiom-content}.
+
+For \Cref{ax:bounded} we must exhibit an admissible family
+$\mathcal{A}$ of partitions in which every refinement chain has bounded length.
+Fix the two-block partitions
+\[
+  P_{0}=\{\med\},\qquad
+  P_{1}=\{E,O\},\qquad
+  P_{2}=\{E_{1},E_{2},O\},
+\]
+with $E$ the even numbers, $O$ the odd, and $E=E_{1}\sqcup E_{2}$ a fixed
+splitting, and let $\mathcal{A}=\{P_{0},P_{1},P_{2}\}$. Every strictly refining
+chain within $\mathcal{A}$ has length at most $2$, so $D=2$ witnesses the
+axiom. Thus $\med$ is infinite while chains are bounded.
+\end{proof}
+
+\begin{remark}[The admissible family is part of the structure]
+\label{rem:admissible}
+The proof just given restricts attention to a chosen family of partitions, and
+this requires comment, since \Cref{ax:bounded} as first read appears to
+quantify over \emph{all} partitions of $\med$. Under that reading the
+proposition would be false: in the full partition lattice of an infinite set,
+strictly refining chains of arbitrary finite length exist --- already the
+lattice of an $n$-element set contains a chain of length $n-1$ --- so no finite
+$D$ bounds them and \Cref{ax:bounded} would fail for every infinite $\med$.
+
+The correct reading, which we now fix, is that a whole is equipped with an
+admissible family of partitions, and that \Cref{ax:bounded} constrains chains
+\emph{within that family}. We accordingly amend \Cref{def:whole} to
+\Cref{def:whole-amended} below. This is not a weakening introduced to rescue
+the proposition: an unrestricted family would make \Cref{ax:bounded}
+unsatisfiable alongside the infinitude required by \Cref{thm:nonenum}, so the
+two axioms could not be jointly held at all. Making the family explicit is what
+allows both to be asserted, and it costs nothing elsewhere, since every result
+below that uses \Cref{ax:bounded} quantifies over nests drawn from the
+admissible family.
+\end{remark}
+
+\begin{definition}[Whole, amended]
+\label{def:whole-amended}
+A \emph{whole} is a triple $(\med,\Occ,\mathcal{A})$ with $\med$ a nonempty set
+of states, $\varnothing\neq\Occ\subseteq\med$ the occupied set, and
+$\mathcal{A}$ a nonempty family of partitions of $\med$ closed under the
+refinement relation restricted to $\mathcal{A}$, called the \emph{admissible
+family}. All refinement chains, nests, and depths are taken within
+$\mathcal{A}$. Where no confusion arises we continue to write $\med$ for the
+whole.
+\end{definition}
+
+\section{The floor theorem}
+\label{sec:floor}
+
+We prove that individuation carries positive thickness.
+
+\begin{definition}[Thickness]
+\label{def:thickness}
+For an individuation $\iota(A)$ put
+\[
+  \thick(A) \;=\;
+  \begin{cases}
+    1, & A\neq\varnothing \text{ and } \med\setminus A\neq\varnothing,\\
+    0, & \text{otherwise.}
+  \end{cases}
+\]
+For a partition $P$ of $\med$ into $k$ nonempty blocks set
+$\thick(P)=k-1$, the number of distinctions $P$ draws.
+\end{definition}
+
+\begin{theorem}[Floor]
+\label{thm:floor}
+Every individuation in $\med$ has thickness $1$. Hence there is a constant
+$\fl>0$, depending only on $\med$, with $\thick(A)\geq\fl$ for every
+individuated $A$; one may take $\fl=1$. Moreover the set of thickness values
+attained by individuations is $\{1\}$, so the infimum is attained and is
+strictly positive.
+\end{theorem}
+
+\begin{proof}
+Let $A$ be individuated. By \Cref{def:individuation} this requires
+$A\neq\varnothing$ and $A\neq\med$; the latter gives
+$\med\setminus A\neq\varnothing$. Both clauses of the first case of
+\Cref{def:thickness} are therefore satisfied, so $\thick(A)=1$.
+
+Since every individuation has thickness exactly $1$, the set of attained values
+is $\{1\}$, whose infimum is $1$ and is attained. Taking $\fl=1$ gives the
+stated bound. The infimum is over a nonempty set because, by
+\Cref{prop:axiom-content} and $|\med|\geq2$, at least one individuated subset
+exists.
+\end{proof}
+
+\begin{remark}[What the floor theorem does and does not say]
+\label{rem:floor-content}
+The proof is short and the reader may reasonably ask whether anything has been
+established. What has been established is a \emph{dichotomy}: there is no
+continuum of ever-fainter distinctions descending to none. Either a distinction
+is drawn, contributing thickness $1$, or it is not drawn, contributing $0$.
+There is no third case. The substance of the theorem is the absence of a third
+case; the numerical value $1$ is a normalisation and carries no content.
+
+This is what forbids the limiting operation that would otherwise trivialise the
+theory. If distinctions could be made arbitrarily faint, a process could
+approach a state of no distinctions continuously, and the individuation of its
+stages would degrade smoothly to nothing --- so that the question of what
+distinguishes two stages would have no stable answer. \Cref{thm:floor} says
+this is impossible: individuation is quantal. Every subsequent result depends
+on this, and in \Cref{sec:metric} it reappears in analytic form
+(\Cref{thm:floor-metric}) as the statement that the resolution coordinates
+never reach the boundary of the cube, where the natural metric degenerates.
+\end{remark}
+
+\begin{theorem}[Individuation is regional]
+\label{thm:region}
+Let $|\med|\geq3$. Then no individuation is determined by a single state: for
+every $s\in\med$ there exist individuated $A\neq B$ with $s\in A$ and $s\in B$.
+Consequently the assignment ``the individuation containing $s$'' is not well
+defined.
+\end{theorem}
+
+\begin{proof}
+Fix $s$ and choose distinct $u,v\in\med\setminus\{s\}$, possible as
+$|\med|\geq3$. Put $A=\{s,u\}$, $B=\{s,v\}$. Both are nonempty. Both are
+proper: $v\notin A$ and $u\notin B$ exhibit elements of $\med$ outside each, so
+neither equals $\med$. Hence both are individuated. They are distinct as sets
+since $u\in A\setminus B$, so $\iota(A)\neq\iota(B)$ as ordered pairs, while
+$s$ lies in both. Membership of $s$ therefore does not determine the
+individuation.
+\end{proof}
+
+\begin{corollary}[No individuation at a point]
+\label{cor:nopoint}
+Individuation is a property of a pair of regions of $\med$ and of no element of
+$\med$. In particular there is no smallest individuated object obtained by
+shrinking $A$ to a singleton: the singleton $\{s\}$ is individuated precisely
+by its negation-set $\med\setminus\{s\}$, which has at least two elements when
+$|\med|\geq3$.
+\end{corollary}
+
+\begin{proof}
+Immediate from \Cref{thm:region} and \Cref{def:individuation}, the second
+component of $\iota(\{s\})$ being $\med\setminus\{s\}$.
+\end{proof}
+
+% =====================================================================
+\part*{Part II --- Non-Enumerability and Asymmetry}
+\addcontentsline{toc}{part}{Part II --- Non-Enumerability and Asymmetry}
+% =====================================================================
+
+\section{The alternative-set is not enumerable}
+\label{sec:nonenum}
+
+We now prove the result that forbids counting from serving as the foundation.
+The proof requires that $\med$ be infinite, which \Cref{prop:consistency}
+shows to be compatible with \Cref{ax:bounded}.
+
+\begin{definition}[Occupied and alternative content]
+\label{def:content}
+At a stage of a process let $\Occ\subseteq\med$ be the occupied set, assumed
+finite. For $s\in\Occ$ the \emph{alternative content} of $s$ is $\Alt(s)$ as in
+\Cref{ax:occupation}.
+\end{definition}
+
+\begin{theorem}[Non-enumerability]
+\label{thm:nonenum}
+Let $\med$ be infinite and $s\in\Occ$. Then $\Alt(s)$ is infinite. If moreover
+$\Occ$ is finite, then
+\[
+  |\Occ| \;<\; \aleph_{0} \;\leq\; |\Alt(s)|,
+\]
+so the alternative content of any single occupied state strictly exceeds the
+whole of the occupied content in cardinality.
+\end{theorem}
+
+\begin{proof}
+Since $\med$ is infinite, so is $\med\setminus\{s\}$. For each
+$u\in\med\setminus\{s\}$ the singleton $A_{u}=\{u\}$ is nonempty and proper
+(proper because $s\notin A_{u}$), hence individuated, and satisfies
+$s\notin A_{u}$; so $\iota(A_{u})\in\Alt(s)$. The map
+$u\mapsto\iota(A_{u})$ is injective, since $A_{u}=A_{v}$ forces $u=v$.
+Therefore $|\Alt(s)|\geq|\med\setminus\{s\}|\geq\aleph_{0}$, and $\Alt(s)$ is
+infinite. The displayed inequality follows since $\Occ$ is finite.
+\end{proof}
+
+\begin{corollary}[Categorical content is not a count]
+\label{cor:not-a-count}
+There is no function assigning to each stage of a process a natural number
+equal to the cardinality of its alternative content. In particular the
+alternative content cannot serve as the unit of the process.
+\end{corollary}
+
+\begin{proof}
+By \Cref{thm:nonenum} the alternative content of even a single occupied state
+is infinite, so no natural number equals its cardinality.
+\end{proof}
+
+\begin{remark}[Why counting fails, precisely]
+\label{rem:why-not-count}
+It is worth being exact about which candidate has failed, since a weaker claim
+survives and is used later.
+
+What fails is \emph{counting the categorical content}: by
+\Cref{cor:not-a-count} the alternatives available at a stage are infinite in
+number, and no natural number measures them. This is not a practical
+limitation, and it is not a claim about the difficulty of enumeration in
+practice; it is a cardinality fact.
+
+What survives is \emph{counting the depth}: by \Cref{def:depth} and
+\Cref{ax:bounded}, depth is a natural number bounded by $D$. Depth counts
+strict refinements actually drawn along a chain, not the alternatives
+constituted at each stage.
+
+The coordinates of \Cref{sec:trichotomy} are built from depth and its
+associated invariants, never from alternative content. This is what makes them
+well defined. A theory that attempted to coordinatise the content itself would
+be attempting to assign a real number to a set whose cardinality is not finite,
+and would fail at the first step.
+\end{remark}
+
+\section{Resolution and asymmetry}
+\label{sec:asymmetry}
+
+We now derive a strict order on stages. No time parameter is used, no observer
+appears, and no infinity is divided by another.
+
+\begin{definition}[Resolution]
+\label{def:resolution}
+Let $s$ be occupied and let $s'$ become occupied. The \emph{resolution
+effected} by this occupation is the pair
+\[
+  \Res(s\to s') \;=\; \bigl(\,s',\; \Det(s\to s')\,\bigr),
+  \qquad
+  \Det(s\to s') \;=\; \{\,\alpha\in\Alt(s) \;:\; \alpha \text{ is not
+  occupied at } s' \,\},
+\]
+where $\alpha=\iota(A)$ is \emph{occupied at} $s'$ iff $s'\in A$. We call
+$\Det(s\to s')$ the \emph{determined set} of the resolution: the alternatives
+which, having been available at $s$, are settled as not taken at $s'$.
+\end{definition}
+
+\begin{remark}[One resolution, infinitely much determined]
+\label{rem:one-resolution}
+A resolution is a single object --- an ordered pair --- while its second
+component is infinite by \Cref{thm:nonenum}. This is the structure that
+permits a unit which is not a count. The resolution is one; what it determines
+is not finitely many. Any attempt to individuate the step by the size of its
+determined set founders on \Cref{cor:not-a-count}; individuating it as the
+pair does not.
+\end{remark}
+
+\begin{lemma}[The determined set is large]
+\label{lem:det-large}
+Let $\med$ be infinite and let $s,s'$ be states with $s\neq s'$. Then
+$\Det(s\to s')$ is infinite.
+\end{lemma}
+
+\begin{proof}
+As in \Cref{thm:nonenum}, for each $u\in\med\setminus\{s,s'\}$ the singleton
+$A_{u}=\{u\}$ is individuated with $s\notin A_{u}$, so
+$\iota(A_{u})\in\Alt(s)$; and $s'\notin A_{u}$, so $\iota(A_{u})$ is not
+occupied at $s'$, whence $\iota(A_{u})\in\Det(s\to s')$. The assignment
+$u\mapsto\iota(A_{u})$ is injective on $\med\setminus\{s,s'\}$, which is
+infinite since $\med$ is. Hence $\Det(s\to s')$ is infinite.
+\end{proof}
+
+\subsection{Stage-indexed availability}
+
+The results of this section require a notion of availability that is indexed by
+the stage reached, not merely by the occupied state. We introduce it here
+explicitly, because the substance of irreversibility lies in it and not in any
+definitional convention.
+
+\begin{definition}[History; availability]
+\label{def:availability}
+A \emph{history} is a finite sequence $h=(s_{0},s_{1},\ldots,s_{r})$ of states
+with $s_{j}\neq s_{j+1}$. Its \emph{determined set} is
+\[
+  \Delta(h) \;=\; \bigcup_{j=0}^{r-1}\Det(s_{j}\to s_{j+1}),
+\]
+and an individuation $\alpha$ is \emph{available after} $h$ if
+\[
+  \alpha \;\in\; \Alt(s_{r}) \quad\text{and}\quad \alpha\notin\Delta(h).
+\]
+We write $\Av(h)=\Alt(s_{r})\setminus\Delta(h)$ for the availability set after
+$h$, and $h\cdot s'$ for the history obtained by appending the step
+$s_{r}\to s'$.
+\end{definition}
+
+\begin{remark}[What the index supplies]
+\label{rem:index-supplies}
+\Cref{ax:occupation} defines $\Alt(s)$ by a condition on subsets alone, with no
+reference to what has occurred. That is correct for the axiom, whose role is
+generative: alternatives are constituted by occupation, not by history. But an
+alternative once settled as not taken is no longer an open alternative, and this
+is a fact about the stage reached rather than about the state occupied. The
+predicate $\Av$ records exactly this difference, and it is the only structure
+added in this section.
+
+Two consequences are immediate and are used throughout. First, $\Av$ depends on
+the whole history, not on $s_{r}$ alone, so two histories ending at the same
+state may have different availability sets. Second, $\Av$ is not monotone in the
+history under inclusion of states but is \emph{antitone} in the determined set:
+lengthening a history can only remove elements from $\Delta$-complement, never
+add them back. \Cref{lem:availability-antitone} makes this precise, and it is
+the engine of every irreversibility result below.
+\end{remark}
+
+\begin{lemma}[Availability is antitone along a history]
+\label{lem:availability-antitone}
+Let $h$ be a history and $h'=h\cdot s'$ an extension of it by one step. Then
+\[
+  \Delta(h) \;\subseteq\; \Delta(h'),
+\]
+and consequently no individuation that lies in $\Delta(h)$ lies in $\Av(h')$.
+That is: once an individuation is determined, no extension of the history
+restores it to availability.
+\end{lemma}
+
+\begin{proof}
+By \Cref{def:availability}, $\Delta(h')=\Delta(h)\cup\Det(s_{r}\to s')$, which
+contains $\Delta(h)$; the inclusion is therefore immediate, and it is an
+inclusion of sets with no operation available to remove members, since
+$\Delta$ is defined as a union over the steps taken and a union is monotone in
+its index set.
+
+For the second claim, let $\alpha\in\Delta(h)$. Then $\alpha\in\Delta(h')$ by
+the inclusion just established, so $\alpha\notin\Alt(s')\setminus\Delta(h')
+=\Av(h')$ by \Cref{def:availability}. Hence $\alpha$ is not available after
+$h'$.
+\end{proof}
+
+\begin{remark}[Why this is not a definitional trick]
+\label{rem:not-a-trick}
+It is worth distinguishing \Cref{lem:availability-antitone} from a weaker
+manoeuvre it superficially resembles. One could define a ``backward
+resolution'' to be an object satisfying both a condition and its negation, and
+then observe that no such object exists. That would be an empty definition, and
+the emptiness would hold of any structure whatever, so nothing about the whole
+or about occupation would do any work.
+
+The present lemma is not of that form. Its content is that $\Delta$ is defined
+as a \emph{union over the steps taken}, and a union is monotone in its index
+set. Removing an element from $\Delta(h')$ would require the union over
+$j\leq r$ to omit a term it contains, which is not an operation available on
+unions. The irreversibility is therefore a property of the construction of
+$\Delta$ --- an accumulation --- and not a stipulation about what a reversal is
+forbidden to be. Correspondingly, \Cref{thm:asymmetry} below is proved by
+exhibiting the obstruction, not by deriving a contradiction from a definition.
+\end{remark}
+
+\begin{definition}[Forward and backward resolutions]
+\label{def:fwd-bwd}
+Let $h$ be a history ending at $s$, and let $h'=h\cdot s'$ with $s\neq s'$. The
+\emph{forward resolutions} of the step are the elements of
+$\Det(s\to s')$. A \emph{backward resolution} for the step is a history
+extension $h''$ of $h'$ --- that is, a finite continuation
+$h''=h'\cdot s''_{1}\cdots s''_{q}$, $q\geq0$ --- such that some
+$\alpha\in\Det(s\to s')$ satisfies $\alpha\in\Av(h'')$. We write $B(h\to h')$
+for the set of backward resolutions of the step.
+\end{definition}
+
+\begin{remark}[The definition is not self-contradictory]
+\label{rem:def-consistent}
+The condition defining $B(h\to h')$ is $\alpha\in\Det(s\to s')$ together with
+$\alpha\in\Av(h'')$, where $h''$ is a \emph{later} history. These are conditions
+on two different objects --- membership in a determined set, and availability
+after a continuation --- and are not of the form $P\wedge\neg P$. A structure in
+which determination were reversible would populate $B$; the content of
+\Cref{thm:asymmetry} is that the construction of $\Delta$ forbids this, not
+that the definition forbids it.
+\end{remark}
+
+\begin{theorem}[Asymmetry: no backward resolution]
+\label{thm:asymmetry}
+Let $h$ be a history ending at $s$ and let $h'=h\cdot s'$ with $s\neq s'$.
+Then
+\[
+  B(h\to h') \;=\; \varnothing .
+\]
+If moreover $\med$ is infinite then $\Det(s\to s')$ is infinite, so there is no
+injection $\Det(s\to s')\hookrightarrow B(h\to h')$ and a fortiori no
+bijection. The step admits no continuation restoring any determined alternative
+to availability.
+\end{theorem}
+
+\begin{proof}
+Let $h''$ be any finite continuation of $h'$, by $q\geq0$ further steps, and
+let $\alpha\in\Det(s\to s')$. By \Cref{def:availability},
+$\Det(s\to s')\subseteq\Delta(h')$, so $\alpha\in\Delta(h')$. Applying
+\Cref{lem:availability-antitone} once for each of the $q$ steps from $h'$ to
+$h''$ gives $\Delta(h')\subseteq\Delta(h'')$, so $\alpha\in\Delta(h'')$ and
+therefore $\alpha\notin\Av(h'')$. As $h''$ and $\alpha$ were arbitrary, no pair
+meets the condition of \Cref{def:fwd-bwd}, whence $B(h\to h')=\varnothing$.
+
+For the second clause, \Cref{lem:det-large} gives $\Det(s\to s')$ infinite,
+hence nonempty; an injection from a nonempty set into the empty set would
+supply an element of the empty set, and none exists.
+\end{proof}
+
+\begin{remark}[Where the work is done]
+\label{rem:asym-work}
+The emptiness of $B(h\to h')$ follows from \Cref{lem:availability-antitone},
+hence from $\Delta$ being an accumulating union, and not from any
+incompatibility internal to \Cref{def:fwd-bwd}. It is instructive to see what
+would falsify it: were $\Delta$ formed by an operation admitting deletion --- a
+symmetric difference, say --- then $B$ would be populated and the theorem would
+fail. A structural feature of the construction is therefore doing the work.
+
+Note also that emptiness of $B$ does not require $\med$ infinite; only
+nonemptiness of $\Det$ does. This is as it should be: that an accumulation
+cannot be undone is not a fact about the size of the whole.
+\end{remark}
+
+\begin{remark}[On the form of this theorem]
+\label{rem:no-ratio}
+It is common to state results of this kind as a divergent ratio, writing the
+forward branching as infinite, the backward branching as bounded, and their
+quotient as infinite. We have avoided this deliberately.
+
+A quotient whose numerator is infinite is not a real number, and manipulating
+it as though it were is not a proof; moreover a framework which elsewhere
+argues that infinity is not a magnitude cannot consistently divide by it here.
+\Cref{thm:asymmetry} is therefore a statement about the non-existence of a
+map. It is weaker in hypothesis (no arithmetic on infinities is used, and no
+cardinal comparison beyond emptiness) and stronger in conclusion (it excludes
+not merely a bijection but any injection whatever).
+
+The reader should note that the emptiness of $B(s\to s')$ is not an artefact of
+a strong definition. \Cref{def:fwd-bwd} defines a backward resolution as one
+restoring a determined alternative to undetermined availability. That this is
+contradictory is the entire content of irreversibility on the present account:
+what has been settled as not-taken cannot be returned to the status of
+not-yet-settled, because these are complementary conditions on the same object.
+\end{remark}
+
+\begin{remark}[Why the order is carried by histories, not by states]
+\label{rem:order-on-histories}
+It is tempting to order states directly, declaring $s\prec s'$ whenever
+$\Det(s\to s')\neq\varnothing$. This does not work, and the reason is
+instructive rather than technical. By \Cref{lem:det-large} the determined set
+is nonempty for \emph{every} ordered pair of distinct states of an infinite
+whole; the relation so defined therefore holds in both directions for every
+pair and is symmetric, not asymmetric. It orders nothing.
+
+Nor is the failure repaired by restricting to distinct states, since it is
+precisely there that the relation is symmetric. What the failure shows is that
+states are the wrong carriers: a state is where a process is and retains no
+trace of how it was reached, so two arrivals at one state are indistinguishable
+as states. Histories retain that trace, and it is on histories that the order
+lives.
+\end{remark}
+
+\subsection{When a step determines something new}
+
+Strict growth of the determined set is not automatic, and it is worth isolating
+exactly when it occurs. The following gives a necessary and sufficient
+condition, and the condition is sharper --- and more interesting --- than the
+unconditional claim one might expect.
+
+\begin{definition}[Step-pair; repetition]
+\label{def:step-pair}
+For a history $h=(s_{0},\ldots,s_{r})$ let
+$E(h)=\bigl\{\{s_{j},s_{j+1}\} : 0\leq j<r\bigr\}$ be its finite family of
+\emph{step-pairs}, unordered. A step $s_{r}\to s'$ is a \emph{repetition} of
+$h$ if $\{s_{r},s'\}\in E(h)$, that is, if the same unordered pair of states
+has already been traversed, in either direction.
+\end{definition}
+
+\begin{lemma}[Transversal characterisation]
+\label{lem:transversal}
+Let $h=(s_{0},\ldots,s_{r})$ be a history and $s'\neq s_{r}$. For an
+individuated $A\subseteq\med$,
+\[
+  \iota(A)\in\Det(s_{r}\to s')\setminus\Delta(h)
+  \iff
+  A\cap\{s_{r},s'\}=\varnothing
+  \ \text{ and }\
+  A\cap e\neq\varnothing \ \text{ for every } e\in E(h).
+\]
+That is, the newly determined individuations are exactly those whose interior
+is a transversal of the step-pairs of $h$ avoiding both endpoints of the new
+step.
+\end{lemma}
+
+\begin{proof}
+By \Cref{def:resolution}, $\iota(A)\in\Det(s_{r}\to s')$ iff $s_{r}\notin A$
+and $s'\notin A$, i.e.\ iff $A\cap\{s_{r},s'\}=\varnothing$. By
+\Cref{def:availability}, $\iota(A)\in\Delta(h)$ iff
+$\iota(A)\in\Det(s_{j}\to s_{j+1})$ for some $j<r$, i.e.\ iff some step-pair
+$\{s_{j},s_{j+1}\}$ is disjoint from $A$. Negating, $\iota(A)\notin\Delta(h)$
+iff $A$ meets every step-pair. Conjoining the two conditions gives the claim.
+\end{proof}
+
+\begin{theorem}[Strict growth exactly at non-repetitions]
+\label{thm:fresh-witness}
+Let $\med$ be infinite, $h=(s_{0},\ldots,s_{r})$ a history with $r\geq1$, and
+$s'\neq s_{r}$. Then
+\[
+  \Det(s_{r}\to s')\setminus\Delta(h)\neq\varnothing
+  \iff
+  \text{the step } s_{r}\to s' \text{ is not a repetition of } h .
+\]
+\end{theorem}
+
+\begin{proof}
+($\Leftarrow$) Suppose no step-pair of $h$ is contained in $\{s_{r},s'\}$. For
+each $e\in E(h)$ pick $x_{e}\in e\setminus\{s_{r},s'\}$, possible precisely
+because $e\not\subseteq\{s_{r},s'\}$. Since $\med$ is infinite and $h'$ has
+finitely many terms, pick also $w\in\med$ occurring nowhere in $h$ and
+distinct from $s'$. Put
+\[
+  A \;=\; \{\,x_{e} : e\in E(h)\,\}\cup\{w\}.
+\]
+Then $A\cap\{s_{r},s'\}=\varnothing$ by choice of the $x_{e}$ and of $w$, and
+$A$ meets every $e\in E(h)$ by construction. Moreover $A\neq\varnothing$ as
+$w\in A$, and $A\neq\med$ as $s_{r}\notin A$; so $A$ is individuated. By
+\Cref{lem:transversal}, $\iota(A)\in\Det(s_{r}\to s')\setminus\Delta(h)$.
+
+($\Rightarrow$) Suppose some step-pair satisfies $e\subseteq\{s_{r},s'\}$.
+Since $e$ has two distinct elements (as $s_{j}\neq s_{j+1}$) and
+$\{s_{r},s'\}$ has two distinct elements (as $s'\neq s_{r}$), this forces
+$e=\{s_{r},s'\}$. Now let $A$ be any individuated set with
+$A\cap\{s_{r},s'\}=\varnothing$. Then $A\cap e=\varnothing$, so by
+\Cref{lem:transversal} $\iota(A)\notin\Det(s_{r}\to s')\setminus\Delta(h)$.
+As $A$ was arbitrary among those avoiding $\{s_{r},s'\}$, and every element of
+$\Det(s_{r}\to s')$ has this form, the difference set is empty.
+\end{proof}
+
+\begin{remark}[What the condition means]
+\label{rem:repetition}
+\Cref{thm:fresh-witness} is a sharper result than an unconditional growth
+claim, and it corrects a natural but false expectation. One might suppose that
+every step determines something not previously determined, so that $\Delta$
+grows strictly at every step whatever. It does not: a step that re-traverses a
+pair of states already traversed determines nothing new, because the
+alternatives it would settle were settled when the pair was first traversed.
+
+This is not a defect of the framework but a feature of it, and it is exactly
+what one should expect on the present account. Determination is a fact about
+which alternatives have been settled, not about how often a transition is made.
+Traversing the same pair twice settles the same alternatives twice, and settling
+what is already settled adds nothing. The order of \Cref{thm:order} is therefore
+strict on histories that do not merely repeat, and the repetitions --- while
+they extend the history --- leave the determined set fixed. Both facts are
+recorded in the theorem below.
+\end{remark}
+
+\begin{theorem}[Strict order on histories, without a time parameter]
+\label{thm:order}
+Let $\med$ be infinite. For histories $h,h^{*}$ define
+\[
+  h \;\prec\; h^{*}
+  \quad\text{iff}\quad
+  h^{*} \text{ properly extends } h .
+\]
+Then:
+\begin{enumerate}[nosep,leftmargin=2.2em,label=\textup{(\roman*)}]
+\item $\prec$ is irreflexive, asymmetric, and transitive;
+\item $h\prec h^{*}$ implies $\Delta(h)\subseteq\Delta(h^{*})$;
+\item the inclusion in \textup{(ii)} is strict whenever $h^{*}$ extends $h$ by
+at least one step that is not a repetition.
+\end{enumerate}
+No time parameter, metric, or distinguishing system is used.
+\end{theorem}
+
+\begin{proof}
+(i) \emph{Irreflexivity}: a proper extension has strictly greater length and no
+history exceeds its own length. \emph{Asymmetry}: $h\prec h^{*}\prec h$ would
+give $\operatorname{len}(h)<\operatorname{len}(h^{*})<\operatorname{len}(h)$,
+impossible in $\Natural$. \emph{Transitivity}: proper extension is transitive
+and lengths increase strictly at each stage.
+
+(ii) Apply \Cref{lem:availability-antitone} once for each appended step.
+
+(iii) Let $s_{j}\to s_{j+1}$ be an appended step that is not a repetition of the
+history $h_{j}$ preceding it. By \Cref{thm:fresh-witness} there is
+$\alpha\in\Det(s_{j}\to s_{j+1})\setminus\Delta(h_{j})$. Since
+$\Delta(h)\subseteq\Delta(h_{j})$ by (ii), we get $\alpha\notin\Delta(h)$;
+and $\alpha\in\Delta(h^{*})$ since the step lies in $h^{*}$. Hence the
+inclusion is strict.
+
+\emph{No external parameter.} Every clause used only \Cref{def:availability},
+the finiteness of histories, and \Cref{thm:fresh-witness}; no time index,
+metric, or distinguishing system was invoked.
+\end{proof}
+
+\begin{remark}[What \Cref{thm:order} replaces]
+\label{rem:order-replaces}
+It is usual to secure the strictness of the order on stages by positing that
+the ambient whole \emph{progresses}: that at each later stage more has been
+individuated than before. On such an account non-return is a consequence of a
+premise about growth, and the premise is doing the work.
+
+Here no such premise appears. Strictness follows from \Cref{thm:asymmetry},
+which follows from the incompatibility of ``determined as not taken'' with
+``available and not yet settled''. Growth of the determined set is a
+\emph{consequence} (\Cref{cor:monotone}) rather than an assumption.
+\end{remark}
+
+\begin{corollary}[Monotone growth of the determined set]
+\label{cor:monotone}
+Let $h^{(0)}\prec h^{(1)}\prec\cdots\prec h^{(n)}$ be histories, each properly
+extending the previous. Then
+\[
+  \Delta(h^{(0)})\subseteq\Delta(h^{(1)})\subseteq\cdots\subseteq\Delta(h^{(n)}),
+\]
+and the inclusion $\Delta(h^{(j)})\subseteq\Delta(h^{(j+1)})$ is strict
+whenever the extension contains a step that is not a repetition
+\textup{(}\Cref{def:step-pair}\textup{)}. In particular, if no step of
+$h^{(n)}$ repeats a step-pair, every inclusion is strict.
+\end{corollary}
+
+\begin{proof}
+Inclusion is \Cref{thm:order}(ii) applied to each consecutive pair. Strictness
+under the stated hypothesis is \Cref{thm:order}(iii). For the final clause, if
+no step repeats then every extension contains a non-repeating step, so every
+inclusion is strict.
+\end{proof}
+
+\begin{remark}[The corrected form of monotonicity]
+\label{rem:monotone-corrected}
+An earlier and weaker instinct is to assert unconditional strictness: that
+every step determines something new. \Cref{thm:fresh-witness} shows this to be
+false, and the present corollary states the condition under which it holds. The
+distinction matters for the results below: \Cref{thm:nonidem} concerns
+traversals that leave and return, and such a traversal contains a repetition
+exactly when it retraces a step-pair. Its strictness is therefore established
+below by a separate argument that does not require every step to be fresh.
+\end{remark}
+
+% =====================================================================
+\part*{Part III --- The Trichotomy}
+\addcontentsline{toc}{part}{Part III --- The Trichotomy}
+% =====================================================================
+
+\section{Why exactly three graded invariants}
+\label{sec:trichotomy}
+
+We now determine the invariants of individuation in a bounded whole. The result
+is that there are exactly three graded ones and one binary one, and that the
+binary one is a sign rather than an axis. This is the structural heart of the
+paper: it fixes the dimension of the coordinate space, and everything in
+\Cref{sec:metric} depends on it.
+
+\subsection{Nested individuation}
+
+\begin{definition}[Nest]
+\label{def:nest}
+A \emph{nest} in $\med$ is a finite strictly decreasing chain of individuated
+subsets
+\[
+  \med \;\supsetneq\; A_{1} \;\supsetneq\; A_{2} \;\supsetneq\;\cdots\;
+  \supsetneq\; A_{n} \;\neq\;\varnothing .
+\]
+Its \emph{length} is $n$. By \Cref{ax:bounded}, $n\leq D$.
+\end{definition}
+
+\begin{definition}[Invariant of individuation]
+\label{def:invariant}
+Let $\mathcal{N}$ denote the set of nests in $\med$. An \emph{invariant} is a
+function $f:\mathcal{N}\to X$ into a set $X$ constant on the orbits of the
+automorphism group $\operatorname{Aut}(\med)$ of the whole, i.e.\
+$f(\sigma\mathcal{A})=f(\mathcal{A})$ for every permutation $\sigma$ of $\med$
+and every nest $\mathcal{A}$, where $\sigma$ acts blockwise. The invariant is
+\emph{graded} if $X$ is a finite totally ordered set with $|X|\geq2$ whose
+order is induced by inclusion of nests, and \emph{binary} if $|X|=2$ with no
+such induced order.
+\end{definition}
+
+\begin{remark}[Why invariance under $\operatorname{Aut}(\med)$]
+\label{rem:why-aut}
+The requirement of automorphism invariance is what makes the classification a
+theorem rather than a stipulation. Individuation is by negation
+(\Cref{def:individuation}) and therefore refers to no feature of a state
+except its membership relations. A function on nests distinguishing two nests
+that differ only by a relabelling of states would be reading a feature the
+theory does not possess. Restricting to invariants excludes exactly these, and
+leaves what the structure of nesting itself determines.
+\end{remark}
+
+\subsection{The branching invariants, defined}
+
+The classification below refers to three quantities attached to a nest. We
+define them formally here rather than in the course of a proof, since a
+classification whose classifying functions are given only by prose gloss is not
+established.
+
+\begin{definition}[Branching data of a nest]
+\label{def:branching}
+Let $\mathcal{A}=(A_{1}\supsetneq\cdots\supsetneq A_{n})$ be a nest, and adjoin
+$A_{0}=\med$. For $0\leq j<n$ the \emph{remainder} at level $j$ is
+$R_{j}=A_{j}\setminus A_{j+1}$, which is nonempty since the containment is
+strict. Fix a two-block partition $R_{j}=R_{j}^{+}\sqcup R_{j}^{-}$ of each
+remainder, supplied with the nest and called its \emph{polarisation}. Define:
+\begin{enumerate}[nosep,leftmargin=2.2em,label=\textup{(\roman*)}]
+\item the \emph{depth} $n(\mathcal{A})=n$, the length of the nest;
+\item the \emph{articulation}
+\[
+  \ell(\mathcal{A}) \;=\; \#\bigl\{\, j\in\{0,\ldots,n-1\} \;:\;
+  R_{j}^{+}\neq\varnothing \text{ and } R_{j}^{-}\neq\varnothing \,\bigr\},
+\]
+the number of levels whose remainder is genuinely divided by the polarisation;
+\item the \emph{orientation}
+\[
+  m(\mathcal{A}) \;=\;
+  \#\{\, j : R_{j}^{-}=\varnothing\neq R_{j}^{+} \,\}
+  \;-\;
+  \#\{\, j : R_{j}^{+}=\varnothing\neq R_{j}^{-} \,\},
+\]
+the signed excess of positively polarised levels over negatively polarised
+ones;
+\item the \emph{parity} $s(\mathcal{A})\in\{+,-\}$, recording which component of
+$\iota(A_{n})$ is taken as interior.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Ranges]
+\label{lem:ranges}
+With the notation of \Cref{def:branching}: $1\leq n\leq D$;
+$0\leq\ell\leq n$; and $|m|\leq n-\ell$. In particular $\ell$ and $m$ are
+determined by the polarisation and are independent of one another only subject
+to $\ell+|m|\leq n$.
+\end{lemma}
+
+\begin{proof}
+The bound on $n$ is \Cref{ax:bounded}. There are $n$ levels
+$j\in\{0,\ldots,n-1\}$, and $\ell$ counts a subset of them, so $0\leq\ell\leq
+n$. The two counts in $m$ range over levels not counted by $\ell$, of which
+there are $n-\ell$; their difference is bounded in absolute value by their
+total, giving $|m|\leq n-\ell$.
+\end{proof}
+
+\subsection{The classification}
+
+\begin{theorem}[Trichotomy]
+\label{thm:trichotomy}
+Let $(\med,\Occ,\mathcal{A})$ be a whole with capacity $D\geq2$ and $\med$
+infinite, and let $\mathcal{N}$ be its set of polarised nests. Then the
+invariants of \Cref{def:invariant} are generated by the four functions of
+\Cref{def:branching}, of which exactly three are graded and exactly one is
+binary, and every invariant of $\mathcal{N}$ is a function of
+$(n,\ell,m,s)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: orbits are shapes.} Let $f$ be an invariant. Since
+$\operatorname{Aut}(\med)$ is the full symmetric group on $\med$
+(\Cref{def:whole}), two polarised nests lie in one orbit iff a bijection of
+$\med$ carries the blocks and polarisation classes of one onto those of the
+other, which holds iff the corresponding sets have equal cardinalities. Hence
+$f$ depends only on the tuple of cardinalities
+\[
+  \bigl(|A_{1}|,\ldots,|A_{n}|,\ |R_{0}^{\pm}|,\ldots,|R_{n-1}^{\pm}|,\ |\med|\bigr).
+\]
+
+\emph{Step 2: for infinite $\med$ the cardinalities collapse.} Here the
+hypothesis that $\med$ is infinite is essential. A nest has finite length
+$n\leq D$, so at most finitely many of the sets above are constrained, while
+$\med$ is infinite. Fix an infinite cardinal $\kappa=|\med|$. Each $A_{j}$ and
+each $R_{j}^{\pm}$ is a subset of $\med$, and by homogeneity of the symmetric
+group action the only invariant content of such a subset is whether it is
+empty, and if not, its cardinality. Taking $\med$ to be of least infinite
+cardinality --- or more generally restricting to nests whose blocks are either
+finite or of full cardinality $\kappa$ --- the surviving datum at each level is
+the pair of emptiness flags $(\,[R_{j}^{+}\neq\varnothing],
+[R_{j}^{-}\neq\varnothing]\,)$, together with $n$ and the parity. Counting
+levels by their flag pattern yields precisely $\ell$ (both flags set) and $m$
+(the signed excess of one-sided levels), by \Cref{def:branching}.
+
+\emph{Step 3: gradedness.} By \Cref{lem:ranges} each of $n,\ell,m$ ranges over
+a finite totally ordered set of at least two values whenever the corresponding
+range is nondegenerate, and the order is induced by inclusion: extending a nest
+increases $n$; polarising one further level increases $\ell$; converting a
+negatively polarised level to a positively polarised one increases $m$. Hence
+each is graded.
+
+\emph{Step 4: the fourth is binary.} By \Cref{def:individuation} an
+individuation is an ordered pair $(A,\med\setminus A)$; interchanging its
+components is an involution, and for $\varnothing\neq A\neq\med$ neither
+component contains the other, so no order is induced by inclusion. Hence $s$
+takes two values and is not graded.
+
+\emph{Step 5: completeness.} By Steps 1--2 an invariant depends only on the
+datum $(n,\ell,m,s)$, so every invariant is a function of these four.
+\end{proof}
+
+\begin{remark}[Why infinitude is required, and what fails without it]
+\label{rem:tri-finite}
+The hypothesis that $\med$ is infinite is not cosmetic, and we record precisely
+what it excludes. For \emph{finite} $\med$ the shape of a nest is a sequence of
+$n+1$ cardinalities $|A_{1}|,\ldots,|A_{n}|,|\med|$, and these are genuinely
+independent invariants: two nests of the same length, articulation,
+orientation, and parity may have different block sizes and hence lie in
+different orbits. The classification then fails, and \Cref{thm:trichotomy} is
+false as stated for finite wholes.
+
+We therefore assume $\med$ infinite in this theorem, which is consistent with
+the rest of the development --- \Cref{thm:nonenum},
+\Cref{lem:det-large}, \Cref{thm:fresh-witness} and \Cref{thm:nonidem} all
+require it --- and with \Cref{ax:bounded}, as \Cref{prop:consistency} shows.
+The reader should note that Step 2 additionally restricts to nests whose blocks
+are either finite or of full cardinality. Whether the classification survives
+without that restriction, for wholes of large cardinality with blocks of
+intermediate size, we do not determine; see \Cref{sec:limitations}.
+\end{remark}
+
+\begin{remark}[Gradedness of $m$ is conditional]
+\label{rem:m-graded}
+By \Cref{def:invariant} a graded invariant has $|X|\geq2$. When $\ell=n$, every
+level is two-sidedly polarised and the range of $m$ is $\{0\}$, a single value;
+$m$ is then not graded. \Cref{thm:trichotomy} should accordingly be read as
+classifying the invariants on the subdomain where each range is nondegenerate,
+and \Cref{prop:degenerate} excludes the remaining configurations from the
+coordinate construction for the same reason. On the degenerate subdomain the
+count of graded invariants is two, not three, and the coordinate representation
+of \Cref{sec:coords} drops the corresponding axis.
+\end{remark}
+
+\begin{corollary}[Three axes and a sign]
+\label{cor:three-axes}
+The invariants of individuation in a bounded whole comprise three graded
+quantities and one binary quantity. Consequently a coordinate representation of
+individuation requires exactly three coordinate axes, the binary invariant
+entering as a sign attached to a point rather than as a fourth axis.
+\end{corollary}
+
+\begin{proof}
+By \Cref{thm:trichotomy} the graded invariants are $n,\ell,m$, three in
+number, each ranging over a totally ordered finite set and hence admitting an
+order-preserving injection into an interval of $\Real$ --- an axis. The
+remaining invariant $s$ takes two values with no induced order, so no
+order-preserving injection into $\Real$ is canonical; a two-element set is
+faithfully represented by a sign attached to the point determined by
+$(n,\ell,m)$. Hence three axes and a sign.
+\end{proof}
+
+\begin{remark}[Why this is the right answer to the question of three]
+\label{rem:why-three}
+It is worth contrasting this derivation with two alternatives, both of which we
+reject.
+
+The first would derive threeness from a minimality condition on mutual support:
+a system of mutually supporting elements must have at least three members,
+since a two-cycle is degenerate. This is a true statement about directed
+graphs, but it yields ``at least three'' and requires a separate minimality
+argument for ``exactly three''; more seriously, it concerns the validation of a
+set of claims rather than the structure of individuation, and so derives the
+wrong kind of three.
+
+The second would derive threeness from a branching ratio: if refinement is
+ternary then three coordinates address a leaf. But this assumes the ternary
+branching rather than deriving it, and a system with binary refinement would
+then have two coordinates, making the number of coordinates a contingent
+feature of the refinement scheme rather than of individuation.
+
+\Cref{thm:trichotomy} derives three from the structure of nested individuation
+in a bounded whole and from nothing else. The three arise as the graded
+invariants of a nest; the fourth invariant is excluded from axis-hood not by
+fiat but because complementation is an involution without induced order
+(Step 4). This is why the answer is three rather than four, and why it remains
+three under any refinement scheme.
+\end{remark}
+
+\begin{remark}[Interpretation of the three]
+\label{rem:interpret-three}
+Although the paper is mathematical and no interpretation is required, it may
+help to say informally what the invariants record. Depth $n$ records how far
+individuation has been carried: how many nested distinctions separate the
+innermost region from the whole. Articulation $\ell$ records how much internal
+structure the individuation possesses: at how many levels the nest branches
+rather than merely descending. Orientation $m$ records the asymmetry of that
+branching. Parity $s$ records which side of the innermost distinction is taken
+as interior. The reader should not read these as spatial: nothing in
+\Cref{thm:trichotomy} refers to space, and the theorem holds in any whole
+satisfying the two axioms.
+\end{remark}
+
+\subsection{Capacity}
+
+The following counts the configurations available at a given depth. It is not
+used in the derivation of the metric, but records the combinatorial content of
+the trichotomy and is used in \Cref{sec:coords} to normalise coordinates.
+
+\begin{proposition}[Capacity at depth]
+\label{prop:capacity}
+Fix $n\geq1$. The number of quadruples $(n,\ell,m,s)$ admissible at depth $n$
+under the ranges of \Cref{thm:trichotomy} is
+\[
+  C(n) \;=\; 2\sum_{\ell=0}^{n-1}(2\ell+1) \;=\; 2n^{2},
+\]
+and the cumulative number over depths $1,\ldots,n$ is
+\[
+  N(n) \;=\; \sum_{k=1}^{n} 2k^{2} \;=\; \frac{n(n+1)(2n+1)}{3}.
+\]
+\end{proposition}
+
+\begin{proof}
+For fixed $n$ the articulation ranges over $\ell\in\{0,\ldots,n-1\}$, giving
+$n$ values; for each $\ell$ the orientation ranges over
+$m\in\{-\ell,\ldots,+\ell\}$, giving $2\ell+1$ values; the parity contributes a
+factor $2$ independently. Hence $C(n)=2\sum_{\ell=0}^{n-1}(2\ell+1)$, and the
+inner sum is the sum of the first $n$ odd numbers, namely $n^{2}$, so
+$C(n)=2n^{2}$. Summing, $\sum_{k=1}^{n}2k^{2}
+=2\cdot\frac{n(n+1)(2n+1)}{6}=\frac{n(n+1)(2n+1)}{3}$ by the standard formula
+for the sum of squares \citep{stanley2011enumerative}.
+\end{proof}
+
+% =====================================================================
+\part*{Part IV --- Coordinates and the Metric}
+\addcontentsline{toc}{part}{Part IV --- Coordinates and the Metric}
+% =====================================================================
+
+\section{The resolution coordinates}
+\label{sec:coords}
+
+We now normalise the three graded invariants. The key point, which licenses
+everything in \Cref{sec:metric}, is that each normalised invariant is a
+\emph{resolved-fraction}: the proportion of an available range that has been
+resolved. Such a quantity is a Bernoulli parameter, and it is this fact, not an
+analogy, that brings the Fisher metric into play.
+
+\begin{definition}[Resolution coordinates]
+\label{def:coords}
+Let $\med$ have capacity $D\geq2$ and let $(n,\ell,m,s)$ be the branching data
+of a polarised nest, with ranges $1\leq n\leq D$, $0\leq\ell\leq n$ and
+$|m|\leq n-\ell$ as in \Cref{lem:ranges}. On the nondegenerate domain
+\[
+  \mathcal{D} \;=\; \bigl\{\,(n,\ell,m) \;:\; 2\leq n\leq D,\ \
+  0\leq\ell\leq n,\ \ |m|\leq n-\ell,\ \ \ell<n \,\bigr\}
+\]
+define
+\[
+  \Sk \;=\; \frac{n-1}{D-1},
+  \qquad
+  \Stt \;=\; \frac{\ell}{n},
+  \qquad
+  \Se \;=\; \frac{m+(n-\ell)}{2\,(n-\ell)} ,
+\]
+and write $\Stuple=(\Sk,\Stt,\Se)$. Each is the ratio of a count of drawn
+distinctions to the count available at that level, by \Cref{lem:ranges}.
+\end{definition}
+
+\begin{proposition}[The coordinates are resolved-fractions]
+\label{prop:resolved-fraction}
+On $\mathcal{D}$ each of $\Sk,\Stt,\Se$ has the form
+\[
+  \frac{\text{number of distinctions drawn}}
+       {\text{number of distinctions available}}
+\]
+and consequently lies in $[0,1]$. Explicitly: $\Sk$ is the fraction of
+available depth descended; $\Stt$ the fraction of levels two-sidedly
+polarised; $\Se$ the position of the orientation within its range.
+\end{proposition}
+
+\begin{proof}
+For $\Sk$: by \Cref{lem:ranges} $n$ ranges over $\{1,\ldots,D\}$, so the
+descents made are $n-1$ out of an available $D-1$, giving
+$\Sk=(n-1)/(D-1)\in[0,1]$.
+
+For $\Stt$: there are $n$ levels $j\in\{0,\ldots,n-1\}$, of which $\ell$ are
+two-sidedly polarised and $0\leq\ell\leq n$; hence $\Stt=\ell/n\in[0,1]$.
+
+For $\Se$: with $k=n-\ell\geq1$ on $\mathcal{D}$, the orientation ranges over
+the $2k+1$ values $\{-k,\ldots,+k\}$ by \Cref{lem:ranges}. The affine map
+$m\mapsto(m+k)/(2k)$ carries $-k\mapsto0$ and $+k\mapsto1$ and is increasing,
+so it expresses the position of $m$ within its range as a fraction and
+$\Se\in[0,1]$.
+\end{proof}
+
+\begin{proposition}[Degenerate configurations]
+\label{prop:degenerate}
+The expression for $\Se$ is undefined when $\ell=n$, i.e.\ when the orientation
+range $\{0\}$ is a single point; and $\Stt$ carries no information when $n=0$.
+These configurations are excluded from $\mathcal{D}$ rather than assigned
+conventional values.
+\end{proposition}
+
+\begin{proof}
+If $\ell=n$ then $k=n-\ell=0$ and the orientation range is the single value
+$m=0$, so by \Cref{def:invariant} the orientation is not a graded invariant
+there (\Cref{rem:m-graded}) and expresses a fraction of no range; the
+denominator $2k$ vanishes. If $n=0$ the nest is empty and no level exists. In
+both cases the resolution is exclusion from $\mathcal{D}$, not assignment of a
+value.
+\end{proof}
+
+\begin{remark}[A defect avoided]
+\label{rem:defect}
+The natural alternative is subtly wrong and we record it. One might set
+$\Se=1/2$ when the orientation range degenerates, reasoning that an unoriented
+configuration is balanced. But the expression is then $0/0$, and a convention
+assigning it $1/2$ would make the coordinate map total at the cost of asserting
+a determinate orientation where the orientation invariant does not exist. Since
+\Cref{thm:fisher} derives a metric from the resolved-fraction character of the
+coordinates, and a coordinate that is a fraction of no range is not a
+resolved-fraction, the convention would place the metric at a point where its
+derivation does not hold. Excluding the configuration is the honest course.
+\end{remark}
+
+\begin{definition}[The resolution cube]
+\label{def:cube}
+The \emph{resolution cube} is
+$\Cube=\{\Stuple\in\Real^{3}: 0\leq S_{i}\leq1,\ i\in\{k,t,e\}\}=[0,1]^{3}$,
+with interior $\Cube^{\circ}=(0,1)^{3}$.
+\end{definition}
+
+\section{The metric}
+\label{sec:metric}
+
+We now derive the Riemannian metric on the resolution cube. The derivation is
+not by analogy with information geometry: we show the coordinates literally are
+Bernoulli parameters, then invoke the uniqueness theorem governing such
+parameters.
+
+\begin{lemma}[Each coordinate carries a two-point resolution model]
+\label{lem:bernoulli}
+Fix $i\in\{k,t,e\}$ and let $S_{i}$ be as in \Cref{def:coords}, with $N_{i}$
+the number of distinctions available at the corresponding level and
+$d_{i}=S_{i}N_{i}$ the number drawn. Then the assignment
+\[
+  p_{i}(\textsf{drawn})=S_{i},
+  \qquad
+  p_{i}(\textsf{undrawn})=1-S_{i}
+\]
+defines a probability distribution on the two-point set
+$\Omega_{i}=\{\textsf{drawn},\textsf{undrawn}\}$, and the family
+$\{p_{i}\}_{S_{i}\in(0,1)}$ is the Bernoulli family with parameter $S_{i}$. The
+two outcomes are exhaustive and mutually exclusive by \Cref{thm:floor}.
+\end{lemma}
+
+\begin{proof}
+Nonnegativity and normalisation are immediate from $S_{i}\in[0,1]$
+(\Cref{prop:resolved-fraction}). Exhaustiveness and exclusivity: by
+\Cref{thm:floor} a distinction is drawn or not drawn with no third case, so
+$\Omega_{i}$ partitions the available distinctions at that level. Varying
+$S_{i}$ over $(0,1)$ gives the Bernoulli family \citep{cover2006elements}.
+\end{proof}
+
+\begin{remark}[What this lemma does and does not establish --- a caution]
+\label{rem:bernoulli-force}
+This lemma is the pivot of the section and its limits must be stated exactly,
+since the conclusion drawn from it in \Cref{thm:fisher} is strong.
+
+\emph{What is established.} The pair $(S_{i},1-S_{i})$ is a probability vector
+on a two-point set, and \Cref{thm:floor} guarantees the two-point set is the
+right one: the outcomes are exhaustive and exclusive because a distinction
+admits no degree. This is more than the bare observation that $S_{i}\in[0,1]$,
+since it identifies the outcome set rather than merely noting that any number
+in $[0,1]$ can be read as a probability.
+
+\emph{What is not established.} A number in $[0,1]$ together with an outcome set
+does not by itself constitute a \emph{statistical model} in the sense required
+by the uniqueness theorem of \Cref{thm:fisher}. That theorem characterises
+metrics invariant under congruent Markov morphisms between statistical
+manifolds, and such morphisms act on models equipped with a sampling structure
+--- a notion of repeated draw --- which nothing in the present development
+supplies. Indeed \Cref{sec:intro} explicitly disclaims assuming any probability
+distribution among the primitives.
+
+Consequently the identification here is an \emph{interpretation}, not a
+theorem: it says that the resolution coordinates may be read as Bernoulli
+parameters, and that the reading is faithful to the floor. Whether the reading
+is forced --- whether the resolution structure canonically determines a sampling
+structure --- we do not settle. \Cref{thm:fisher} is therefore stated as a
+conditional, and \Cref{sec:limitations} records this as the principal open
+question of the paper.
+\end{remark}
+
+\begin{axiom}[Sampling structure, optional]
+\label{ax:sampling}
+The resolution coordinates carry a sampling structure: for each level $i$ the
+available distinctions constitute a family of independent trials with common
+success parameter $S_{i}$, and refinement of a level acts on the associated
+statistical model by a congruent Markov morphism.
+\end{axiom}
+
+\begin{remark}[The status of \Cref{ax:sampling}]
+\label{rem:sampling-status}
+We isolate this as an explicit optional axiom rather than smuggling it into a
+lemma. It is not derived from \Cref{ax:occupation} or \Cref{ax:bounded}, and we
+do not claim it is. Its role is exactly to supply the referent that hypothesis
+(ii) of \Cref{thm:fisher} requires. A reader who declines it obtains everything
+in Parts I--III and \Cref{sec:coords} unchanged, and obtains from
+\Cref{thm:fisher} the weaker conclusion that \emph{if} a Markov-invariant
+product metric exists on the coordinate cube then it is the Fisher form ---
+which is still informative, but is a conditional.
+\end{remark}
+
+\begin{theorem}[The metric is the product Fisher form]
+\label{thm:fisher}
+Assume \Cref{ax:sampling}. Let $g$ be a Riemannian metric on $\Cube^{\circ}$
+satisfying:
+\begin{enumerate}[nosep,leftmargin=2.2em,label=\textup{(\roman*)}]
+\item \emph{Coordinate independence}: $g=\sum_{i}g_{i}(S_{i})\,dS_{i}^{2}$ with
+each $g_{i}$ depending only on $S_{i}$;
+\item \emph{Markov invariance}: for each $i$, the one-dimensional metric
+$g_{i}(S_{i})\,dS_{i}^{2}$ is invariant under the congruent Markov morphisms of
+the Bernoulli family of \Cref{lem:bernoulli};
+\item \emph{Nondegeneracy}: $g_{i}$ is not identically zero.
+\end{enumerate}
+Then, up to a positive constant factor per coordinate,
+\[
+  ds^{2} \;=\; \sum_{i\in\{k,t,e\}} \frac{dS_{i}^{2}}{S_{i}\,(1-S_{i})}.
+\]
+\end{theorem}
+
+\begin{proof}
+By \Cref{lem:bernoulli}, for each $i$ the coordinate $S_{i}$ parametrises the
+Bernoulli family on a two-point set. By hypothesis (i) the metric splits as a
+sum of one-dimensional metrics, so it suffices to determine each $g_{i}$.
+
+Fix $i$. By hypothesis (ii), $g_{i}$ is a Riemannian metric on the
+one-dimensional statistical manifold of Bernoulli distributions, invariant
+under congruent Markov embeddings. By the uniqueness theorem of {\v C}encov
+\citep{cencov2000statistical}, in the form extended by Campbell
+\citep{campbell1986extended}, the Fisher information metric is the unique such
+metric on the interior of a finite probability simplex, up to a positive
+multiplicative constant. For the two-point simplex with parameter $S_{i}$ the
+Fisher information is
+\[
+  I(S_{i})
+  \;=\; \mathbb{E}\!\left[\left(\frac{\partial}{\partial S_{i}}
+        \log p_{i}\right)^{\!2}\right]
+  \;=\; S_{i}\!\left(\frac{1}{S_{i}}\right)^{\!2}
+      + (1-S_{i})\!\left(\frac{-1}{1-S_{i}}\right)^{\!2}
+  \;=\; \frac{1}{S_{i}} + \frac{1}{1-S_{i}}
+  \;=\; \frac{1}{S_{i}(1-S_{i})} .
+\]
+Hence $g_{i}(S_{i})=c_{i}/(S_{i}(1-S_{i}))$ for constants $c_{i}>0$, positivity
+following from hypothesis (iii) with the positive definiteness of a Riemannian
+metric. Absorbing $c_{i}$ into the normalisation of the coordinate and summing
+over $i\in\{k,t,e\}$ gives the stated form.
+\end{proof}
+
+\begin{remark}[What has and has not been derived]
+\label{rem:fisher-status}
+It is worth recording which hypotheses of \Cref{thm:fisher} are substantive.
+
+Hypothesis (ii) is the substantive one, and it is applicable only under
+\Cref{ax:sampling}: without a sampling structure there are no congruent Markov
+morphisms to be invariant under, and the {\v C}encov theorem has no referent.
+\Cref{lem:bernoulli} supplies the two-point outcome set --- and it is the floor
+theorem that makes that set exhaustive and exclusive --- but an outcome set is
+not yet a statistical model. The theorem is therefore conditional, and we have
+made the condition an explicit axiom rather than allowing it to pass as a
+lemma. Removing \Cref{ax:sampling} leaves the weaker conditional recorded in
+\Cref{rem:sampling-status}.
+
+Hypothesis (i), the product form, is a genuine restriction and we do not
+disguise it. It expresses the independence of the three invariants established
+in \Cref{thm:trichotomy}: since $n,\ell,m$ are independent invariants of the
+nest, a metric coupling them would read a relation the structure does not
+possess. A reader who rejects the independence claim of \Cref{thm:trichotomy}
+should reject hypothesis (i) with it.
+
+Hypothesis (iii) carries no content beyond excluding the zero form.
+\end{remark}
+
+\begin{theorem}[The floor as metric nondegeneracy]
+\label{thm:floor-metric}
+The metric of \Cref{thm:fisher} degenerates as $S_{i}\to0^{+}$ or
+$S_{i}\to1^{-}$, the coefficient $1/(S_{i}(1-S_{i}))$ diverging at both ends.
+Let $D\geq3$ and let
+\[
+  \mathcal{D}^{\circ} \;=\; \bigl\{\,(n,\ell,m)\in\mathcal{D} \;:\;
+  2\leq n\leq D-1,\ \ 1\leq\ell\leq n-1,\ \ |m|<n-\ell \,\bigr\}
+\]
+be the interior configurations. Then $\mathcal{D}^{\circ}\neq\varnothing$, and
+there is $\varepsilon>0$ depending only on $D$ with
+\[
+  \Stuple(\mathcal{D}^{\circ}) \;\subseteq\;
+  [\varepsilon,\,1-\varepsilon]^{3} \;\subseteq\; \Cube^{\circ};
+\]
+one may take $\varepsilon=1/(2D)$. Consequently the metric is nondegenerate on
+the whole image of $\mathcal{D}^{\circ}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Nonemptiness.} For $D\geq3$ take $n=2$, $\ell=1$, $m=0$: then
+$2\leq n\leq D-1$, $1\leq\ell\leq n-1=1$, and $|m|=0<n-\ell=1$. Hence
+$(2,1,0)\in\mathcal{D}^{\circ}$.
+
+\emph{Bounds.} By \Cref{thm:floor} every drawn distinction contributes
+thickness exactly $1$, so numerators and denominators in \Cref{def:coords} are
+integers.
+
+For $\Sk=(n-1)/(D-1)$ with $2\leq n\leq D-1$: the least value is $1/(D-1)$ and
+the greatest is $(D-2)/(D-1)=1-1/(D-1)$. Hence
+$1/(D-1)\leq\Sk\leq1-1/(D-1)$.
+
+For $\Stt=\ell/n$ with $1\leq\ell\leq n-1$: the least value is $1/n\geq1/D$ and
+the greatest is $(n-1)/n=1-1/n\leq1-1/D$. Hence $1/D\leq\Stt\leq1-1/D$.
+
+For $\Se=(m+k)/(2k)$ with $k=n-\ell\geq1$ and $|m|<k$: the least value is
+attained at $m=-(k-1)$, giving $1/(2k)$, and the greatest at $m=k-1$, giving
+$1-1/(2k)$. Since $k\leq n\leq D$, we get $1/(2D)\leq\Se\leq1-1/(2D)$.
+
+Taking $\varepsilon=1/(2D)$, which is the least of the three lower bounds and
+whose complement is the greatest of the three upper bounds, gives
+$\Stuple\in[\varepsilon,1-\varepsilon]^{3}$, and $\varepsilon>0$ since $D$ is
+finite by \Cref{ax:bounded}. Nondegeneracy follows because
+$S_{i}(1-S_{i})\geq\varepsilon(1-\varepsilon)>0$ there.
+\end{proof}
+
+\begin{remark}[The hypothesis $D\geq3$ is necessary and is stated]
+\label{rem:D3}
+For $D=2$ the set $\mathcal{D}^{\circ}$ is empty: $2\leq n\leq D-1=1$ is
+unsatisfiable. The theorem would then be vacuously true over an empty domain,
+which is not a useful statement, so we require $D\geq3$ explicitly rather than
+inheriting the weaker $D\geq2$ of \Cref{ax:bounded}. This is a real
+restriction: a whole of capacity $2$ admits individuation and everything in
+Parts I--III, but its configurations all sit on the boundary of the cube, where
+the metric of \Cref{thm:fisher} is undefined. Such wholes are outside the
+scope of \Cref{sec:metric} and nothing later depends on them.
+\end{remark}
+
+\begin{remark}[The unity of the floor and the metric]
+\label{rem:floor-metric-unity}
+\Cref{thm:floor-metric} is the most economical result in the paper and its
+content deserves plain statement.
+
+The floor theorem is an order-theoretic fact: distinctions are drawn or not,
+with no third case. The nondegeneracy of the Fisher metric is an analytic fact:
+the coefficient $1/(S(1-S))$ is finite away from the endpoints.
+\Cref{thm:floor-metric} shows these to be the same fact in two vocabularies.
+The coordinates cannot reach the boundary because reaching it would require a
+configuration in which either no distinction is drawn or every available
+distinction is drawn; in the first case the individuation the coordinate
+measures does not exist, and in the second no further resolution is available.
+
+That the positivity of the floor and the nondegeneracy of the metric coincide
+is not an artefact of the definitions. Both descend from the dichotomy of
+\Cref{thm:floor}, which is in turn a consequence of \Cref{def:individuation}
+requiring both a nonempty interior and a nonempty negation-set.
+\end{remark}
+
+\begin{corollary}[Geodesic form]
+\label{cor:geodesic}
+On $\Cube^{\circ}$ with the metric of \Cref{thm:fisher} the geodesic equations
+decouple across coordinates, each taking the one-dimensional form
+\[
+  \ddot{S}_{i} \;+\; \frac{2S_{i}-1}{2\,S_{i}(1-S_{i})}\,\dot{S}_{i}^{2}
+  \;=\; 0,
+  \qquad i\in\{k,t,e\},
+\]
+whose solutions are the arcsine reparametrisations
+$S_{i}(\lambda)=\sin^{2}(a_{i}\lambda+b_{i})$ for constants $a_{i},b_{i}$.
+\end{corollary}
+
+\begin{proof}
+The metric is diagonal with $g_{ii}=1/(S_{i}(1-S_{i}))$, each depending only on
+$S_{i}$, so all Christoffel symbols vanish except
+$\Gamma^{i}_{ii}=\tfrac{1}{2}g^{ii}\partial_{i}g_{ii}$
+\citep{docarmo1992riemannian,lee2018riemannian}. Computing,
+$\partial_{i}g_{ii}=(2S_{i}-1)/(S_{i}(1-S_{i}))^{2}$ and
+$g^{ii}=S_{i}(1-S_{i})$, so
+$\Gamma^{i}_{ii}=(2S_{i}-1)/\bigl(2S_{i}(1-S_{i})\bigr)$, giving the stated
+equation. Substituting $S_{i}=\sin^{2}u$ yields
+$dS_{i}/\sqrt{S_{i}(1-S_{i})}=2\,du$, so arclength is affine in $u$ and the
+geodesics are exactly the stated reparametrisations.
+\end{proof}
+
+% =====================================================================
+\part*{Part V --- Return, Equivalence, and the Observer}
+\addcontentsline{toc}{part}{Part V --- Return, Equivalence, and the Observer}
+% =====================================================================
+
+\section{Non-idempotence of return}
+\label{sec:nonidem}
+
+We now prove the result that answers the question of \Cref{sec:intro}. The
+proof uses \Cref{thm:asymmetry} and nothing metrical; in particular nothing is
+counted.
+
+\begin{definition}[Configuration]
+\label{def:configuration}
+A \emph{configuration} is a pair $\mathcal{C}=(s,\Delta)$ where $s\in\med$ is
+the occupied state and $\Delta\subseteq\Sub$ is the accumulated determined set,
+i.e.\ the union of the determined sets of all steps taken to reach $s$.
+Two configurations are equal iff both components agree.
+\end{definition}
+
+\begin{remark}[Why the configuration and not the state]
+\label{rem:why-config}
+The distinction between a state and a configuration is the whole of what
+follows, and it is worth isolating. A state is where the process is; a
+configuration is where it is \emph{together with} what has been settled in
+getting there. A process may return to a state; \Cref{thm:nonidem} shows it
+cannot return to a configuration.
+
+This is also the precise sense in which the propagated invariant is invariant
+while the stages differ. The invariant --- the thickness of individuation,
+\Cref{thm:floor} --- is a property of each individuation and is the same at
+every stage, being always $1$. What differs between stages is not the invariant
+but the accumulated $\Delta$, which is not a quantity and is not counted, but a
+set which grows under inclusion by \Cref{cor:monotone}.
+\end{remark}
+
+\begin{definition}[Traversal and return]
+\label{def:traversal}
+A \emph{traversal} from $s$ is a finite sequence of steps
+$s=s_{0}\to s_{1}\to\cdots\to s_{r}$ with $s_{j}\neq s_{j+1}$. It is a
+\emph{return} if $s_{r}=s_{0}$ as states. We write $\rho$ for the map sending
+the configuration before the traversal to the configuration after it.
+\end{definition}
+
+\begin{theorem}[Non-idempotence of return]
+\label{thm:nonidem}
+Let $\med$ be infinite, let $h$ be a history ending at $s$, and let $\rho$ be a
+return: a continuation $h^{*}=h\cdot s_{1}\cdots s_{r}$ with $r\geq1$ and
+$s_{r}=s$. Suppose the return contains at least one step that is not a
+repetition of the history preceding it. Then
+\[
+  \Delta(h)\;\subsetneq\;\Delta(h^{*}),
+\]
+so the configuration $(s,\Delta(h^{*}))$ differs from $(s,\Delta(h))$ although
+the occupied state is the same. In particular no such traversal acts as the
+identity on configurations.
+\end{theorem}
+
+\begin{proof}
+The occupied state is $s$ in both configurations by hypothesis. Inclusion
+$\Delta(h)\subseteq\Delta(h^{*})$ is \Cref{thm:order}(ii). Strictness is
+\Cref{thm:order}(iii), whose hypothesis is met by assumption. Hence the second
+components differ, and the configurations differ.
+\end{proof}
+
+\begin{proposition}[Every return of length at least three is non-idempotent]
+\label{prop:return-three}
+Let $\med$ be infinite with $|\med|\geq3$ and let $h$ end at $s$. Then there
+exists a return from $s$ of length $2$ that is non-idempotent, and every return
+that visits a state not previously adjacent to $s$ in $h$ is non-idempotent.
+\end{proposition}
+
+\begin{proof}
+Choose $u\in\med$ with $u\neq s$ and $\{s,u\}\notin E(h)$; such $u$ exists
+because $\med$ is infinite while $E(h)$ is finite, so only finitely many states
+are adjacent to $s$ in $h$. The step $s\to u$ is then not a repetition of $h$,
+so by \Cref{thm:fresh-witness} it determines something fresh, and by
+\Cref{thm:order}(iii) the extension is strict. Appending $u\to s$ completes a
+return of length $2$, and strictness already obtained is preserved under
+further extension by \Cref{lem:availability-antitone}. The second clause is the
+same argument with $u$ the state in question.
+\end{proof}
+
+\begin{remark}[The proof does not assume determination removes availability]
+\label{rem:nonidem-honest}
+An earlier and defective route to \Cref{thm:nonidem} argues that
+$\Det(s\to s_{1})$ is disjoint from $\Delta(h)$, on the ground that an
+alternative determined earlier is no longer available at $s$ and so cannot be
+determined again. That argument is not available from the axioms as stated:
+\Cref{ax:occupation} defines $\Alt(s)$ by a condition on subsets alone, with no
+reference to history, so nothing in it removes an element of $\Alt(s)$ once
+determined. The disjointness claim is therefore an additional and unstated
+hypothesis, and it is moreover false in general, as
+\Cref{thm:fresh-witness} shows: a repeated step determines exactly what was
+determined before, so the two sets can coincide entirely.
+
+The proof given above avoids this. It appeals only to
+\Cref{thm:order}(iii), whose strictness comes from the transversal
+construction of \Cref{thm:fresh-witness} and not from any claim about
+availability being revoked.
+\end{remark}
+
+\begin{corollary}[Self-division does not yield unity]
+\label{cor:selfdiv}
+Write $\mathcal{C}/\mathcal{C}$ for the configuration obtained by traversing
+from $\mathcal{C}$ and returning. Then
+$\mathcal{C}/\mathcal{C}\neq\mathcal{C}$, and the difference
+\[
+  \Delta' \setminus \Delta \;=\; \bigcup_{j=0}^{r-1}\Det(s_{j}\to s_{j+1})
+\]
+is nonempty and infinite. We call it the \emph{residue} of the traversal.
+\end{corollary}
+
+\begin{proof}
+Immediate from \Cref{thm:nonidem} for the inequality, and from
+\Cref{lem:det-large} for infinitude of the displayed union, which contains the
+infinite set $\Det(s_{0}\to s_{1})$.
+\end{proof}
+
+\begin{remark}[The answer to the motivating question]
+\label{rem:answer}
+We can now state the resolution of the difficulty posed in \Cref{sec:intro}.
+
+The propagated invariant is the thickness of individuation. By
+\Cref{thm:floor} it equals $1$ at every individuation and at every stage; it
+is genuinely invariant, and no step alters it.
+
+Two stages of a process are nevertheless distinct, and the reason is
+\Cref{thm:nonidem}: the accumulated determined set grows strictly under any
+traversal, and no traversal restores it. A stage is not a state but a
+configuration, and configurations do not recur.
+
+Three features of this answer deserve emphasis. First, it invokes no time
+parameter: \Cref{thm:nonidem} is proved from \Cref{thm:asymmetry}, which is
+proved from the incompatibility of two conditions on the same alternative.
+Second, it invokes no observer: nothing in \Cref{def:configuration} or
+\Cref{def:traversal} refers to a distinguishing system, and $\Delta$ is a set
+of individuations, not a record held by anyone. Third, it counts nothing: the
+residue is infinite by \Cref{cor:selfdiv}, and the argument nowhere requires
+its cardinality to be a natural number. The distinctness of configurations is
+established by set inclusion, which is available without measure.
+
+Finally, note that the invariant is not what distinguishes the stages. Had we
+sought the distinguishing structure in the propagated quantity itself, we
+should have found nothing, since it does not vary. The distinguishing structure
+is what the propagation \emph{leaves}, and it is not a quantity at all.
+\end{remark}
+
+\begin{proposition}[Resemblance of position is not identity of configuration]
+\label{prop:resemblance}
+Let $s$ be a state visited at two stages of a process, with configurations
+$\mathcal{C}_{1}=(s,\Delta_{1})$ and $\mathcal{C}_{2}=(s,\Delta_{2})$, the
+second later. Then $\Delta_{1}\subsetneq\Delta_{2}$ and
+$\mathcal{C}_{1}\neq\mathcal{C}_{2}$, although the states coincide.
+\end{proposition}
+
+\begin{proof}
+The passage from the first visit to the second is a return in the sense of
+\Cref{def:traversal}, of length at least one since the state was left and
+re-entered. Apply \Cref{thm:nonidem}.
+\end{proof}
+
+\section{The three descriptions}
+\label{sec:triple}
+
+The trichotomy of \Cref{thm:trichotomy} yields, as a corollary, the mutual
+equivalence of three descriptions of individuation. We emphasise that this is
+derived rather than postulated, and that its content is modest: the three
+descriptions are equivalent because each faithfully encodes the same invariants.
+
+\begin{definition}[Three descriptions]
+\label{def:three-desc}
+Let $Q$ denote the set of admissible branching data $(n,\ell,m,s)$ on the
+nondegenerate domain $\mathcal{D}$ of \Cref{def:coords}, taken modulo
+$\operatorname{Aut}(\med)$. Define three categories, each with $Q$ as its set
+of objects and with morphisms the maps preserving the indicated structure:
+\begin{enumerate}[nosep,leftmargin=2.2em,label=\textup{(\alph*)}]
+\item $\mathbf{Cat}$, the \emph{categorical} description: an object is
+presented by its labelling $(n,\ell,m,s)$; morphisms preserve the refinement
+order and the labelling.
+\item $\mathbf{Part}$, the \emph{partition} description: an object is presented
+by the induced sequence of two-block partitions
+$P_{j}=\{A_{j},\med\setminus A_{j}\}$ together with the polarisations of
+\Cref{def:branching}; morphisms preserve refinement and polarisation.
+\item $\mathbf{Osc}$, the \emph{oscillatory} description: an object is
+presented by the triple
+\[
+  \bigl(\,\omega,\ \varphi,\ \sigma\,\bigr)
+  \;=\;
+  \Bigl(\, 2^{-n},\ \ 2\pi\,\Se,\ \ \bigl(\Stt,\,s\bigr) \,\Bigr),
+\]
+a frequency, a phase, and a \emph{modulation} $\sigma$ recording the
+articulation fraction and the parity; morphisms preserve frequency ratios,
+phase differences, and modulation.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Why the modulation is needed]
+\label{rem:osc-modulation}
+It is tempting to present an oscillatory object by frequency and phase alone.
+That presentation is \emph{not} faithful, and the failure is easy to exhibit.
+The frequency $2^{-n}$ recovers $n$, and the phase recovers
+$\Se=(m+k)/(2k)$ with $k=n-\ell$ --- one equation in the two unknowns $\ell$
+and $m$. Distinct pairs sharing the ratio therefore collide: with $n=3$ the
+data $(\ell,m)=(1,-1)$ and $(\ell,m)=(2,-2)$ would both be mapped to the phase
+$0$, and no morphism of $\mathbf{Osc}$ could separate them.
+
+The modulation $\sigma=(\Stt,s)$ supplies exactly the missing datum. Since
+$\Stt=\ell/n$ and $n$ is recovered from the frequency, $\ell$ is recovered as
+$n\Stt$; then $k=n-\ell$ is known and $m=2k\Se-k$ follows from the phase.
+Adding $\sigma$ is not an artifice: an oscillation of a nested structure has an
+amplitude envelope as well as a frequency and a phase, and $\sigma$ is that
+envelope. We record the collision explicitly because a presentation lacking it
+would make \Cref{thm:triple} false.
+\end{remark}
+
+\begin{theorem}[Equivalence of the three descriptions]
+\label{thm:triple}
+The categories $\mathbf{Osc}$, $\mathbf{Cat}$, $\mathbf{Part}$ of
+\Cref{def:three-desc} are equivalent, and the equivalences may be chosen so
+that composing any two yields the third up to natural isomorphism.
+\end{theorem}
+
+\begin{proof}
+By \Cref{thm:trichotomy} the complete invariant of a polarised nest modulo
+$\operatorname{Aut}(\med)$ is the quadruple $(n,\ell,m,s)$, so it suffices to
+exhibit for each description a bijection with $Q$, natural in morphisms.
+
+For $\mathbf{Cat}$ the object-assignment is the identity on $Q$ by
+construction.
+
+For $\mathbf{Part}$: a polarised nest determines the sequence
+$P_{j}=\{A_{j},\med\setminus A_{j}\}$ with polarisations, and conversely such a
+sequence determines the nest by intersecting distinguished blocks and reading
+off $(n,\ell,m,s)$ via \Cref{def:branching}. The two assignments are mutually
+inverse and preserve refinement, hence are functorial.
+
+For $\mathbf{Osc}$: define $\Psi(n,\ell,m,s)=(2^{-n},\,2\pi\Se,\,(\Stt,s))$. We
+show $\Psi$ is injective on $Q$. From $\omega=2^{-n}$ we recover
+$n=-\log_{2}\omega$. From the first component of $\sigma$ we recover
+$\ell=n\Stt$, an integer since $\Stt=\ell/n$. Then $k=n-\ell\geq1$ on
+$\mathcal{D}$, and from $\varphi=2\pi\Se$ with $\Se=(m+k)/(2k)$ we recover
+$m=2k\Se-k$. The parity $s$ is the second component of $\sigma$. Hence all four
+data are recovered and $\Psi$ is injective; it is surjective onto its image by
+definition. Naturality in morphisms holds because a morphism of $\mathbf{Osc}$
+preserves frequency ratios, phase differences, and modulation, which are
+exactly the images of the data preserved by a $\mathbf{Cat}$ morphism.
+
+All three object-assignments are bijections onto $Q$ and natural in morphisms,
+so the induced functors are fully faithful and essentially surjective, hence
+equivalences \citep{maclane1998categories,borceux1994handbook}. Composing two
+yields a functor agreeing with the third on objects, hence naturally isomorphic
+to it.
+\end{proof}
+
+\begin{remark}[The status of \Cref{thm:triple}]
+\label{rem:triple-status}
+The theorem is a corollary of the classification and carries no independent
+content, which is the point. Where an equivalence of three descriptions is
+taken as a postulate it must be defended by exhibiting functors and verifying
+coherence, and the choice of exactly three appears arbitrary. Here the three
+are equivalent because each faithfully encodes the same complete invariant, and
+there are three because there are three graded invariants to encode.
+
+We do not claim these are the only possible descriptions: any faithful encoding
+of $Q$ yields an equivalent category. The claim is that these three are
+equivalent, and that their equivalence needs no postulate beyond
+\Cref{thm:trichotomy} --- provided each presentation actually carries the full
+invariant, which is why \Cref{rem:osc-modulation} is not optional.
+\end{remark}
+
+\section{The observer as a special case}
+\label{sec:observer}
+
+Nothing in Parts I--IV refers to a distinguishing system. We now show that the
+familiar observer-relative account is recovered by specialising the whole, and
+that the floor of \Cref{thm:floor} specialises to a bound on what such a
+system can resolve.
+
+\begin{definition}[Distinguishing system]
+\label{def:distinguisher}
+A \emph{distinguishing system} for $\med$ is a pair $\mathcal{R}=(K,\varphi)$
+with $K$ a set of \emph{internal states} and
+$\varphi:\med\to K$ a map. Two states $u,v\in\med$ are
+\emph{indistinguishable to} $\mathcal{R}$ if $\varphi(u)=\varphi(v)$. The
+system is \emph{bounded} if $|K|<|\med|$.
+\end{definition}
+
+\begin{proposition}[Induced individuation]
+\label{prop:induced}
+A distinguishing system $\mathcal{R}$ induces a partition
+$P_{\mathcal{R}}=\{\varphi^{-1}(x)\}_{x\in\img\varphi}$ of $\med$, and the
+individuations available to $\mathcal{R}$ are exactly those
+$\iota(A)$ with $A$ a union of blocks of $P_{\mathcal{R}}$.
+\end{proposition}
+
+\begin{proof}
+The fibres of $\varphi$ are pairwise disjoint with union $\med$ and are
+nonempty over the image, so $P_{\mathcal{R}}$ is a partition. If $A$ is a union
+of blocks then membership of $A$ is determined by $\varphi$, so $\iota(A)$ is
+available. Conversely if $A$ is not a union of blocks then some block meets
+both $A$ and $\med\setminus A$, and the two states witnessing this have the
+same image under $\varphi$, so $\mathcal{R}$ does not distinguish them and
+$\iota(A)$ is unavailable.
+\end{proof}
+
+\begin{theorem}[Specialisation of the floor]
+\label{thm:observer-floor}
+Let $\mathcal{R}$ be a bounded distinguishing system for $\med$. Then:
+\begin{enumerate}[nosep,leftmargin=2.2em,label=\textup{(\roman*)}]
+\item there exist states $u\neq v$ in $\med$ indistinguishable to
+$\mathcal{R}$;
+\item the individuations available to $\mathcal{R}$ are strictly fewer than
+those available in $\med$;
+\item every individuation available to $\mathcal{R}$ nevertheless has thickness
+$1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $\varphi$ were injective then $|\med|\leq|K|$, contradicting
+boundedness. Hence some fibre contains two distinct states.
+
+(ii) By \Cref{prop:induced} the available individuations correspond to unions
+of blocks of $P_{\mathcal{R}}$. Taking $u\neq v$ in a common block from (i),
+the individuation $\iota(\{u\})$ is individuated in $\med$ (as
+$|\med|\geq2$) but is not a union of blocks, since its block meets both
+$\{u\}$ and the complement. Hence it is unavailable to $\mathcal{R}$ while
+available in $\med$.
+
+(iii) An individuation available to $\mathcal{R}$ is in particular an
+individuation of $\med$, so \Cref{thm:floor} applies and gives thickness $1$.
+\end{proof}
+
+\begin{remark}[What the specialisation shows]
+\label{rem:observer-status}
+Three points follow, and together they locate the observer-relative account
+within the present one.
+
+First, boundedness of a distinguishing system yields a limit on \emph{which}
+individuations are available to it (\Cref{thm:observer-floor}(ii)), not a
+limit on the thickness of those that are (\Cref{thm:observer-floor}(iii)).
+The floor is not created by the boundedness of a knower; it is a property of
+individuation as such, and a knower inherits it.
+
+Second, the direction of dependence is the reverse of the familiar one. On an
+observer-relative account, distinctions exist because a system distinguishes,
+and without such a system there are no distinctions. On the present account
+individuation is prior, and a distinguishing system is a device that has access
+to some individuations and not others.
+
+Third, nothing is lost by the reversal. Every result of the observer-relative
+account that concerns what a bounded system can resolve is recovered here as a
+statement about $P_{\mathcal{R}}$, by \Cref{prop:induced}. What is gained is
+that the results of Parts I--IV hold whether or not any distinguishing system
+is present, which is what the questions of \Cref{sec:intro} required.
+\end{remark}
+
+
+% =====================================================================
+\part*{Part VI --- Rest, Maintenance, and the Ground State}
+\addcontentsline{toc}{part}{Part VI --- Rest, Maintenance, and the Ground State}
+% =====================================================================
+
+\section{The problem of rest}
+\label{sec:rest}
+
+Everything above concerns things that advance: steps taken, alternatives
+determined, histories extended. Nothing yet says what is involved in a thing's
+\emph{not} advancing. This section supplies that, and the answer is less
+trivial than one might expect: rest is not the absence of structure but a
+structure of its own, and it has a cost.
+
+\subsection{Why rest is not the null case}
+
+\begin{definition}[Participant; non-participant]
+\label{def:participant}
+Let $h=(s_{0},\ldots,s_{r})$ be a history and let $A\subseteq\med$ be an
+individuated subset, thought of as a \emph{thing}. We say $A$ \emph{participates}
+in the step $s_{j}\to s_{j+1}$ if $\iota(A)\in\Det(s_{j}\to s_{j+1})$, and that
+$A$ is a \emph{non-participant} in $h$ if it participates in no step of $h$,
+that is, if $\iota(A)\notin\Delta(h)$.
+\end{definition}
+
+\begin{proposition}[Non-participants exist]
+\label{prop:nonparticipants-exist}
+Let $\med$ be infinite and $h$ any history. Then there is an individuated
+$A\subseteq\med$ that is a non-participant in $h$.
+\end{proposition}
+
+\begin{proof}
+By \Cref{lem:transversal}, $\iota(A)\notin\Delta(h)$ iff $A$ meets every
+step-pair of $h$. Let $A=\{s_{j} : 0\leq j<r\}$, the set of initial endpoints
+of the steps of $h$. Every step-pair $\{s_{j},s_{j+1}\}$ contains $s_{j}\in A$,
+so $A$ is a transversal. It is nonempty as $r\geq1$, and proper because $\med$
+is infinite while $A$ is finite. Hence $\iota(A)$ is an individuation and
+$A$ is a non-participant.
+\end{proof}
+
+\begin{remark}[The difficulty]
+\label{rem:rest-difficulty}
+A non-participant is a thing to which, in the sense of \Cref{def:participant},
+nothing happens: no step of the history determines it. One might expect such a
+thing to require no account at all --- to persist by default, as the null case
+of the theory.
+
+It does not, and the reason is \Cref{thm:order}. Individuation is by negation
+(\Cref{def:individuation}), so what individuates $A$ is the pair
+$(A,\med\setminus A)$; and while $A$ itself is untouched, the \emph{history
+against which it stands} is not. As the history extends, the determined set
+grows, and the configuration in which $A$ sits is never the configuration it
+sat in before. A thing at rest is therefore not a thing in an unchanging
+situation. It is a thing whose interior is unchanged in a situation that
+changes under it.
+
+This is what makes rest a substantive notion here rather than a trivial one,
+and it is what the remainder of this part makes precise.
+\end{remark}
+
+\subsection{Interior invariance and exterior novelty}
+
+We now separate the two aspects that \Cref{rem:rest-difficulty} distinguishes.
+They must be separated carefully, since informally stated they sound
+contradictory: the thing is said to be both unchanged and never the same.
+
+\begin{definition}[Interior; situation]
+\label{def:interior-situation}
+Let $A$ be individuated and $h$ a history. The \emph{interior} of $A$ is the
+set $A$ itself, together with its thickness $\thick(A)$. The \emph{situation}
+of $A$ after $h$ is the pair
+\[
+  \Sigma(A,h) \;=\; \bigl(\, \med\setminus A,\ \Delta(h) \,\bigr),
+\]
+the negation-set of $A$ together with what the history has determined. The
+\emph{standing} of $A$ after $h$ is the pair
+$\bigl(A,\Sigma(A,h)\bigr)$.
+\end{definition}
+
+\begin{theorem}[Invariant interior, novel standing]
+\label{thm:rest}
+Let $\med$ be infinite, let $A$ be a non-participant in every history below,
+and let $h\prec h^{*}$ with the extension containing a non-repeating step.
+Then:
+\begin{enumerate}[nosep,leftmargin=2.2em,label=\textup{(\roman*)}]
+\item \textbf{Interior invariance.} The interior of $A$ is the same after $h$
+and after $h^{*}$: the set $A$ is unchanged and $\thick(A)=1$ in both.
+\item \textbf{Exterior novelty.} The situations differ:
+$\Sigma(A,h)\neq\Sigma(A,h^{*})$, since $\Delta(h)\subsetneq\Delta(h^{*})$.
+\item \textbf{Standing is never repeated.} Consequently the standing of $A$
+after $h^{*}$ differs from its standing after $h$, although nothing whatever
+has happened to $A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The set $A$ is a fixed subset of $\med$ and no clause of
+\Cref{def:availability} or \Cref{def:resolution} alters a subset; histories
+determine individuations, they do not modify the sets individuated. Thickness
+is $1$ by \Cref{thm:floor}, in both cases, since $A$ is individuated.
+
+(ii) The first component $\med\setminus A$ is likewise unchanged. The second
+components satisfy $\Delta(h)\subsetneq\Delta(h^{*})$ by \Cref{thm:order}(iii),
+whose hypothesis holds by assumption. Hence the pairs differ.
+
+(iii) Immediate from (i) and (ii): the standings share their first component
+and differ in the second.
+\end{proof}
+
+\begin{corollary}[Rest is not stasis]
+\label{cor:rest-not-stasis}
+A non-participant occupies a distinct standing at every stage of a history that
+does not merely repeat. There is no history along which a thing retains its
+standing, whether or not it participates.
+\end{corollary}
+
+\begin{proof}
+Apply \Cref{thm:rest}(iii) to each consecutive pair of the history.
+\end{proof}
+
+\begin{remark}[The apparent contradiction dissolved]
+\label{rem:rest-contradiction}
+Informally one wants to say that a thing at rest is \emph{unique at every
+stage yet invariant in every other respect}, and stated that way it sounds
+inconsistent. \Cref{thm:rest} shows it is not, by locating the two predicates
+on different objects: the \emph{interior} is invariant, and the
+\emph{standing} --- the interior together with its situation --- is never
+repeated. Nothing is both invariant and non-invariant, because the invariance
+and the novelty are predicated of different things.
+
+This is the same structure as \Cref{thm:nonidem}, transposed from a participant
+to a non-participant. There, a process returning to a state was found to occupy
+a new configuration; here, a thing undergoing nothing is found to occupy a new
+standing. The common source is that $\Delta$ is a component of both, and
+$\Delta$ does not decrease.
+\end{remark}
+
+\section{Maintenance}
+\label{sec:maintenance}
+
+We now ask what it costs a non-participant to persist. The answer is a second
+floor, distinct from that of \Cref{thm:floor}, and the distinction between the
+two is the substance of this section.
+
+\begin{definition}[Persistence; maintenance requirement]
+\label{def:maintenance}
+Let $A$ be individuated and let $h\prec h^{*}$. We say $A$ \emph{persists}
+across the extension if $A$ is individuated after $h^{*}$ as well as after $h$,
+that is, if $\varnothing\neq A\neq\med$ continues to hold and $\iota(A)$
+remains an individuation of the whole. The \emph{maintenance requirement} of
+$A$ across the extension is the set
+\[
+  \Mnt(A,h,h^{*}) \;=\;
+  \bigl\{\, \alpha\in\Delta(h^{*})\setminus\Delta(h) \;:\;
+  \alpha \text{ has } A \text{ or } \med\setminus A \text{ as a component} \,\bigr\},
+\]
+the newly determined individuations that bear on the two sides of $A$.
+\end{definition}
+
+\begin{theorem}[Persistence is not free]
+\label{thm:maintenance}
+Let $\med$ be infinite, $A$ individuated, and $h\prec h^{*}$ an extension
+containing a non-repeating step. If $A$ persists across the extension, then
+\[
+  \Delta(h^{*})\setminus\Delta(h) \;\neq\;\varnothing ,
+\]
+so at least one individuation is newly determined during the extension. In
+particular there is no extension across which a thing persists and nothing is
+determined.
+\end{theorem}
+
+\begin{proof}
+By \Cref{thm:order}(iii) the inclusion $\Delta(h)\subseteq\Delta(h^{*})$ is
+strict, so the difference is nonempty. This holds whether or not $A$
+participates, and in particular holds when $A$ is a non-participant.
+\end{proof}
+
+\begin{remark}[Reading \Cref{thm:maintenance}]
+\label{rem:maintenance-reading}
+The theorem is deliberately modest in what it asserts, and it is worth
+separating what has been shown from what has not.
+
+\emph{Shown.} Persistence occurs only against a background of determination.
+There is no stage at which a thing persists while the determined set is
+stationary, because the extension of a history that does not merely repeat
+strictly enlarges $\Delta$. Rest is therefore parasitic on change elsewhere:
+the standing of a resting thing is renewed at each stage by determinations it
+does not itself make.
+
+\emph{Not shown.} It is \emph{not} shown that the resting thing \emph{causes}
+these determinations, nor that its persistence requires determinations
+specifically about it. \Cref{def:maintenance} isolates the subset
+$\Mnt(A,h,h^{*})$ of newly determined individuations bearing on $A$, and we do
+not prove this subset is nonempty. Indeed it may be empty: a history may
+determine a great deal while determining nothing whose components are $A$ or
+$\med\setminus A$.
+
+The stronger claim --- that a persisting thing must generate its own
+maintenance --- would require a second generative axiom, since
+\Cref{ax:occupation} makes occupation constitute alternatives but does not make
+persistence constitute determinations. We do not adopt such an axiom, and we
+record the resulting gap in \Cref{sec:limitations}. What the present section
+establishes is the weaker and unconditional claim: persistence is never
+accompanied by stasis.
+\end{remark}
+
+\begin{proposition}[A static whole admits no persistence]
+\label{prop:static}
+Let $h$ be a history all of whose steps are repetitions of earlier step-pairs,
+so that $\Delta$ is stationary along it: $\Delta(h^{(j)})=\Delta(h^{(0)})$ for
+every prefix. Then no standing changes along $h$, and every thing has the same
+standing at every stage of $h$.
+\end{proposition}
+
+\begin{proof}
+By \Cref{thm:fresh-witness} a repeating step contributes no element outside the
+existing $\Delta$, so $\Delta$ is constant along $h$. By
+\Cref{def:interior-situation} the situation of any $A$ has both components
+constant, hence so does its standing.
+\end{proof}
+
+\begin{remark}[The degenerate case, and what it shows]
+\label{rem:static-degenerate}
+\Cref{prop:static} identifies the one circumstance in which the account of rest
+degenerates: a history that only ever retraces step-pairs it has already
+traversed. Along such a history nothing is newly determined, no standing
+changes, and the results of \Cref{sec:rest} are vacuous.
+
+This is not a defect but a boundary, and it is informative. It says that the
+distinctness of stages --- for participants by \Cref{thm:nonidem}, for
+non-participants by \Cref{thm:rest} --- is supplied entirely by
+\emph{non-repetition}. A whole in which every possible step-pair had already
+been traversed would be one in which nothing further could be distinguished,
+and in which the notion of a later stage would have no content. By
+\Cref{thm:nonenum} this circumstance cannot be reached in finitely many steps
+when $\med$ is infinite, since the step-pairs of a finite history are finite
+while the available pairs are not. Rest is therefore well founded in any
+infinite whole, and degenerate only in the limit that such a whole never
+attains.
+\end{remark}
+
+\section{The ground standing}
+\label{sec:ground}
+
+We conclude Part VI by identifying the least standing available to a thing, and
+by distinguishing the floor it exhibits from that of \Cref{thm:floor}.
+
+\begin{definition}[Maintenance floor]
+\label{def:maintenance-floor}
+For a history $h$ and its one-step extensions, define
+\[
+  \mu(h) \;=\;
+  \min\bigl\{\, \left|\Delta(h\cdot s')\setminus\Delta(h)\right| \;:\;
+  s'\neq s_{r} \,\bigr\}
+\]
+where the minimum is over admissible next states and $|\cdot|$ denotes
+cardinality, taken as $0$ when the difference is empty. We call $\mu(h)$ the
+\emph{maintenance floor} at $h$.
+\end{definition}
+
+\begin{theorem}[The ground standing]
+\label{thm:ground}
+Let $\med$ be infinite and $h$ a history. Then:
+\begin{enumerate}[nosep,leftmargin=2.2em,label=\textup{(\roman*)}]
+\item $\mu(h)=0$ exactly when some admissible next step is a repetition of $h$;
+\item otherwise $\mu(h)$ is infinite;
+\item there is no history and no extension for which
+$0<\mu(h)<\aleph_{0}$.
+\end{enumerate}
+Consequently the maintenance floor is not a positive finite quantity: a step
+either determines nothing new or determines infinitely much.
+\end{theorem}
+
+\begin{proof}
+(i) By \Cref{thm:fresh-witness}, $\Delta(h\cdot s')\setminus\Delta(h)$ is empty
+iff the step $s_{r}\to s'$ is a repetition of $h$. The minimum over next states
+is therefore $0$ iff some admissible next step repeats.
+
+(ii) Suppose no admissible next step repeats, and fix $s'$. By
+\Cref{thm:fresh-witness} the difference is nonempty; we show it is infinite.
+By \Cref{lem:transversal} the difference consists of the individuations
+$\iota(A)$ with $A$ a transversal of $E(h)$ avoiding $\{s_{r},s'\}$. Pick one
+such transversal $T$, which exists by \Cref{thm:fresh-witness}. For any
+$w\in\med$ outside $T\cup\{s_{r},s'\}$ the set $T\cup\{w\}$ is again such a
+transversal, and distinct $w$ give distinct sets. Since $\med$ is infinite and
+$T\cup\{s_{r},s'\}$ is finite, there are infinitely many choices of $w$, so
+the difference is infinite.
+
+(iii) Immediate from (i) and (ii), which exhaust the cases.
+\end{proof}
+
+\begin{corollary}[No least positive maintenance]
+\label{cor:no-least-maintenance}
+There is no configuration exhibiting a smallest nonzero amount of maintenance.
+The ground standing --- the standing of a thing across a stationary extension
+--- is the case $\mu(h)=0$, and it is attained only at repetitions.
+\end{corollary}
+
+\begin{proof}
+By \Cref{thm:ground}(iii) the value $\mu(h)$ omits every positive finite
+cardinal, so no least positive value exists. The case $\mu(h)=0$ is
+characterised by \Cref{thm:ground}(i).
+\end{proof}
+
+\begin{remark}[Two floors, and why they differ]
+\label{rem:two-floors}
+It is essential not to conflate the maintenance floor of
+\Cref{def:maintenance-floor} with the thickness floor of \Cref{thm:floor}. They
+are different quantities with different behaviour, and the contrast is
+instructive.
+
+The \emph{thickness floor} is a property of a single individuation. It equals
+$1$ always, is attained, and is strictly positive: a distinction is drawn or it
+is not, with no third case (\Cref{rem:floor-content}). Its positivity is what
+makes the two-point outcome set of \Cref{lem:bernoulli} exhaustive, and hence
+what brings the metric of \Cref{sec:metric} into view.
+
+The \emph{maintenance floor} is a property of a step in a history. By
+\Cref{thm:ground} it is either $0$ or infinite, and never a positive finite
+number. It is therefore not a floor in the sense of a least positive quantity
+at all; the terminology is retained because it plays the analogous role of
+recording the least cost of an advance, and because its dichotomy --- nothing
+or everything --- mirrors the dichotomy of the thickness floor at a different
+level.
+
+The two coincide in exactly one respect: neither admits an intermediate case.
+A distinction is not partially drawn; a step does not partially determine.
+Beyond that they differ in kind, and any argument transporting the positivity
+of the one to the other equivocates.
+\end{remark}
+
+\begin{remark}[What rest contributes to the account]
+\label{rem:rest-contribution}
+We close by stating what Part VI adds to Parts I--V.
+
+Parts I--V establish that a process advances although what it propagates is
+invariant, the distinctness of stages residing in the accumulated determined
+set. That account concerns things that participate. Part VI shows the same
+account covers things that do not: a non-participant has an invariant interior
+and a standing that is never repeated (\Cref{thm:rest}), so it too occupies
+distinct stages, and for the same reason.
+
+The contribution is therefore a unification rather than an extension. There is
+one mechanism --- the monotone accumulation of $\Delta$ --- and it distinguishes
+the stages of everything in the whole, whether or not a given thing is involved
+in any step. Rest is not a separate regime governed by separate principles; it
+is the same regime, viewed at a thing that happens to take no part.
+\end{remark}
+
+% =====================================================================
+\part*{Part VII --- Discussion}
+\addcontentsline{toc}{part}{Part VII --- Discussion}
+% =====================================================================
+
+\section{Summary of the derivation}
+\label{sec:summary}
+
+We collect the logical structure, so that the dependence of each result on the
+axioms is visible at a glance.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Depends on & Establishes \\
+\midrule
+\Cref{prop:axiom-content} & \Cref{ax:occupation} & axiom $\equiv$ plurality \\
+\Cref{prop:first-step} & \Cref{ax:occupation} & generation without antecedent \\
+\Cref{prop:consistency} & both axioms & the axioms are consistent \\
+\Cref{thm:floor} & \Cref{def:individuation} & thickness is positive \\
+\Cref{thm:region} & \Cref{thm:floor} & individuation is regional \\
+\Cref{thm:nonenum} & \Cref{ax:occupation} & content is not countable \\
+\Cref{lem:availability-antitone} & \Cref{def:availability} & $\Delta$ accumulates \\
+\Cref{thm:asymmetry} & \Cref{lem:availability-antitone} & no restoration \\
+\Cref{lem:transversal} & \Cref{def:resolution} & fresh $=$ transversal \\
+\Cref{thm:fresh-witness} & \Cref{lem:transversal} & fresh iff non-repetition \\
+\Cref{thm:order} & \Cref{thm:fresh-witness} & strict order on histories \\
+\Cref{thm:trichotomy} & \Cref{ax:bounded} & three graded, one binary \\
+\Cref{lem:bernoulli} & \Cref{thm:floor} & two-point outcome set \\
+\Cref{thm:fisher} & \Cref{ax:sampling} & the metric is Fisher \\
+\Cref{thm:floor-metric} & \Cref{thm:floor} & floor $\equiv$ nondegeneracy \\
+\Cref{thm:nonidem} & \Cref{thm:order} & return is not the identity \\
+\Cref{thm:triple} & \Cref{thm:trichotomy} & three descriptions agree \\
+\Cref{thm:rest} & \Cref{thm:order} & rest has novel standing \\
+\Cref{thm:maintenance} & \Cref{thm:order} & persistence is not free \\
+\Cref{thm:ground} & \Cref{thm:fresh-witness} & maintenance is $0$ or infinite \\
+\Cref{thm:observer-floor} & \Cref{thm:floor} & observer is a special case \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two axioms are used. \Cref{ax:occupation} is generative and supplies
+\Cref{thm:nonenum} and everything downstream of it.
+\Cref{ax:bounded} is structural and supplies \Cref{thm:trichotomy} and hence
+the dimension of the coordinate space. The floor theorem uses neither: it
+follows from \Cref{def:individuation} alone, which is why it is available to
+the observer-relative specialisation without further hypothesis.
+
+\section{On the avoidance of counting}
+\label{sec:no-counting}
+
+Because the point is easily lost, we restate where counting enters the
+development and where it is excluded.
+
+Counting is \emph{excluded} from the foundations. By \Cref{cor:not-a-count}
+the categorical content of a stage is infinite, so no natural number measures
+it; and by \Cref{rem:one-resolution} a resolution is individuated as a pair,
+not by the size of its determined set. \Cref{thm:nonidem}, which is the
+paper's answer to its motivating question, is proved by strict set inclusion
+and uses no cardinality beyond nonemptiness.
+
+Counting is \emph{admitted} for depth. By \Cref{ax:bounded} a refinement chain
+has length at most $D$, and depth is the number of strict refinements along it.
+The coordinates of \Cref{def:coords} are built from depth and the invariants
+associated with it, never from content. This is what makes them well defined:
+a coordinate is a ratio of two finite counts of \emph{drawn distinctions},
+which \Cref{thm:floor} guarantees to be integers.
+
+The distinction between these two is not a technicality but the pivot on which
+the consistency of the paper turns. A development that coordinatised content
+would be assigning real numbers to sets of infinite cardinality; a development
+that refused all counting could not construct coordinates at all. What makes
+both possible at once is that depth and content are different structures, as
+\Cref{prop:consistency} shows they may independently be.
+
+\section{Limitations and open questions}
+\label{sec:limitations}
+
+We record what the present development does not settle. The first item is the
+most consequential.
+
+\paragraph{The sampling structure (\Cref{ax:sampling}).} \Cref{thm:fisher} is
+conditional on an axiom we have isolated rather than derived. The situation is
+this. \Cref{lem:bernoulli} establishes that the resolution coordinates
+determine a probability vector on a two-point outcome set, and that the floor
+theorem makes that set exhaustive and exclusive. But the uniqueness theorem of
+{\v C}encov characterises metrics invariant under congruent Markov morphisms
+\emph{between statistical models}, and a probability vector with an outcome set
+is not yet a model: no sampling structure, no notion of repeated draw, is
+supplied by \Cref{ax:occupation} or \Cref{ax:bounded}. We have therefore stated
+the missing ingredient as an explicit optional axiom instead of allowing it to
+pass inside a lemma.
+
+The open question is whether \Cref{ax:sampling} is forced. Does the resolution
+structure canonically determine a sampling structure --- for instance by
+treating the available distinctions at a level as exchangeable trials --- or is
+it genuinely additional? If forced, \Cref{thm:fisher} becomes unconditional and
+the paper's principal result is strengthened considerably. If not, the honest
+form of the metric theorem is the conditional we have given. We do not know
+which, and we regard the question as the most important the framework raises.
+
+\paragraph{The product hypothesis.} \Cref{thm:fisher} assumes the metric is a
+product (hypothesis (i)). We justified this by the independence of the three
+invariants, but independence of invariants does not by itself force a product
+metric: a metric could couple independent coordinates without reading a
+relation between the underlying invariants, provided the coupling were itself
+invariant. Whether the product form can be derived we do not know.
+
+\paragraph{Sharpness of the trichotomy.} \Cref{thm:trichotomy} requires $\med$
+infinite, and \Cref{rem:tri-finite} records that the classification is false
+for finite wholes, where block cardinalities are independent invariants. Step~2
+of its proof additionally restricts to nests whose blocks are finite or of full
+cardinality. Whether the classification survives for wholes of large
+cardinality with blocks of intermediate size is undetermined. Separately,
+\Cref{thm:trichotomy} is proved for wholes carrying no structure beyond their
+underlying set, so that $\operatorname{Aut}(\med)$ is the full symmetric group;
+a whole with additional structure has a smaller automorphism group, more
+functions are invariant, and further invariants may appear. Since the dimension
+of the coordinate space depends on the answer, this is the most consequential
+structural question after the sampling axiom.
+
+\paragraph{Whether rest is generative.} \Cref{thm:maintenance} establishes that
+persistence never coincides with stasis: an extension that does not merely
+repeat strictly enlarges the determined set. It does \emph{not} establish that
+a persisting thing generates the determinations that maintain it, nor that any
+determination bears specifically on it --- the set $\Mnt(A,h,h^{*})$ of
+\Cref{def:maintenance} may be empty. The stronger claim would require a second
+generative axiom, since \Cref{ax:occupation} makes occupation constitute
+alternatives but says nothing about persistence constituting determinations. We
+have not adopted such an axiom, and whether one is needed --- whether rest is
+parasitic on change elsewhere or a generator in its own right --- is open.
+\Cref{rem:maintenance-reading} states the gap precisely.
+
+\paragraph{Terminal configurations.} \Cref{thm:floor-metric} excludes
+configurations of maximal depth, full articulation, or saturated orientation in
+order to bound the coordinates away from the boundary of the cube, and requires
+$D\geq3$ (\Cref{rem:D3}). The exclusion is principled, terminal configurations
+admitting no further resolution, but the metric is thereby established on a
+proper subset. We expect no consistent extension to the terminal
+configurations, the divergence at the boundary appearing to be the analytic
+signature of terminality rather than an artefact, but we have not proved this.
+
+\paragraph{Infinite capacity.} \Cref{ax:bounded} requires finite $D$. Without
+it $\Sk$ has no denominator and \Cref{def:coords} fails at the first
+coordinate. Whether an analogue survives for wholes of unbounded capacity ---
+perhaps with $\Sk$ replaced by a limit of ratios --- we have not investigated.
+
+\paragraph{Uniqueness of the coordinates.} \Cref{def:coords} normalises each
+invariant against its own range. Other normalisations are possible and would
+yield other coordinates on the same configurations. \Cref{thm:fisher}
+determines the metric given that the coordinates are resolved-fractions; it
+does not determine the coordinates. A characterisation of resolved-fraction
+normalisations up to isometry would close this gap.
+
+\section{Concluding remarks}
+\label{sec:conclusion}
+
+The question with which this paper began has a short answer, which we may now
+state without qualification.
+
+A process propagates an invariant, and its stages are distinct, because the
+invariant is not what distinguishes them. The invariant is the thickness of
+individuation, which is $1$ at every individuation and every stage
+(\Cref{thm:floor}). What distinguishes the stages is the accumulated
+determined set --- what the process has settled as not occurring --- which
+grows strictly under every traversal and is never restored
+(\Cref{thm:nonidem}). Since this set is infinite
+(\Cref{lem:det-large}), it is not a quantity and cannot be counted; but since
+growth is witnessed by strict inclusion, no counting is needed.
+
+The remaining results follow from the same source. That individuation is
+regional rather than pointlike (\Cref{thm:region}) is the two-sidedness of
+negation. That the order on stages requires no time parameter and no observer
+(\Cref{thm:order}) is the incompatibility of ``settled as not taken'' with
+``available and not yet settled''. That there are three coordinates and not
+four (\Cref{thm:trichotomy}) is that complementation is an involution without
+induced order. And that the natural metric on those coordinates is the Fisher
+form (\Cref{thm:fisher}) is that a resolved-fraction is a Bernoulli parameter,
+which is itself a consequence of the floor: distinctions are drawn or not, with
+no third case.
+
+The economy is worth a final remark. One generative axiom and one boundedness
+hypothesis suffice. The axiom asserts only that occupying a state constitutes
+the alternatives to occupying it, and \Cref{prop:axiom-content} shows this to
+be extensionally the mere plurality of states; its content is the direction of
+dependence, that plurality is constituted by occupation rather than presupposed
+beside it. From this, and from the requirement that an individuation have both
+a nonempty interior and a nonempty negation-set, everything above follows.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,40 @@
+{
+  "id": "exp09_consistency",
+  "claim": "prop:consistency -- ax:occupation and ax:bounded are jointly satisfiable, W infinite",
+  "line": 455,
+  "status": "FAIL_AS_STATED",
+  "diagnosis": "Chain length in the FULL partition lattice of an n-set is n-1, which grows without bound as n grows. So for W = N with all partitions admitted, ax:bounded FAILS. The paper's proof restricts to a chosen admissible subfamily -- a third hypothesis not among the two the paper claims to assume.",
+  "repair": "Either (a) state ax:bounded as a restriction on an ADMISSIBLE partition family, making the family part of the structure of a whole; or (b) require W finite, which contradicts thm:nonenum. Option (a) is the coherent one and costs nothing elsewhere in the paper.",
+  "rows": [
+    {
+      "|W|": 2,
+      "longest_refinement_chain_all_partitions": 1,
+      "bounded_by_fixed_D": null
+    },
+    {
+      "|W|": 3,
+      "longest_refinement_chain_all_partitions": 2,
+      "bounded_by_fixed_D": null
+    },
+    {
+      "|W|": 4,
+      "longest_refinement_chain_all_partitions": 3,
+      "bounded_by_fixed_D": null
+    },
+    {
+      "|W|": 5,
+      "longest_refinement_chain_all_partitions": 4,
+      "bounded_by_fixed_D": null
+    },
+    {
+      "|W|": 6,
+      "longest_refinement_chain_all_partitions": 5,
+      "bounded_by_fixed_D": null
+    },
+    {
+      "|W|": 7,
+      "longest_refinement_chain_all_partitions": 6,
+      "bounded_by_fixed_D": null
+    }
+  ]
+}

@@ -20,11 +20,22 @@
       "Bash(smith show:*)",
       "Bash(cargo build:*)",
       "Bash(cargo test:*)",
-      "Bash(cargo clippy:*)"
+      "Bash(cargo clippy:*)",
+      "Bash(purpose ckg lens:*)",
+      "Bash(purpose ckg ask:*)",
+      "Bash(purpose ckg why:*)",
+      "Bash(purpose ckg floor:*)",
+      "Bash(purpose ckg build)",
+      "Bash(purpose ledger:*)",
+      "Bash(spraypaint index)",
+      "Bash(spraypaint ask:*)",
+      "Bash(spraypaint scenes:*)",
+      "Bash(spraypaint count:*)",
+      "Bash(spraypaint verify:*)"
     ]
   },
   "env": {
     "ANTHROPIC_BASE_URL": "https://compat.bitagent.dev",
-    "ANTHROPIC_CUSTOM_HEADERS": "x-gateway-credential:gw_d1ee24b6d5ab9669b1e13bc37a484ac0a740ff6a374328b6218bd136648690af"
+    "ANTHROPIC_CUSTOM_HEADERS": "x-gateway-credential:gw_81d3c35c6655fcbd48ee975db58ba85b35bd6044f5af9ed0be885716bf0927cd"
   }
 }

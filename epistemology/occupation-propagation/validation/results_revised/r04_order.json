@@ -1,0 +1,15 @@
+{
+  "id": "r04_order",
+  "claim": "thm:order -- strict order on HISTORIES (irreflexive, asymmetric, transitive)",
+  "status": "PASS",
+  "n_trials": 320,
+  "n_violations": 0,
+  "violations": [],
+  "old_state_order_recheck": {
+    "description": "The ORIGINAL thm:order defined prec on states and claimed asymmetry. Re-tested here to confirm it was false.",
+    "n_pairs": 34,
+    "n_symmetric_pairs": 34,
+    "state_order_is_symmetric_everywhere": true,
+    "conclusion": "Original claim false; revised paper carries the order on histories and states this explicitly (rem:order-on-histories)."
+  }
+}

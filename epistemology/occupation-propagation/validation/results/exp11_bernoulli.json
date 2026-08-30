@@ -1,0 +1,20 @@
+{
+  "id": "exp11_bernoulli",
+  "claim": "lem:bernoulli -- a resolved-fraction IS a Bernoulli parameter (not merely resembles one)",
+  "line": 1137,
+  "status": "OVERREACH",
+  "coords_lie_in_unit_interval": true,
+  "n_coords_checked": 50,
+  "control_test": {
+    "arbitrary_uniform_draws_also_read_as_bernoulli": true,
+    "n_controls": 1000,
+    "note": "EVERY number in [0,1] admits the reading (x, 1-x) as a probability vector. The lemma's construction therefore establishes nothing beyond S in [0,1], which prop:resolved-fraction already gives."
+  },
+  "diagnosis": "A Bernoulli FAMILY requires a statistical model -- a random variable with a sampling structure. The paper explicitly disclaims assuming any probability distribution (line 236). Cencov's theorem characterises metrics invariant under Markov morphisms BETWEEN STATISTICAL MODELS; with no model, hypothesis (ii) of thm:fisher has no referent.",
+  "consequence": "The Fisher derivation is the paper's headline result and rests entirely on this identification (the paper itself calls hypothesis (ii) 'the substantive one' at rem:fisher-status). This is the weakest link. The mathematics of exp07 is correct GIVEN a Bernoulli family; what is unestablished is that there is one.",
+  "repair_options": [
+    "Supply a genuine statistical model: e.g. a sampling process over drawn/undrawn distinctions, making S_i an estimated parameter rather than a bare ratio.",
+    "Weaken thm:fisher to a conditional: IF the coordinates are given a Bernoulli sampling structure THEN the metric is Fisher. This is honest and still useful.",
+    "Drop Cencov and posit the metric, losing uniqueness but gaining candour."
+  ]
+}

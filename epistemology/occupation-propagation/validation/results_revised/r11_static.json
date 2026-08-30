@@ -1,0 +1,39 @@
+{
+  "id": "r11_static",
+  "claim": "prop:static -- a purely repeating history leaves Delta and all standings fixed",
+  "status": "PASS",
+  "n_violations": 0,
+  "rows": [
+    {
+      "|W|": 4,
+      "final_len": 8,
+      "|Delta|": 3,
+      "stationary": true
+    },
+    {
+      "|W|": 5,
+      "final_len": 8,
+      "|Delta|": 7,
+      "stationary": true
+    },
+    {
+      "|W|": 6,
+      "final_len": 8,
+      "|Delta|": 15,
+      "stationary": true
+    },
+    {
+      "|W|": 7,
+      "final_len": 8,
+      "|Delta|": 31,
+      "stationary": true
+    },
+    {
+      "|W|": 8,
+      "final_len": 8,
+      "|Delta|": 63,
+      "stationary": true
+    }
+  ],
+  "note": "This is the boundary case where the account of rest degenerates. rem:static-degenerate argues it is unreachable in finitely many steps in an infinite whole, since step-pairs of a finite history are finite."
+}

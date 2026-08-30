@@ -1,0 +1,87 @@
+{
+  "id": "r07_floor_metric",
+  "claim": "thm:floor-metric -- coordinates in [eps,1-eps]^3 with eps=1/(2D), D>=3",
+  "status": "PASS",
+  "violations": [],
+  "D2_interior_is_empty": true,
+  "note": "Original theorem was vacuous for D in {2,3} (l<=n-2 with n<=D-1 needs D>=4) and did not say so. Revised version requires D>=3 explicitly (rem:D3) and uses the corrected interior.",
+  "rows": [
+    {
+      "D": 3,
+      "n_interior_configs": 1,
+      "epsilon": "1/6",
+      "min_distance_to_boundary": "1/2",
+      "bound_holds": true
+    },
+    {
+      "D": 4,
+      "n_interior_configs": 5,
+      "epsilon": "1/8",
+      "min_distance_to_boundary": "1/4",
+      "bound_holds": true
+    },
+    {
+      "D": 5,
+      "n_interior_configs": 14,
+      "epsilon": "1/10",
+      "min_distance_to_boundary": "1/6",
+      "bound_holds": true
+    },
+    {
+      "D": 6,
+      "n_interior_configs": 30,
+      "epsilon": "1/12",
+      "min_distance_to_boundary": "1/8",
+      "bound_holds": true
+    },
+    {
+      "D": 7,
+      "n_interior_configs": 55,
+      "epsilon": "1/14",
+      "min_distance_to_boundary": "1/10",
+      "bound_holds": true
+    },
+    {
+      "D": 8,
+      "n_interior_configs": 91,
+      "epsilon": "1/16",
+      "min_distance_to_boundary": "1/12",
+      "bound_holds": true
+    },
+    {
+      "D": 9,
+      "n_interior_configs": 140,
+      "epsilon": "1/18",
+      "min_distance_to_boundary": "1/14",
+      "bound_holds": true
+    },
+    {
+      "D": 10,
+      "n_interior_configs": 204,
+      "epsilon": "1/20",
+      "min_distance_to_boundary": "1/16",
+      "bound_holds": true
+    },
+    {
+      "D": 11,
+      "n_interior_configs": 285,
+      "epsilon": "1/22",
+      "min_distance_to_boundary": "1/18",
+      "bound_holds": true
+    },
+    {
+      "D": 12,
+      "n_interior_configs": 385,
+      "epsilon": "1/24",
+      "min_distance_to_boundary": "1/20",
+      "bound_holds": true
+    },
+    {
+      "D": 13,
+      "n_interior_configs": 506,
+      "epsilon": "1/26",
+      "min_distance_to_boundary": "1/22",
+      "bound_holds": true
+    }
+  ]
+}

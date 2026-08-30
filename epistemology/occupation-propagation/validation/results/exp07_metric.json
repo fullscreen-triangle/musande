@@ -1,0 +1,144 @@
+{
+  "id": "exp07_metric",
+  "claim": "thm:fisher (Fisher form), cor:geodesic (sin^2), thm:floor-metric (epsilon bound)",
+  "lines": [
+    1174,
+    1305,
+    1240
+  ],
+  "status": "PASS",
+  "fisher_information": {
+    "computed": "-1/(S*(S - 1))",
+    "matches_1_over_S(1-S)": true
+  },
+  "christoffel": {
+    "computed": "(1/2 - S)/(S*(S - 1))",
+    "paper_states": "(2*S - 1)/(2*S*(1 - S))",
+    "match": true
+  },
+  "geodesic": {
+    "ansatz": "S(lambda) = sin^2(a*lambda + b)",
+    "residual": "0",
+    "solves_equation": true
+  },
+  "floor_metric_domain": {
+    "status": "VACUOUS_FOR_SMALL_D",
+    "vacuous_for_D": [
+      2,
+      3
+    ],
+    "note": "thm:floor-metric restricts to 2<=n<=D-1 and 1<=l<=n-2, which forces D>=4. But thm:trichotomy assumes only D>=2. For D in {2,3} the hypothesis set is empty and the theorem is vacuously true. Not flagged in the paper.",
+    "domain_rows": [
+      {
+        "D": 2,
+        "n_feasible_(n,l)_pairs": 0,
+        "hypothesis_set_empty": true
+      },
+      {
+        "D": 3,
+        "n_feasible_(n,l)_pairs": 0,
+        "hypothesis_set_empty": true
+      },
+      {
+        "D": 4,
+        "n_feasible_(n,l)_pairs": 1,
+        "hypothesis_set_empty": false
+      },
+      {
+        "D": 5,
+        "n_feasible_(n,l)_pairs": 3,
+        "hypothesis_set_empty": false
+      },
+      {
+        "D": 6,
+        "n_feasible_(n,l)_pairs": 6,
+        "hypothesis_set_empty": false
+      },
+      {
+        "D": 7,
+        "n_feasible_(n,l)_pairs": 10,
+        "hypothesis_set_empty": false
+      },
+      {
+        "D": 8,
+        "n_feasible_(n,l)_pairs": 15,
+        "hypothesis_set_empty": false
+      }
+    ],
+    "epsilon_rows": [
+      {
+        "D": 4,
+        "epsilon_claimed": "1/6",
+        "min_distance_to_boundary": "1/3",
+        "attained_at": {
+          "coord": "Sk",
+          "n": 3,
+          "l": 1,
+          "m": 0
+        },
+        "bound_holds": true
+      },
+      {
+        "D": 5,
+        "epsilon_claimed": "1/8",
+        "min_distance_to_boundary": "1/4",
+        "attained_at": {
+          "coord": "Sk",
+          "n": 4,
+          "l": 1,
+          "m": 0
+        },
+        "bound_holds": true
+      },
+      {
+        "D": 6,
+        "epsilon_claimed": "1/10",
+        "min_distance_to_boundary": "1/6",
+        "attained_at": {
+          "coord": "Se",
+          "n": 5,
+          "l": 3,
+          "m": -2
+        },
+        "bound_holds": true
+      },
+      {
+        "D": 7,
+        "epsilon_claimed": "1/12",
+        "min_distance_to_boundary": "1/8",
+        "attained_at": {
+          "coord": "Se",
+          "n": 6,
+          "l": 4,
+          "m": -3
+        },
+        "bound_holds": true
+      },
+      {
+        "D": 8,
+        "epsilon_claimed": "1/14",
+        "min_distance_to_boundary": "1/10",
+        "attained_at": {
+          "coord": "Se",
+          "n": 7,
+          "l": 5,
+          "m": -4
+        },
+        "bound_holds": true
+      },
+      {
+        "D": 9,
+        "epsilon_claimed": "1/16",
+        "min_distance_to_boundary": "1/12",
+        "attained_at": {
+          "coord": "Se",
+          "n": 8,
+          "l": 6,
+          "m": -5
+        },
+        "bound_holds": true
+      }
+    ],
+    "epsilon_bound_holds_where_nonvacuous": true
+  }
+}

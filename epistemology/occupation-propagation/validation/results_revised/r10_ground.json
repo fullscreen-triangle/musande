@@ -1,0 +1,51 @@
+{
+  "id": "r10_ground",
+  "claim": "thm:ground -- maintenance is 0 at repetitions, else unbounded (never positive finite)",
+  "status": "PASS",
+  "zero_iff_repetition_mismatches": 0,
+  "growth_of_nonzero_case": [
+    {
+      "|W|": 5,
+      "maintenance": 4
+    },
+    {
+      "|W|": 6,
+      "maintenance": 8
+    },
+    {
+      "|W|": 7,
+      "maintenance": 16
+    },
+    {
+      "|W|": 8,
+      "maintenance": 32
+    },
+    {
+      "|W|": 9,
+      "maintenance": 64
+    },
+    {
+      "|W|": 10,
+      "maintenance": 128
+    },
+    {
+      "|W|": 11,
+      "maintenance": 256
+    },
+    {
+      "|W|": 12,
+      "maintenance": 512
+    }
+  ],
+  "successive_ratios": [
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0
+  ],
+  "unbounded": true,
+  "note": "In a finite proxy 'infinite' shows as growth with |W| (here doubling). The dichotomy 0-or-infinite is what makes the maintenance floor NOT a least positive quantity -- unlike the thickness floor, which is 1."
+}

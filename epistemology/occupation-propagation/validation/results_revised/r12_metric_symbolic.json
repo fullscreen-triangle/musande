@@ -1,0 +1,24 @@
+{
+  "id": "r12_metric_symbolic",
+  "claim": "thm:fisher / cor:geodesic / prop:capacity -- symbolic identities",
+  "status": "PASS",
+  "fisher_information": {
+    "computed": "-1/(S*(S - 1))",
+    "matches": true
+  },
+  "christoffel": {
+    "computed": "(1/2 - S)/(S*(S - 1))",
+    "matches_paper": true
+  },
+  "geodesic_residual": {
+    "value": "0",
+    "solves": true
+  },
+  "capacity": {
+    "C(n)": "2*n**2",
+    "C_matches_2n2": true,
+    "N(n)": "n*(n + 1)*(2*n + 1)/3",
+    "N_matches": true
+  },
+  "caveat": "These identities are correct GIVEN ax:sampling, which the revised paper isolates as an explicit optional axiom. The algebra was never in doubt; the applicability of Cencov's theorem is what is assumed."
+}

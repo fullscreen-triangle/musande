@@ -1,0 +1,147 @@
+{
+  "id": "r08_triple",
+  "claim": "thm:triple -- Osc presentation (freq, phase, modulation) is injective",
+  "status": "PASS",
+  "n_objects": 744,
+  "collisions_with_modulation": 0,
+  "collisions_without_modulation_freq_phase_only": 212,
+  "sample_old_collisions": [
+    {
+      "key": [
+        "1/4",
+        "0"
+      ],
+      "preimages": [
+        [
+          2,
+          0,
+          -2,
+          "+"
+        ],
+        [
+          2,
+          0,
+          -2,
+          "-"
+        ],
+        [
+          2,
+          1,
+          -1,
+          "+"
+        ],
+        [
+          2,
+          1,
+          -1,
+          "-"
+        ]
+      ]
+    },
+    {
+      "key": [
+        "1/4",
+        "1/4"
+      ],
+      "preimages": [
+        [
+          2,
+          0,
+          -1,
+          "+"
+        ],
+        [
+          2,
+          0,
+          -1,
+          "-"
+        ]
+      ]
+    },
+    {
+      "key": [
+        "1/4",
+        "1/2"
+      ],
+      "preimages": [
+        [
+          2,
+          0,
+          0,
+          "+"
+        ],
+        [
+          2,
+          0,
+          0,
+          "-"
+        ],
+        [
+          2,
+          1,
+          0,
+          "+"
+        ],
+        [
+          2,
+          1,
+          0,
+          "-"
+        ]
+      ]
+    },
+    {
+      "key": [
+        "1/4",
+        "3/4"
+      ],
+      "preimages": [
+        [
+          2,
+          0,
+          1,
+          "+"
+        ],
+        [
+          2,
+          0,
+          1,
+          "-"
+        ]
+      ]
+    },
+    {
+      "key": [
+        "1/4",
+        "1"
+      ],
+      "preimages": [
+        [
+          2,
+          0,
+          2,
+          "+"
+        ],
+        [
+          2,
+          0,
+          2,
+          "-"
+        ],
+        [
+          2,
+          1,
+          1,
+          "+"
+        ],
+        [
+          2,
+          1,
+          1,
+          "-"
+        ]
+      ]
+    }
+  ],
+  "note": "Original paper used (frequency, phase) only, which is NOT injective -- collisions listed above. Revised def:three-desc adds the modulation sigma = (St, s), and rem:osc-modulation states why it is required."
+}

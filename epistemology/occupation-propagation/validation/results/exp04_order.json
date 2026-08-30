@@ -1,0 +1,145 @@
+{
+  "id": "exp04_order",
+  "claim": "thm:order -- prec (defined on STATES) is irreflexive and asymmetric",
+  "line": 749,
+  "status": "FAIL_AS_STATED",
+  "asymmetry_on_states_holds": false,
+  "counterexamples": [
+    {
+      "|W|": 3,
+      "s": 0,
+      "s_prime": 1,
+      "Det(s->s')_nonempty": true,
+      "Det(s'->s)_nonempty": true,
+      "|Det(s->s')|": 1,
+      "|Det(s'->s)|": 1
+    },
+    {
+      "|W|": 3,
+      "s": 0,
+      "s_prime": 2,
+      "Det(s->s')_nonempty": true,
+      "Det(s'->s)_nonempty": true,
+      "|Det(s->s')|": 1,
+      "|Det(s'->s)|": 1
+    },
+    {
+      "|W|": 3,
+      "s": 1,
+      "s_prime": 2,
+      "Det(s->s')_nonempty": true,
+      "Det(s'->s)_nonempty": true,
+      "|Det(s->s')|": 1,
+      "|Det(s'->s)|": 1
+    },
+    {
+      "|W|": 4,
+      "s": 0,
+      "s_prime": 1,
+      "Det(s->s')_nonempty": true,
+      "Det(s'->s)_nonempty": true,
+      "|Det(s->s')|": 3,
+      "|Det(s'->s)|": 3
+    },
+    {
+      "|W|": 4,
+      "s": 0,
+      "s_prime": 2,
+      "Det(s->s')_nonempty": true,
+      "Det(s'->s)_nonempty": true,
+      "|Det(s->s')|": 3,
+      "|Det(s'->s)|": 3
+    },
+    {
+      "|W|": 4,
+      "s": 0,
+      "s_prime": 3,
+      "Det(s->s')_nonempty": true,
+      "Det(s'->s)_nonempty": true,
+      "|Det(s->s')|": 3,
+      "|Det(s'->s)|": 3
+    },
+    {
+      "|W|": 4,
+      "s": 1,
+      "s_prime": 2,
+      "Det(s->s')_nonempty": true,
+      "Det(s'->s)_nonempty": true,
+      "|Det(s->s')|": 3,
+      "|Det(s'->s)|": 3
+    },
+    {
+      "|W|": 4,
+      "s": 1,
+      "s_prime": 3,
+      "Det(s->s')_nonempty": true,
+      "Det(s'->s)_nonempty": true,
+      "|Det(s->s')|": 3,
+      "|Det(s'->s)|": 3
+    }
+  ],
+  "diagnosis": "prec is defined on states as 'Det(s->s') nonempty'. Since Det is nonempty for EVERY ordered pair of distinct states, prec holds in both directions for every pair: prec is symmetric on states, not asymmetric. The theorem as stated is false.",
+  "repaired_claim_that_does_hold": {
+    "statement": "Configurations (s, Delta) do not recur: the accumulated determined set grows strictly under any traversal.",
+    "verified": true,
+    "evidence": {
+      "holds": true,
+      "trials": [
+        {
+          "|W|": 3,
+          "|Delta_before|": 0,
+          "|Delta_after_return|": 1,
+          "strict_growth": true,
+          "returned_to_same_state": true
+        },
+        {
+          "|W|": 4,
+          "|Delta_before|": 0,
+          "|Delta_after_return|": 3,
+          "strict_growth": true,
+          "returned_to_same_state": true
+        },
+        {
+          "|W|": 5,
+          "|Delta_before|": 0,
+          "|Delta_after_return|": 7,
+          "strict_growth": true,
+          "returned_to_same_state": true
+        },
+        {
+          "|W|": 6,
+          "|Delta_before|": 0,
+          "|Delta_after_return|": 15,
+          "strict_growth": true,
+          "returned_to_same_state": true
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "|W|": 3,
+      "n_distinct_pairs": 3,
+      "n_pairs_with_prec_BOTH_ways": 3,
+      "asymmetry_holds": false
+    },
+    {
+      "|W|": 4,
+      "n_distinct_pairs": 6,
+      "n_pairs_with_prec_BOTH_ways": 6,
+      "asymmetry_holds": false
+    },
+    {
+      "|W|": 5,
+      "n_distinct_pairs": 10,
+      "n_pairs_with_prec_BOTH_ways": 10,
+      "asymmetry_holds": false
+    },
+    {
+      "|W|": 6,
+      "n_distinct_pairs": 15,
+      "n_pairs_with_prec_BOTH_ways": 15,
+      "asymmetry_holds": false
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "paper": "propagation-of-occupation.tex",
+  "n_experiments": 12,
+  "status_counts": {
+    "PASS_BUT_VACUOUS": 2,
+    "PASS": 4,
+    "FAIL_AS_STATED": 4,
+    "PASS_WITH_BROKEN_PROOF": 1,
+    "OVERREACH": 1
+  },
+  "verdict": {
+    "sound_and_substantive": [
+      "exp02_region",
+      "exp05_capacity",
+      "exp07_metric",
+      "exp12_nonenum"
+    ],
+    "sound_but_vacuous": [
+      "exp01_floor",
+      "exp03_asymmetry"
+    ],
+    "false_or_unproved_as_stated": [
+      "exp04_order",
+      "exp06_trichotomy",
+      "exp09_consistency",
+      "exp10_triple"
+    ],
+    "true_but_proof_broken": [
+      "exp08_nonidem"
+    ],
+    "overreach": [
+      "exp11_bernoulli"
+    ]
+  },
+  "load_bearing_defect": "exp11_bernoulli. The Fisher metric derivation -- the paper's headline -- rests on identifying a bare ratio with a Bernoulli parameter. Without a statistical model there are no Markov morphisms, so Cencov's uniqueness theorem has no referent. The algebra (exp07) is correct given a Bernoulli family; that there is one is unestablished.",
+  "experiments": [
+    {
+      "id": "exp01_floor",
+      "claim": "thm:floor -- every individuation has thickness exactly 1; inf attained, positive",
+      "line": 500,
+      "status": "PASS_BUT_VACUOUS"
+    },
+    {
+      "id": "exp02_region",
+      "claim": "thm:region -- individuation is regional, not pointlike (|W|>=3)",
+      "line": 542,
+      "status": "PASS"
+    },
+    {
+      "id": "exp03_asymmetry",
+      "claim": "thm:asymmetry -- B(s->s') empty; no injection Det -> B",
+      "line": 705,
+      "status": "PASS_BUT_VACUOUS"
+    },
+    {
+      "id": "exp04_order",
+      "claim": "thm:order -- prec (defined on STATES) is irreflexive and asymmetric",
+      "line": 749,
+      "status": "FAIL_AS_STATED"
+    },
+    {
+      "id": "exp05_capacity",
+      "claim": "prop:capacity -- C(n)=2n^2 and N(n)=n(n+1)(2n+1)/3",
+      "line": 1005,
+      "status": "PASS"
+    },
+    {
+      "id": "exp06_trichotomy",
+      "claim": "thm:trichotomy -- shape decomposes into exactly (n,l,m,s); no further invariant",
+      "line": 866,
+      "status": "FAIL_AS_STATED"
+    },
+    {
+      "id": "exp07_metric",
+      "claim": "thm:fisher (Fisher form), cor:geodesic (sin^2), thm:floor-metric (epsilon bound)",
+      "line": [
+        1174,
+        1305,
+        1240
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "exp08_nonidem",
+      "claim": "thm:nonidem -- return is not the identity; proof asserts Det INTERSECT Delta = empty",
+      "line": 1375,
+      "status": "PASS_WITH_BROKEN_PROOF"
+    },
+    {
+      "id": "exp09_consistency",
+      "claim": "prop:consistency -- ax:occupation and ax:bounded are jointly satisfiable, W infinite",
+      "line": 455,
+      "status": "FAIL_AS_STATED"
+    },
+    {
+      "id": "exp10_triple",
+      "claim": "thm:triple -- Osc equivalence via (n,l,m,s) -> (2^-n, 2*pi*Se)",
+      "line": 1501,
+      "status": "FAIL_AS_STATED"
+    },
+    {
+      "id": "exp11_bernoulli",
+      "claim": "lem:bernoulli -- a resolved-fraction IS a Bernoulli parameter (not merely resembles one)",
+      "line": 1137,
+      "status": "OVERREACH"
+    },
+    {
+      "id": "exp12_nonenum",
+      "claim": "thm:nonenum -- |Alt(s)| >= |W \\ {s}|; infinite when W is infinite",
+      "line": 593,
+      "status": "PASS"
+    }
+  ]
+}

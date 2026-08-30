@@ -1,0 +1,36 @@
+{
+  "id": "r03_transversal",
+  "claim": "lem:transversal + thm:fresh-witness -- fresh = transversal; nonempty iff non-repetition",
+  "status": "PASS",
+  "n_trials": 600,
+  "transversal_characterisation_mismatches": 0,
+  "iff_mismatches": 0,
+  "note": "The ORIGINAL paper claimed unconditional strict growth. That is FALSE: a repeated step-pair determines nothing new. The revised theorem states the exact condition, verified here.",
+  "sample_repetition_cases": [
+    {
+      "|W|": 4,
+      "|fresh|": 0,
+      "is_repetition": true
+    },
+    {
+      "|W|": 4,
+      "|fresh|": 0,
+      "is_repetition": true
+    },
+    {
+      "|W|": 4,
+      "|fresh|": 0,
+      "is_repetition": true
+    },
+    {
+      "|W|": 4,
+      "|fresh|": 0,
+      "is_repetition": true
+    },
+    {
+      "|W|": 4,
+      "|fresh|": 0,
+      "is_repetition": true
+    }
+  ]
+}

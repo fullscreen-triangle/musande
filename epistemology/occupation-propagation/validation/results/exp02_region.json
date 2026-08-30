@@ -1,0 +1,40 @@
+{
+  "id": "exp02_region",
+  "claim": "thm:region -- individuation is regional, not pointlike (|W|>=3)",
+  "line": 542,
+  "status": "PASS",
+  "rows": [
+    {
+      "|W|": 3,
+      "all_states_have_>=2_individuations": true,
+      "n_states_checked": 3
+    },
+    {
+      "|W|": 4,
+      "all_states_have_>=2_individuations": true,
+      "n_states_checked": 4
+    },
+    {
+      "|W|": 5,
+      "all_states_have_>=2_individuations": true,
+      "n_states_checked": 5
+    },
+    {
+      "|W|": 6,
+      "all_states_have_>=2_individuations": true,
+      "n_states_checked": 6
+    },
+    {
+      "|W|": 7,
+      "all_states_have_>=2_individuations": true,
+      "n_states_checked": 7
+    }
+  ],
+  "boundary_|W|=2": {
+    "individuations_containing_each_state": {
+      "0": 1,
+      "1": 1
+    },
+    "note": "At |W|=2 each state lies in exactly one individuation; the hypothesis |W|>=3 is necessary, as the paper states."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "exp01_floor",
+  "claim": "thm:floor -- every individuation has thickness exactly 1; inf attained, positive",
+  "line": 500,
+  "status": "PASS_BUT_VACUOUS",
+  "verified": true,
+  "vacuity": {
+    "theorem_excludes_no_subset_admitted_by_definition": true,
+    "note": "thk is the indicator of the same predicate def:individuation requires, so the theorem restates its hypotheses. Sound, uniform, contentless. The paper concedes this at rem:floor-content (line 522)."
+  },
+  "measure_theoretic_warning": "beta=1 here is a combinatorial indicator, NOT a measure of a separator set. Importing 'the floor beta>0' into a measure-theoretic setting equivocates.",
+  "rows": [
+    {
+      "|W|": 2,
+      "n_individuations": 2,
+      "n_thickness_1": 2,
+      "thickness_values": [
+        1
+      ],
+      "theorem_excludes_any": false
+    },
+    {
+      "|W|": 3,
+      "n_individuations": 6,
+      "n_thickness_1": 6,
+      "thickness_values": [
+        1
+      ],
+      "theorem_excludes_any": false
+    },
+    {
+      "|W|": 4,
+      "n_individuations": 14,
+      "n_thickness_1": 14,
+      "thickness_values": [
+        1
+      ],
+      "theorem_excludes_any": false
+    },
+    {
+      "|W|": 5,
+      "n_individuations": 30,
+      "n_thickness_1": 30,
+      "thickness_values": [
+        1
+      ],
+      "theorem_excludes_any": false
+    },
+    {
+      "|W|": 6,
+      "n_individuations": 62,
+      "n_thickness_1": 62,
+      "thickness_values": [
+        1
+      ],
+      "theorem_excludes_any": false
+    },
+    {
+      "|W|": 7,
+      "n_individuations": 126,
+      "n_thickness_1": 126,
+      "thickness_values": [
+        1
+      ],
+      "theorem_excludes_any": false
+    },
+    {
+      "|W|": 8,
+      "n_individuations": 254,
+      "n_thickness_1": 254,
+      "thickness_values": [
+        1
+      ],
+      "theorem_excludes_any": false
+    }
+  ]
+}

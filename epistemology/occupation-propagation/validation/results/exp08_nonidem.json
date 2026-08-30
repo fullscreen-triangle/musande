@@ -1,0 +1,74 @@
+{
+  "id": "exp08_nonidem",
+  "claim": "thm:nonidem -- return is not the identity; proof asserts Det INTERSECT Delta = empty",
+  "line": 1375,
+  "status": "PASS_WITH_BROKEN_PROOF",
+  "disjointness_claim": {
+    "holds_under_paper_definitions": false,
+    "rows": [
+      {
+        "|W|": 3,
+        "|Delta_prior|": 1,
+        "|Det(s0->s1)|": 1,
+        "|intersection|": 0,
+        "paper_claims_disjoint": true,
+        "actually_disjoint": true
+      },
+      {
+        "|W|": 4,
+        "|Delta_prior|": 3,
+        "|Det(s0->s1)|": 3,
+        "|intersection|": 1,
+        "paper_claims_disjoint": true,
+        "actually_disjoint": false
+      },
+      {
+        "|W|": 5,
+        "|Delta_prior|": 7,
+        "|Det(s0->s1)|": 7,
+        "|intersection|": 3,
+        "paper_claims_disjoint": true,
+        "actually_disjoint": false
+      },
+      {
+        "|W|": 6,
+        "|Delta_prior|": 15,
+        "|Det(s0->s1)|": 15,
+        "|intersection|": 7,
+        "paper_claims_disjoint": true,
+        "actually_disjoint": false
+      }
+    ],
+    "diagnosis": "The proof infers 'determined before => unavailable at s0' from nothing in ax:occupation, which defines Alt(s) purely by 'A individuated and s not in A' with no reference to history. The disjointness assertion is an unstated extra axiom."
+  },
+  "conclusion_survives": {
+    "strict_growth_holds": true,
+    "rows": [
+      {
+        "|W|": 3,
+        "|Delta_before|": 1,
+        "|Delta_after|": 2,
+        "strict_growth": true
+      },
+      {
+        "|W|": 4,
+        "|Delta_before|": 3,
+        "|Delta_after|": 5,
+        "strict_growth": true
+      },
+      {
+        "|W|": 5,
+        "|Delta_before|": 7,
+        "|Delta_after|": 11,
+        "strict_growth": true
+      },
+      {
+        "|W|": 6,
+        "|Delta_before|": 15,
+        "|Delta_after|": 23,
+        "strict_growth": true
+      }
+    ],
+    "note": "The THEOREM is true -- Delta grows strictly -- but by the easy argument (Det is nonempty and nothing is ever removed), not by the disjointness argument the paper gives."
+  }
+}

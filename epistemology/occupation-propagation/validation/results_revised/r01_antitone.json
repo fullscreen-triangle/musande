@@ -1,0 +1,9 @@
+{
+  "id": "r01_antitone",
+  "claim": "lem:availability-antitone -- Delta accumulates; nothing determined is restored",
+  "status": "PASS",
+  "n_trials": 600,
+  "n_violations": 0,
+  "violations": [],
+  "note": "This lemma replaces the old contradictory def:fwd-bwd as the engine of irreversibility. It is a property of Delta being a union."
+}

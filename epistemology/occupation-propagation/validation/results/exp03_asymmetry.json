@@ -1,0 +1,296 @@
+{
+  "id": "exp03_asymmetry",
+  "claim": "thm:asymmetry -- B(s->s') empty; no injection Det -> B",
+  "line": 705,
+  "status": "PASS_BUT_VACUOUS",
+  "verified_as_stated": true,
+  "vacuity": {
+    "B_empty_for_every_whole_including_|W|=2": true,
+    "hypothesis_W_infinite_is_unused": true,
+    "reason": "def:fwd-bwd requires alpha in Det AND alpha not in Det. This is P AND NOT P, so B is empty for ANY structure whatsoever. No feature of W or of occupation does any work."
+  },
+  "repair_needed": "Irreversibility requires a STATE-INDEXED availability predicate: avail(alpha, s) that is removed once alpha is determined. The paper's Alt(s) is a pure condition on subsets (ax:occupation) with no reference to history, so nothing in the stated axioms makes determination irreversible. See exp08.",
+  "n_cases": 70,
+  "rows": [
+    {
+      "|W|": 2,
+      "s": 0,
+      "s_prime": 1,
+      "|Det|": 0,
+      "|B|": 0
+    },
+    {
+      "|W|": 2,
+      "s": 1,
+      "s_prime": 0,
+      "|Det|": 0,
+      "|B|": 0
+    },
+    {
+      "|W|": 3,
+      "s": 0,
+      "s_prime": 1,
+      "|Det|": 1,
+      "|B|": 0
+    },
+    {
+      "|W|": 3,
+      "s": 0,
+      "s_prime": 2,
+      "|Det|": 1,
+      "|B|": 0
+    },
+    {
+      "|W|": 3,
+      "s": 1,
+      "s_prime": 0,
+      "|Det|": 1,
+      "|B|": 0
+    },
+    {
+      "|W|": 3,
+      "s": 1,
+      "s_prime": 2,
+      "|Det|": 1,
+      "|B|": 0
+    },
+    {
+      "|W|": 3,
+      "s": 2,
+      "s_prime": 0,
+      "|Det|": 1,
+      "|B|": 0
+    },
+    {
+      "|W|": 3,
+      "s": 2,
+      "s_prime": 1,
+      "|Det|": 1,
+      "|B|": 0
+    },
+    {
+      "|W|": 4,
+      "s": 0,
+      "s_prime": 1,
+      "|Det|": 3,
+      "|B|": 0
+    },
+    {
+      "|W|": 4,
+      "s": 0,
+      "s_prime": 2,
+      "|Det|": 3,
+      "|B|": 0
+    },
+    {
+      "|W|": 4,
+      "s": 0,
+      "s_prime": 3,
+      "|Det|": 3,
+      "|B|": 0
+    },
+    {
+      "|W|": 4,
+      "s": 1,
+      "s_prime": 0,
+      "|Det|": 3,
+      "|B|": 0
+    },
+    {
+      "|W|": 4,
+      "s": 1,
+      "s_prime": 2,
+      "|Det|": 3,
+      "|B|": 0
+    },
+    {
+      "|W|": 4,
+      "s": 1,
+      "s_prime": 3,
+      "|Det|": 3,
+      "|B|": 0
+    },
+    {
+      "|W|": 4,
+      "s": 2,
+      "s_prime": 0,
+      "|Det|": 3,
+      "|B|": 0
+    },
+    {
+      "|W|": 4,
+      "s": 2,
+      "s_prime": 1,
+      "|Det|": 3,
+      "|B|": 0
+    },
+    {
+      "|W|": 4,
+      "s": 2,
+      "s_prime": 3,
+      "|Det|": 3,
+      "|B|": 0
+    },
+    {
+      "|W|": 4,
+      "s": 3,
+      "s_prime": 0,
+      "|Det|": 3,
+      "|B|": 0
+    },
+    {
+      "|W|": 4,
+      "s": 3,
+      "s_prime": 1,
+      "|Det|": 3,
+      "|B|": 0
+    },
+    {
+      "|W|": 4,
+      "s": 3,
+      "s_prime": 2,
+      "|Det|": 3,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 0,
+      "s_prime": 1,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 0,
+      "s_prime": 2,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 0,
+      "s_prime": 3,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 0,
+      "s_prime": 4,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 1,
+      "s_prime": 0,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 1,
+      "s_prime": 2,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 1,
+      "s_prime": 3,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 1,
+      "s_prime": 4,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 2,
+      "s_prime": 0,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 2,
+      "s_prime": 1,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 2,
+      "s_prime": 3,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 2,
+      "s_prime": 4,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 3,
+      "s_prime": 0,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 3,
+      "s_prime": 1,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 3,
+      "s_prime": 2,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 3,
+      "s_prime": 4,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 4,
+      "s_prime": 0,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 4,
+      "s_prime": 1,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 4,
+      "s_prime": 2,
+      "|Det|": 7,
+      "|B|": 0
+    },
+    {
+      "|W|": 5,
+      "s": 4,
+      "s_prime": 3,
+      "|Det|": 7,
+      "|B|": 0
+    }
+  ]
+}
