@@ -1,0 +1,127 @@
+{
+  "paper": "propagation-of-common-closure.tex",
+  "n_experiments": 20,
+  "status_counts": {
+    "PASS": 20
+  },
+  "falsifiers": {
+    "e01_floor": "zero-weight edge breaks the floor bound",
+    "e10_closure_stronger": "coincident regions restore closure",
+    "e11_provenance_blind": "perturbing resolutions does change closure",
+    "e15_hydrofoil": "removing the uninvoked catalyst restores commitment"
+  },
+  "central_results": {
+    "thm:blind": "e11 -- closure invariant under provenance relabelling",
+    "thm:truth-blind": "e13 -- closure invariant under falsity substitution",
+    "cor:pilot": "e12 -- disjoint provenance, identical commitment",
+    "cor:hydrofoil": "e15 -- confidence without closure, no commitment"
+  },
+  "open": [
+    "ax:sampling is assumed, not derived (see e20 caveat)",
+    "product-metric hypothesis in thm:fisher is assumed",
+    "trichotomy requires the size hypothesis (e06) and trivial Aut(G)",
+    "availability is not determined by the graph (rem:availability)"
+  ],
+  "experiments": [
+    {
+      "id": "e01_floor",
+      "claim": "thm:floor -- Res(G) >= beta > 0 for connected contact graphs",
+      "status": "PASS"
+    },
+    {
+      "id": "e02_regional",
+      "claim": "thm:regional -- min cut need not be attained at a singleton",
+      "status": "PASS"
+    },
+    {
+      "id": "e03_ranges",
+      "claim": "lem:ranges -- ranges of the branching data",
+      "status": "PASS"
+    },
+    {
+      "id": "e04_coords",
+      "claim": "prop:resolved -- coordinates are resolved fractions in [0,1]",
+      "status": "PASS"
+    },
+    {
+      "id": "e05_floor_metric",
+      "claim": "thm:floor-metric -- coordinates in [eps,1-eps]^3, eps=1/(2D), D>=3",
+      "status": "PASS"
+    },
+    {
+      "id": "e06_trichotomy_boundary",
+      "claim": "thm:trichotomy Step 2 requires the size hypothesis (rem:size-hypothesis)",
+      "status": "PASS"
+    },
+    {
+      "id": "e07_level_contact",
+      "claim": "prop:level-contact -- the level graph is a contact graph with the same beta",
+      "status": "PASS"
+    },
+    {
+      "id": "e08_no_priv",
+      "claim": "thm:no-priv -- same construction at every level, no aggregation operator",
+      "status": "PASS"
+    },
+    {
+      "id": "e09_suff_not_inherited",
+      "claim": "prop:suff-not-inherited -- sufficiency transfers in neither direction",
+      "status": "PASS"
+    },
+    {
+      "id": "e10_closure_stronger",
+      "claim": "thm:closure-stronger -- closure is strictly stronger than a threshold",
+      "status": "PASS"
+    },
+    {
+      "id": "e11_provenance_blind",
+      "claim": "thm:blind -- closure invariant under provenance relabelling",
+      "status": "PASS"
+    },
+    {
+      "id": "e12_pilot",
+      "claim": "cor:pilot -- agents with disjoint provenance commit identically",
+      "status": "PASS"
+    },
+    {
+      "id": "e13_truth_blind",
+      "claim": "thm:truth-blind -- closure invariant under substitution of false catalysts",
+      "status": "PASS"
+    },
+    {
+      "id": "e14_heterogeneity",
+      "claim": "cor:no-variety -- identical resolutions leave the reach unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "e15_hydrofoil",
+      "claim": "cor:hydrofoil -- maximal confidence, no closure, no commitment",
+      "status": "PASS"
+    },
+    {
+      "id": "e16_monotonicity",
+      "claim": "prop:closure-monotone (invoked) and rem:not-monotone-avail (available)",
+      "status": "PASS"
+    },
+    {
+      "id": "e17_three_routes",
+      "claim": "prop:three-routes -- commitment fails in exactly three ways",
+      "status": "PASS"
+    },
+    {
+      "id": "e18_decidable",
+      "claim": "prop:closure-decidable -- closure decidable given availability",
+      "status": "PASS"
+    },
+    {
+      "id": "e19_consistency",
+      "claim": "prop:consistency -- both axioms hold simultaneously; |V| and D independent",
+      "status": "PASS"
+    },
+    {
+      "id": "e20_symbolic",
+      "claim": "thm:fisher -- Fisher information of the two-point family is 1/(S(1-S))",
+      "status": "PASS"
+    }
+  ]
+}

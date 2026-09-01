@@ -1,0 +1,7 @@
+{
+  "id": "e04_coords",
+  "claim": "prop:resolved -- coordinates are resolved fractions in [0,1]",
+  "status": "PASS",
+  "n_configurations": 2255,
+  "violations": []
+}

@@ -1,0 +1,12 @@
+{
+  "id": "e11_provenance_blind",
+  "claim": "thm:blind -- closure invariant under provenance relabelling",
+  "status": "PASS",
+  "n_trials": 300,
+  "n_violations": 0,
+  "falsifier": {
+    "description": "Perturbing the RESOLUTION (rather than the label) does change closure -- so the invariance is about provenance specifically, not about insensitivity of the definition to everything.",
+    "cases_where_closure_changed": 63,
+    "confirms_nonvacuity": true
+  }
+}

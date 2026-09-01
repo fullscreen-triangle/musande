@@ -1,0 +1,39 @@
+{
+  "id": "e10_closure_stronger",
+  "claim": "thm:closure-stronger -- closure is strictly stronger than a threshold",
+  "status": "PASS",
+  "threshold_met": true,
+  "closed": false,
+  "gap_exists": true,
+  "threshold_sweep": [
+    {
+      "theta": 0.5,
+      "threshold_met": true,
+      "closed": false
+    },
+    {
+      "theta": 0.7,
+      "threshold_met": true,
+      "closed": false
+    },
+    {
+      "theta": 0.9,
+      "threshold_met": true,
+      "closed": false
+    },
+    {
+      "theta": 0.99,
+      "threshold_met": true,
+      "closed": false
+    },
+    {
+      "theta": 1.0,
+      "threshold_met": true,
+      "closed": false
+    }
+  ],
+  "falsifier": {
+    "description": "If the uninvoked catalyst resolves to the SAME region, closure holds -- so the failure is caused by the distinct region, not by the definition.",
+    "closed_when_regions_coincide": true
+  }
+}

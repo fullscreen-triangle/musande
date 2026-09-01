@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-Entropy — from one floor to three coordinates</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+
+<div id="progress"><div id="progress-bar"></div></div>
+
+<nav id="chrome">
+  <button id="prev" title="Previous (←)">‹</button>
+  <span id="counter">1 / 12</span>
+  <button id="next" title="Next (→)">›</button>
+  <button id="toc-btn" title="Contents (m)">☰</button>
+</nav>
+
+<div id="toc" class="hidden">
+  <h3>Contents</h3>
+  <ol id="toc-list"></ol>
+  <p class="toc-hint">← → to move · <b>space</b> to advance a step · <b>m</b> for this menu</p>
+</div>
+
+<main id="deck"></main>
+
+<!-- ================================================================= -->
+<!-- SLIDE 1 — Title                                                    -->
+<!-- ================================================================= -->
+<template data-title="What S-entropy is">
+<section class="slide title-slide">
+  <h1>S-Entropy</h1>
+  <p class="subtitle">Three coordinates, forced by one fact about telling things apart</p>
+
+  <div class="lede">
+    <p>This talk builds the whole framework from a single observation, in order.
+    Nothing is assumed that is not constructed on a previous slide.</p>
+    <p>The claim at the end is that a society coordinates on outcomes
+    <em>without agreeing on facts</em> — and that this is a theorem, not a
+    metaphor.</p>
+  </div>
+
+  <div class="roadmap" id="roadmap"></div>
+
+  <p class="footnote">Use <b>←</b> <b>→</b> to move between slides, <b>space</b>
+  to advance within a slide. Every chart is live; hover and drag.</p>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- SLIDE 2 — The question                                             -->
+<!-- ================================================================= -->
+<template data-title="The question">
+<section class="slide">
+  <h2>Start with something ordinary</h2>
+
+  <div class="two-col">
+    <div>
+      <div class="story" data-step="0">
+        <h3>A passenger boards a plane</h3>
+        <p>She has never met the pilot, has not seen the maintenance logs, and
+        could not read them if she had. She sits down.</p>
+      </div>
+      <div class="story dim" data-step="1">
+        <h3>So does the flight instructor</h3>
+        <p>The one who certified that pilot. He has personally verified
+        everything she has not.</p>
+      </div>
+      <div class="story dim" data-step="2">
+        <h3>They do exactly the same thing</h3>
+        <p>Their epistemic positions could hardly differ more. Their action does
+        not differ at all.</p>
+      </div>
+      <div class="punch dim" data-step="3">
+        <p>Whatever governs <em>boarding</em> cannot be reading what either of
+        them knows.</p>
+      </div>
+    </div>
+    <div>
+      <div id="c-pilot" class="chart"></div>
+      <p class="cap">Two agents, disjoint evidence, identical commitment. The
+      bars are what each has verified; the outcome is the same.</p>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- SLIDE 3 — The floor                                                -->
+<!-- ================================================================= -->
+<template data-title="The floor">
+<section class="slide">
+  <h2>One fact: telling things apart is never free</h2>
+
+  <div class="two-col">
+    <div>
+      <p>Model anything you like as a <b>graph</b>: positions, and weighted
+      contacts between them. The weight is what it <em>costs</em> to tell two
+      positions apart.</p>
+
+      <p class="hl" data-step="0">To separate a part <span class="m">A</span>
+      from the rest, you must cut every edge crossing the boundary.</p>
+
+      <p data-step="1">Drag the slider to try to make a separation cheap.
+      You cannot get below the smallest edge weight — because a connected graph
+      always has at least one crossing edge.</p>
+
+      <div class="boxed" data-step="2">
+        <b>Floor theorem.</b> Every separation costs at least
+        <span class="m">β &gt; 0</span>.
+        <div class="sub">No distinction is free. There is no sequence of
+        ever-cheaper distinctions tending to nothing.</div>
+      </div>
+
+      <p class="aside" data-step="3">This is the <em>only</em> input. Everything
+      after this slide is derived.</p>
+    </div>
+    <div>
+      <div id="c-floor" class="chart"></div>
+      <div class="controls">
+        <label>Try to separate: <input type="range" id="floor-slider" min="0" max="100" value="50"></label>
+        <div id="floor-readout" class="readout"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- SLIDE 4 — Regional, not pointlike                                  -->
+<!-- ================================================================= -->
+<template data-title="Distinctions have extent">
+<section class="slide">
+  <h2>A distinction is never at a point</h2>
+
+  <div class="two-col">
+    <div>
+      <p>The cheapest way to cut this graph is <b>not</b> to isolate any single
+      position. It is to split it into two regions.</p>
+
+      <p data-step="0">Click any single node: watch what it costs to cut it out
+      alone. Then click the <b>bridge</b>.</p>
+
+      <div class="boxed" data-step="1">
+        <b>Consequence.</b> Individuation is a property of a
+        <em>pair of regions</em> — what something is, and what it is not.
+        <div class="sub">There is no "the distinction at <span class="m">v</span>".
+        Ask instead what <span class="m">A</span> is being distinguished
+        <em>from</em>.</div>
+      </div>
+
+      <p class="aside" data-step="2">This is why every quantity below comes in
+      two-sided form: drawn <em>versus</em> not drawn.</p>
+    </div>
+    <div>
+      <div id="c-regional" class="chart"></div>
+      <p class="cap">Click nodes or the bridge edge. Cheapest cut wins.</p>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- SLIDE 5 — Why exactly three                                        -->
+<!-- ================================================================= -->
+<template data-title="Why exactly three">
+<section class="slide">
+  <h2>Nest the distinctions. Four things can be said — and only four</h2>
+
+  <div class="two-col">
+    <div>
+      <p>Draw distinctions inside distinctions. Ask: what can be said about the
+      result that does not depend on the <em>names</em> of the positions?</p>
+
+      <ul class="invariants">
+        <li data-step="0"><b class="k1">Depth</b> <span class="m">n</span> —
+          how many nested distinctions.</li>
+        <li data-step="1"><b class="k2">Articulation</b> <span class="m">ℓ</span> —
+          how many levels genuinely branch.</li>
+        <li data-step="2"><b class="k3">Orientation</b> <span class="m">m</span> —
+          the signed imbalance of that branching.</li>
+        <li data-step="3"><b class="k4">Parity</b> <span class="m">s</span> —
+          which side is taken as inside.</li>
+      </ul>
+
+      <div class="boxed" data-step="4">
+        The first three are <b>graded</b> — they order, so each becomes an axis.
+        <br>The fourth is <b>binary</b>: swapping inside for outside is an
+        involution with no order, so it is a <em>sign</em>, not an axis.
+        <div class="sub"><b>Three axes and a sign.</b> Not chosen — forced.</div>
+      </div>
+    </div>
+    <div>
+      <div id="c-nest" class="chart"></div>
+      <div class="controls">
+        <label>Depth <span class="m">n</span>
+          <input type="range" id="nest-n" min="1" max="5" value="3"></label>
+        <label>Articulation <span class="m">ℓ</span>
+          <input type="range" id="nest-l" min="0" max="4" value="1"></label>
+        <div id="nest-readout" class="readout"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- SLIDE 6 — The coordinates                                          -->
+<!-- ================================================================= -->
+<template data-title="The three coordinates">
+<section class="slide">
+  <h2>Normalise each against its own range</h2>
+
+  <div class="two-col">
+    <div>
+      <p>Each invariant is divided by how much of it was <em>available</em>.
+      What comes out is a fraction: how much of the possible resolution was
+      actually drawn.</p>
+
+      <div class="coord-defs">
+        <div class="cd" data-step="0"><span class="k1">S<sub>k</sub></span>
+          <span class="frac"><span>n − 1</span><span>D − 1</span></span>
+          <em>fraction of available depth descended</em></div>
+        <div class="cd" data-step="1"><span class="k2">S<sub>t</sub></span>
+          <span class="frac"><span>ℓ</span><span>n</span></span>
+          <em>fraction of levels articulated</em></div>
+        <div class="cd" data-step="2"><span class="k3">S<sub>e</sub></span>
+          <span class="frac"><span>m + k</span><span>2k</span></span>
+          <em>position of the orientation in its range</em></div>
+      </div>
+
+      <div class="boxed" data-step="3">
+        Every coordinate is <b>drawn ÷ available</b>.
+        <div class="sub">Because of the floor, a distinction is drawn or it is
+        not — there is no third case. So each coordinate splits a genuine
+        two-point alternative.</div>
+      </div>
+    </div>
+    <div>
+      <div id="c-cube" class="chart"></div>
+      <p class="cap">Every admissible configuration at capacity
+      <span class="m">D=9</span>, coloured by depth. Drag to rotate.</p>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- SLIDE 7 — Floor = metric                                           -->
+<!-- ================================================================= -->
+<template data-title="The floor returns">
+<section class="slide">
+  <h2>The floor and the geometry are the same fact</h2>
+
+  <div class="two-col">
+    <div>
+      <p>The natural metric on these coordinates blows up at 0 and 1 — where a
+      coordinate would mean <em>nothing drawn</em> or <em>everything drawn</em>.</p>
+
+      <p class="hl" data-step="0">The coordinates never get there.</p>
+
+      <p data-step="1">Reaching 0 would need a distinction that was not drawn —
+      but then there is nothing to measure. Reaching 1 would need every
+      available distinction drawn — but then no resolution remains.</p>
+
+      <div class="boxed" data-step="2">
+        The combinatorial fact (<em>distinctions are quantal</em>) and the
+        analytic fact (<em>the metric is finite</em>) are one fact in two
+        vocabularies.
+        <div class="sub">Coordinates stay in
+        <span class="m">[ε, 1−ε]</span> with <span class="m">ε = 1/2D</span>.</div>
+      </div>
+    </div>
+    <div>
+      <div id="c-metric" class="chart"></div>
+      <div class="controls">
+        <label>Capacity <span class="m">D</span>
+          <input type="range" id="metric-D" min="3" max="16" value="6"></label>
+        <div id="metric-readout" class="readout"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- SLIDE 8 — Recursion                                                -->
+<!-- ================================================================= -->
+<template data-title="No privileged level">
+<section class="slide">
+  <h2>The same construction at every scale</h2>
+
+  <div class="two-col">
+    <div>
+      <p>Group positions into regions. The regions, with the contacts between
+      them, form a graph again — with the same floor.</p>
+
+      <p class="hl" data-step="0">So the coordinate construction applies to it
+      unchanged.</p>
+
+      <p data-step="1">A subtask, an agent, and a society are the
+      <em>same kind of object</em> at different depths. Click to zoom out.</p>
+
+      <div class="boxed" data-step="2">
+        <b>No aggregator.</b> A society's coordinates are not computed
+        <em>from</em> its members' coordinates. They are read off its own graph
+        by the same formula.
+        <div class="sub">This matters: an aggregator would need someone to
+        evaluate it. Nobody computes society's value — and nobody needs to.</div>
+      </div>
+    </div>
+    <div>
+      <div id="c-recursion" class="chart"></div>
+      <div class="controls">
+        <button id="zoom-out">Zoom out one level</button>
+        <button id="zoom-reset">Reset</button>
+        <div id="recursion-readout" class="readout"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- SLIDE 9 — Closure                                                  -->
+<!-- ================================================================= -->
+<template data-title="Commitment is closure">
+<section class="slide">
+  <h2>When does an agent actually commit?</h2>
+
+  <div class="two-col">
+    <div>
+      <p>Not when confidence passes a threshold. When <b>nothing available
+      could change the answer</b>.</p>
+
+      <div class="boxed" data-step="0">
+        <b>Closure.</b> Every catalyst still available resolves into a region
+        already reached.
+      </div>
+
+      <p data-step="1">Toggle the catalysts. Two point at <span class="k1">A</span>,
+      one at <span class="k3">B</span>. Confidence in <span class="k1">A</span>
+      is maximal either way.</p>
+
+      <p class="hl" data-step="2">With the third one available and uninvoked,
+      the region is <b>not closed</b> — so there is no commitment, however
+      confident you are.</p>
+
+      <p data-step="3">This is strictly stronger than any threshold. No value of
+      θ rescues it.</p>
+    </div>
+    <div>
+      <div id="c-closure" class="chart"></div>
+      <div class="controls" id="closure-controls"></div>
+      <div id="closure-readout" class="readout"></div>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- SLIDE 10 — Blindness                                               -->
+<!-- ================================================================= -->
+<template data-title="Closure is blind">
+<section class="slide">
+  <h2>The condition cannot read where anything came from</h2>
+
+  <div class="two-col">
+    <div>
+      <p>Closure is stated in terms of <em>what resolves where</em>. Provenance
+      — verified, told, inferred, overheard — appears nowhere in it.</p>
+
+      <p data-step="0">Shuffle the provenance labels. Watch the closure
+      verdict.</p>
+
+      <div class="boxed" data-step="1">
+        <b>Provenance-blindness.</b> Relabel freely: reach and closure are
+        unchanged.
+        <div class="sub">The instructor and the passenger commit identically —
+        not by coincidence, but because the difference between them is a label
+        no operation reads.</div>
+      </div>
+
+      <p class="hl" data-step="2">Now flip <em>truth</em> instead. Same result.</p>
+
+      <div class="boxed danger" data-step="3">
+        <b>Truth-blindness.</b> Substituting false catalysts for true ones, with
+        resolutions unchanged, changes nothing.
+        <div class="sub">Correctness is not a term in the coordination law.</div>
+      </div>
+    </div>
+    <div>
+      <div id="c-blind" class="chart"></div>
+      <div class="controls">
+        <button id="shuffle-prov">Shuffle provenance</button>
+        <button id="flip-truth">Flip truth values</button>
+        <button id="blind-reset">Reset</button>
+      </div>
+      <div id="blind-readout" class="readout"></div>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- SLIDE 11 — Society                                                 -->
+<!-- ================================================================= -->
+<template data-title="Why societies work">
+<section class="slide">
+  <h2>Three ordinary things, now explained</h2>
+
+  <div class="three-col">
+    <div class="case" data-step="0">
+      <h3>The pilot</h3>
+      <p>Instructor and passenger perform the <em>same individuation</em> by
+      routes the condition cannot read.</p>
+      <p class="verdict good">Both commit.</p>
+      <div class="mini" id="m-pilot"></div>
+    </div>
+    <div class="case" data-step="1">
+      <h3>The baker</h3>
+      <p>Sufficiency is the whole criterion. And ten identical bakers resolve
+      exactly what one does — so "good bread" is not distinguished at all.</p>
+      <p class="verdict good">Stable anyway.</p>
+      <div class="mini" id="m-baker"></div>
+    </div>
+    <div class="case" data-step="2">
+      <h3>The hydrofoil</h3>
+      <p>Everyone agrees it would work. One available consideration reaches
+      somewhere else, so the region never closes.</p>
+      <p class="verdict bad">Never built.</p>
+      <div class="mini" id="m-hydro"></div>
+    </div>
+  </div>
+
+  <div class="boxed wide" data-step="3">
+    A failure of closure is <b>not an event</b>. Nobody decided against the
+    hydrofoil — which is exactly why nobody remembers deciding.
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- SLIDE 12 — What is and isn't claimed                               -->
+<!-- ================================================================= -->
+<template data-title="Limits">
+<section class="slide">
+  <h2>What this does <em>not</em> say</h2>
+
+  <div class="two-col">
+    <div>
+      <div class="boxed danger" data-step="0">
+        <b>Not:</b> that truth doesn't matter.
+        <div class="sub">A society committed to the wrong region finds out — by
+        being in a region that does not suit it. That happens <em>afterwards</em>,
+        through ordinary consequences, not through any failure of the mechanism
+        that put it there.</div>
+      </div>
+
+      <div class="boxed" data-step="1">
+        <b>Not:</b> that agents cannot revise.
+        <div class="sub">A new available catalyst can break closure. Truth
+        enters through <em>availability</em> — never through the closure
+        condition itself.</div>
+      </div>
+
+      <div class="boxed" data-step="2">
+        <b>Open:</b> the metric result assumes a sampling structure we isolate
+        as an explicit optional axiom, and do not derive.
+        <div class="sub">Everything before the metric is independent of it.</div>
+      </div>
+
+      <div class="boxed" data-step="3">
+        <b>Open:</b> what is <em>available</em> is not determined by the graph.
+        Closure is decidable given availability, and not from structure alone.
+        <div class="sub">This is the honest placement of the hard question —
+        "what else should I have considered?"</div>
+      </div>
+    </div>
+    <div>
+      <div id="c-validation" class="chart"></div>
+      <p class="cap">Each claim was tested by a suite written to
+      <em>falsify</em> it. Bars show the falsifier firing: remove the
+      structural feature, and the claim fails as it should.</p>
+    </div>
+  </div>
+</section>
+</template>
+
+<script src="deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "id": "e18_decidable",
+  "claim": "prop:closure-decidable -- closure decidable given availability",
+  "status": "PASS",
+  "timings": [
+    {
+      "n_catalysts": 4,
+      "seconds_per_decision": 4.914500750601291e-06
+    },
+    {
+      "n_catalysts": 8,
+      "seconds_per_decision": 7.675499655306339e-06
+    },
+    {
+      "n_catalysts": 16,
+      "seconds_per_decision": 1.5635000308975578e-05
+    },
+    {
+      "n_catalysts": 32,
+      "seconds_per_decision": 2.7730000438168647e-05
+    },
+    {
+      "n_catalysts": 64,
+      "seconds_per_decision": 5.2591999992728236e-05
+    },
+    {
+      "n_catalysts": 128,
+      "seconds_per_decision": 0.0004179435002151877
+    }
+  ],
+  "note": "Cost grows with |Gamma| as predicted; decision is exact, not approximate."
+}

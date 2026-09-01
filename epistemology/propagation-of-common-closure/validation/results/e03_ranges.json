@@ -1,0 +1,48 @@
+{
+  "id": "e03_ranges",
+  "claim": "lem:ranges -- ranges of the branching data",
+  "status": "PASS",
+  "violations": [],
+  "rows": [
+    {
+      "D": 2,
+      "n_admissible": 13
+    },
+    {
+      "D": 3,
+      "n_admissible": 29
+    },
+    {
+      "D": 4,
+      "n_admissible": 54
+    },
+    {
+      "D": 5,
+      "n_admissible": 90
+    },
+    {
+      "D": 6,
+      "n_admissible": 139
+    },
+    {
+      "D": 7,
+      "n_admissible": 203
+    },
+    {
+      "D": 8,
+      "n_admissible": 284
+    },
+    {
+      "D": 9,
+      "n_admissible": 384
+    },
+    {
+      "D": 10,
+      "n_admissible": 505
+    },
+    {
+      "D": 11,
+      "n_admissible": 649
+    }
+  ]
+}

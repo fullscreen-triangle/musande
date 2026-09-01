@@ -1,0 +1,12 @@
+{
+  "id": "e13_truth_blind",
+  "claim": "thm:truth-blind -- closure invariant under substitution of false catalysts",
+  "status": "PASS",
+  "n_trials": 400,
+  "n_violations": 0,
+  "commitment_on_wholly_false_catalysts": {
+    "trials": 200,
+    "closed_and_committed": 200,
+    "note": "A society all of whose catalysts are false still closes and still commits -- cor:false-coordination."
+  }
+}

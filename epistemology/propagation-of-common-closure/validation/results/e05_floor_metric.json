@@ -1,0 +1,100 @@
+{
+  "id": "e05_floor_metric",
+  "claim": "thm:floor-metric -- coordinates in [eps,1-eps]^3, eps=1/(2D), D>=3",
+  "status": "PASS",
+  "violations": [],
+  "D2_interior_empty": true,
+  "rows": [
+    {
+      "D": 3,
+      "n_interior": 1,
+      "epsilon": "1/6",
+      "min_dist_to_boundary": "1/2",
+      "holds": true
+    },
+    {
+      "D": 4,
+      "n_interior": 5,
+      "epsilon": "1/8",
+      "min_dist_to_boundary": "1/4",
+      "holds": true
+    },
+    {
+      "D": 5,
+      "n_interior": 14,
+      "epsilon": "1/10",
+      "min_dist_to_boundary": "1/6",
+      "holds": true
+    },
+    {
+      "D": 6,
+      "n_interior": 30,
+      "epsilon": "1/12",
+      "min_dist_to_boundary": "1/8",
+      "holds": true
+    },
+    {
+      "D": 7,
+      "n_interior": 55,
+      "epsilon": "1/14",
+      "min_dist_to_boundary": "1/10",
+      "holds": true
+    },
+    {
+      "D": 8,
+      "n_interior": 91,
+      "epsilon": "1/16",
+      "min_dist_to_boundary": "1/12",
+      "holds": true
+    },
+    {
+      "D": 9,
+      "n_interior": 140,
+      "epsilon": "1/18",
+      "min_dist_to_boundary": "1/14",
+      "holds": true
+    },
+    {
+      "D": 10,
+      "n_interior": 204,
+      "epsilon": "1/20",
+      "min_dist_to_boundary": "1/16",
+      "holds": true
+    },
+    {
+      "D": 11,
+      "n_interior": 285,
+      "epsilon": "1/22",
+      "min_dist_to_boundary": "1/18",
+      "holds": true
+    },
+    {
+      "D": 12,
+      "n_interior": 385,
+      "epsilon": "1/24",
+      "min_dist_to_boundary": "1/20",
+      "holds": true
+    },
+    {
+      "D": 13,
+      "n_interior": 506,
+      "epsilon": "1/26",
+      "min_dist_to_boundary": "1/22",
+      "holds": true
+    },
+    {
+      "D": 14,
+      "n_interior": 650,
+      "epsilon": "1/28",
+      "min_dist_to_boundary": "1/24",
+      "holds": true
+    },
+    {
+      "D": 15,
+      "n_interior": 819,
+      "epsilon": "1/30",
+      "min_dist_to_boundary": "1/26",
+      "holds": true
+    }
+  ]
+}

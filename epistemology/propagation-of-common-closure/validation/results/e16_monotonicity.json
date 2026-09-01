@@ -1,0 +1,9 @@
+{
+  "id": "e16_monotonicity",
+  "claim": "prop:closure-monotone (invoked) and rem:not-monotone-avail (available)",
+  "status": "PASS",
+  "trials": 400,
+  "monotone_in_invoked_violations": 0,
+  "closure_broken_by_new_availability": 120,
+  "note": "Closure is monotone in what has been invoked and NOT monotone in what is available; the second is the mechanism by which commitments lapse."
+}

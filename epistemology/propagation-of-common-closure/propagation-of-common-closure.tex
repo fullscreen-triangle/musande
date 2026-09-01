@@ -1,0 +1,1852 @@
+\documentclass[11pt,a4paper]{article}
+
+% =====================================================================
+%  THE PROPAGATION OF COMMON CLOSURE
+%  Why a society coordinates on outcomes without agreeing on facts
+% =====================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[round]{natbib}
+\usepackage{microtype}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+% ---------- theorem environments ----------
+\newtheoremstyle{tstyle}{\topsep}{\topsep}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{tstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{tstyle}
+\newtheorem{axiom}{Axiom}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{construction}[theorem]{Construction}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{notation}[theorem]{Notation}
+
+% ---------- operators ----------
+\DeclareMathOperator{\wt}{w}
+\DeclareMathOperator{\cut}{cut}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\dep}{dep}
+\DeclareMathOperator{\art}{art}
+\DeclareMathOperator{\ori}{ori}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Reach}{Reach}
+\DeclareMathOperator{\Cat}{Cat}
+\DeclareMathOperator{\Com}{Com}
+\DeclareMathOperator{\dist}{d}
+\DeclareMathOperator{\dom}{dom}
+
+% ---------- symbols ----------
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\Natural}{\mathbb{N}}
+\newcommand{\Gph}{\mathcal{G}}
+\newcommand{\V}{V}
+\newcommand{\E}{E}
+\newcommand{\Cell}{\mathsf{C}}
+\newcommand{\Ag}{\mathsf{A}}
+\newcommand{\Soc}{\mathsf{S}}
+\newcommand{\fl}{\beta}
+\newcommand{\Sk}{S_{k}}
+\newcommand{\Stt}{S_{t}}
+\newcommand{\Se}{S_{e}}
+\newcommand{\Svec}{\mathbf{S}}
+\newcommand{\Cube}{\mathbb{K}}
+\newcommand{\Pur}{\pi}
+
+\title{\textbf{The Propagation of Common Closure:\\[4pt]
+\large A Graph-Theoretic Account of Why a Society Coordinates\\
+on Outcomes Without Agreeing on Facts}}
+
+\author{Kundai Farai Sachikonye\\
+\small Technical University of Munich\\
+\small Chair of Proteomics and Bioanalytics\\
+\small \texttt{kundai.sachikonye@wzw.tum.de}}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Societies coordinate. Bread is baked, aircraft are flown, laws are obeyed ---
+by participants who do not share beliefs, do not verify one another's
+competence, and frequently hold views that are false. Classical accounts
+ground such coordination in common knowledge, which is unreachable for agents
+with mutually inaccessible representations, or in shared belief, which the
+observed disagreement contradicts. We give a different account, developed
+entirely within finite weighted graph theory and self-contained: every object
+below is a graph or a construction on one, and no result is imported from
+outside the standard literature cited.
+
+We prove, in order: (i) a \emph{floor theorem}, that separating a part of a
+finite weighted graph from its complement costs at least a fixed
+$\fl>0$, so that no distinction is free and none is realised at a vertex;
+(ii) a \emph{trichotomy}, that individuation in a graph of bounded refinement
+depth admits exactly three independent graded invariants and one binary
+invariant, whence a canonical coordinate triple $\Svec=(\Sk,\Stt,\Se)$ in a
+cube, which we call the \emph{S-entropy} coordinates and derive here rather
+than assume; (iii) a \emph{recursion theorem}, that the same coordinate
+construction applies to an agent and to a society of agents with no privileged
+level, so that a subtask, an agent, and a society are the same kind of object
+evaluated at different depths; (iv) a \emph{closure theorem}, that commitment
+to an outcome is the exhaustion of available catalysts rather than the crossing
+of a confidence threshold, and that closure is strictly stronger; and (v) the
+\emph{provenance-blindness theorem}, that the closure relation does not depend
+on how a catalyst was obtained, so an agent who verified a fact and an agent
+who was merely told it commit identically. From (v) we obtain the paper's
+thesis: a society coordinates on outcomes because commitment is a closure
+condition on a region, and closure cannot read the provenance --- or the truth
+--- of what closed it. Correctness of belief is not a term in the coordination
+law. We derive the consequences: coordination survives arbitrary false belief
+provided closure holds; heterogeneity, not headcount, lowers the collective
+floor; and an outcome whose region never closes is never committed to,
+regardless of how confidently it is believed. Twenty computational experiments,
+each written to falsify the claim as stated, verify every finite claim and are
+reported with their falsifiers.
+\end{abstract}
+
+\noindent\textbf{Keywords:} finite weighted graph, minimum cut, resolution
+floor, S-entropy coordinates, recursion without privileged level, closure,
+catalyst, provenance-blindness, coordination without common knowledge.
+
+\vspace{4pt}
+\tableofcontents
+\vspace{6pt}
+\hrule
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+% =====================================================================
+
+\subsection{The phenomenon}
+
+Consider three facts about any functioning society, each ordinary and each
+awkward for the standard theories.
+
+A passenger boards an aircraft. She has not evaluated the pilot; she has never
+seen the maintenance logs; she could not read them if she had. The flight
+instructor who certified that pilot boards the same aircraft. Both commit ---
+they sit down and are carried. Their epistemic positions could hardly differ
+more, and their action does not differ at all.
+
+A baker sells bread. He does not know who will eat it, and does not need to. He
+is not the best baker; in a town with one bakery, no one can say what the best
+would be. The bread is nonetheless bought, at a price willingly paid, and the
+arrangement persists indefinitely.
+
+A city does not build a hydrofoil transport system. Not because its citizens
+believe such a system impossible --- many would agree it is technically sound
+and financially plausible --- and not because the city is poor. It simply is
+not built, and no one experiences this as a decision.
+
+These are not puzzles about irrationality. Each is a case where coordination
+succeeds or fails in a way that the participants' beliefs do not predict. The
+passenger and the instructor believe very different things and act
+identically. The bread arrangement is stable without anyone holding a correct
+view of bread quality. The hydrofoil is believed feasible and is not built.
+
+\subsection{Why the standard accounts do not cover them}
+
+The classical account of coordination grounds it in \emph{common knowledge}
+\citep{lewis1969convention,schelling1960strategy,aumann1976agreeing}: not
+merely that all parties know a fact, but that all know that all know it, and so
+on without end. This is an idealisation of known severity
+\citep{fagin1995reasoning}, and it fails immediately on the passenger, who
+knows nothing about the pilot and cannot begin the hierarchy.
+
+A weaker account grounds coordination in \emph{shared belief}. But the
+passenger and the instructor do not share beliefs in any useful sense --- one
+has a certificate, the other a memory of an evaluation --- and the baker's
+customers hold no common view of what good bread is. Worse, shared belief
+predicts that correcting a false belief should change the coordination, and it
+frequently does not.
+
+A third account grounds coordination in \emph{aggregation}: some mechanism
+combines individual information into a collective decision
+\citep{hayek1945use}. This is closer, but it requires an aggregator, and in the
+cases above there is none. Nobody computes the city's view on hydrofoils.
+
+We propose that all three accounts look in the wrong place. They look at what
+agents believe. We will show that the coordination law contains no term in
+which belief-content, or its truth, could appear.
+
+\subsection{The thesis}
+
+Our thesis is that \emph{commitment is closure}, and that \emph{closure is
+blind}.
+
+Informally: an agent commits to an outcome when the region of possibilities
+it has individuated is \emph{closed} --- when every further consideration
+available to it resolves into a region it has already reached, so that no
+additional inquiry could change the outcome. This is a condition on a region
+of a graph, not on a proposition. And the condition is stated in terms of what
+resolves where, not in terms of where any of it came from. A consideration
+obtained by direct verification and a consideration obtained by testimony enter
+the closure relation in exactly the same way, because the relation quantifies
+over resolutions and nothing else.
+
+Two consequences follow, and they are the paper's substance.
+
+First, the passenger and the instructor commit identically because their
+regions close identically, though by disjoint routes. Their difference is
+entirely in the \emph{path}, and the closure relation does not read paths.
+
+Second --- and this is the sharper claim --- \emph{truth is not a term in the
+coordination law}. A false belief that closes a region produces the same
+commitment as a true one. Societies therefore do not require correct
+information to function; they require closure, which correctness neither
+implies nor is implied by.
+
+\subsection{What is proved, and in what order}
+
+We work entirely with finite weighted graphs. Every construction is explicit
+and every theorem is proved from the two axioms of \Cref{sec:axioms} together
+with standard mathematics \citep{bondy2008graph,diestel2017graph}.
+
+\begin{enumerate}[nosep,leftmargin=2em,label=(\arabic*)]
+\item \textbf{The floor} (\Cref{thm:floor}). In a finite weighted graph with
+positive edge weights, separating any nonempty proper part from its complement
+costs at least $\fl>0$. No distinction is free. Moreover the minimum cut is in
+general realised by a region and not by a single vertex
+(\Cref{thm:regional}): individuation has extent.
+
+\item \textbf{The coordinates} (\Cref{thm:trichotomy,thm:fisher}). Nested
+individuation in a graph of bounded refinement depth admits exactly three
+independent graded invariants and one binary invariant; normalising the three
+against their own ranges yields coordinates $\Svec\in\Cube=[0,1]^{3}$. Each is a
+ratio of drawn to available distinctions --- a \emph{resolved fraction} --- and
+under an explicitly isolated sampling hypothesis the unique
+Markov-invariant product metric on $\Cube$ is the Fisher form. We call
+$\Svec$ the \emph{S-entropy} coordinates and construct them here; nothing is
+assumed.
+
+\item \textbf{The recursion} (\Cref{thm:no-priv}). The same construction
+applies at every depth: a subtask, an agent, and a society are all
+\emph{sufficient regions} in the sense of \Cref{def:sufficient}, and the
+coordinate triple of one is computed exactly as the coordinate triple of
+another. There is no privileged level, and no aggregation operator is required
+to pass between them.
+
+\item \textbf{Closure} (\Cref{thm:closure-stronger}). Commitment is the
+exhaustion of available catalysts. We prove that closure is \emph{strictly
+stronger} than any fixed confidence threshold: there are graphs in which a
+threshold is met while a further catalyst still reaches a distinct class.
+
+\item \textbf{Provenance-blindness} (\Cref{thm:blind}). The closure relation is
+invariant under any relabelling of catalyst provenance. Two agents whose
+catalyst sets differ entirely, but whose closures coincide, commit identically.
+
+\item \textbf{Truth-blindness} (\Cref{thm:truth-blind}). A fortiori, closure is
+invariant under substitution of a false catalyst for a true one with the same
+resolution. Correctness is not a term in the coordination law.
+\end{enumerate}
+
+\Cref{sec:society} applies these to the three phenomena of
+\Cref{sec:intro}, and \Cref{sec:validation} reports the computational
+validation.
+
+\subsection{What is not claimed}
+
+We are explicit about the reach of the account, since a formalism of this
+generality is easily overstated.
+
+We do \emph{not} claim that truth is unimportant, or that false beliefs are as
+good as true ones. We claim something narrower and, we think, more
+interesting: that in the specific law governing whether coordination occurs,
+truth does not appear. False beliefs have consequences --- they close regions
+that ought not close, and fail to close regions that ought to --- but those
+consequences are downstream of coordination, not part of it.
+
+We do not claim that the S-entropy coordinates capture the content of what an
+agent believes. They measure the shape of an individuation: how deep, how
+articulated, how oriented. Two agents with identical coordinates may be
+individuating entirely different things (\Cref{rem:content-blind}).
+
+We do not claim a decision procedure for closure in general. Closure quantifies
+over available catalysts, and what is available is not determined by the graph
+(\Cref{rem:availability}). Given the available set, closure is decidable and we
+give the algorithm; determining the available set is outside the theory.
+
+% =====================================================================
+\part*{Part I --- The Floor}
+\addcontentsline{toc}{part}{Part I --- The Floor}
+% =====================================================================
+
+\section{Axioms and primitives}
+\label{sec:axioms}
+
+We fix the objects. The vocabulary is small and entirely graph-theoretic
+\citep{bondy2008graph,west2001introduction}.
+
+\begin{definition}[Contact graph]
+\label{def:contact}
+A \emph{contact graph} is a triple $\Gph=(\V,\E,\wt)$ in which $\V$ is a
+finite nonempty vertex set, $\E\subseteq\binom{\V}{2}$ an edge set, and
+$\wt:\E\to\Real_{>0}$ a positive weight function. We assume throughout that
+$\Gph$ is connected. Vertices are called \emph{positions}; an edge $uv$ records
+that $u$ and $v$ are \emph{in contact}, and $\wt(uv)$ is the cost of telling
+them apart.
+\end{definition}
+
+\begin{definition}[Cut and separation cost]
+\label{def:cut}
+For $\varnothing\neq A\subsetneq\V$ the \emph{cut} of $A$ is
+\[
+  \cut(A) \;=\; \bigl\{\, uv\in\E \;:\; u\in A,\ v\in\V\setminus A \,\bigr\},
+\]
+and its \emph{cost} is $\wt(\cut(A))=\sum_{e\in\cut(A)}\wt(e)$. The
+\emph{separation cost} of $\Gph$ is
+\[
+  \Res(\Gph) \;=\; \min_{\varnothing\neq A\subsetneq\V}\wt(\cut(A)).
+\]
+\end{definition}
+
+\begin{axiom}[Positive contact]
+\label{ax:positive}
+Every edge weight is bounded below by a constant: there is $\fl>0$ with
+$\wt(e)\geq\fl$ for every $e\in\E$.
+\end{axiom}
+
+\begin{axiom}[Bounded refinement]
+\label{ax:bounded}
+There is a finite $D\in\Natural$, the \emph{capacity}, such that every strictly
+decreasing chain of individuated subsets of $\V$ has length at most $D$.
+\end{axiom}
+
+\begin{remark}[The status of the axioms]
+\label{rem:axioms}
+\Cref{ax:positive} says that a contact costs something to sever; it is what
+distinguishes a contact graph from an arbitrary weighted graph in which weights
+may be arbitrarily small. \Cref{ax:bounded} says individuation cannot be
+refined without limit. Neither is a strong hypothesis and both are satisfied by
+any finite structure of interest; their function is to fix the setting, and the
+discriminating content of the theory lies in the theorems, not the axioms. We
+note that \Cref{ax:bounded} constrains the \emph{length of chains}, not the
+size of $\V$: the two are independent parameters, as \Cref{prop:consistency}
+verifies.
+\end{remark}
+
+\begin{proposition}[The axioms are consistent and non-vacuous]
+\label{prop:consistency}
+For every $n\geq2$ and every $D\geq1$ there is a contact graph on $n$ vertices
+satisfying \Cref{ax:positive,ax:bounded} with capacity exactly $D$, provided
+$D\leq n-1$.
+\end{proposition}
+
+\begin{proof}
+Take $\V=\{v_{1},\dots,v_{n}\}$ and let $\Gph$ be the path
+$v_{1}v_{2}\cdots v_{n}$ with all weights equal to $1$; then
+$\fl=1>0$ and \Cref{ax:positive} holds. Admit as individuated subsets exactly
+the prefixes $A_{j}=\{v_{1},\dots,v_{j}\}$ for $1\leq j\leq D$. A strictly
+decreasing chain among these has length at most $D$, so \Cref{ax:bounded}
+holds with capacity $D$, and the chain $A_{D}\supsetneq\cdots\supsetneq A_{1}$
+witnesses that the capacity is exactly $D$. Both axioms therefore hold
+simultaneously, and $n$ may be taken arbitrarily large independently of $D$.
+\end{proof}
+
+\section{The floor theorem}
+\label{sec:floor}
+
+\begin{theorem}[Floor]
+\label{thm:floor}
+Let $\Gph$ be a connected contact graph satisfying \Cref{ax:positive}. Then
+\[
+  \Res(\Gph) \;\geq\; \fl \;>\; 0 .
+\]
+That is, no nonempty proper part of $\Gph$ can be separated from its complement
+at zero cost, and the cost is bounded below by a constant that does not depend
+on the part.
+\end{theorem}
+
+\begin{proof}
+Let $\varnothing\neq A\subsetneq\V$. Since $\Gph$ is connected and both $A$ and
+$\V\setminus A$ are nonempty, there is at least one edge with one endpoint in
+each: otherwise $\Gph$ would decompose into two components, contradicting
+connectedness. Hence $\cut(A)\neq\varnothing$, and
+\[
+  \wt(\cut(A)) \;=\; \sum_{e\in\cut(A)}\wt(e)
+  \;\geq\; \fl\cdot\left|\cut(A)\right| \;\geq\; \fl,
+\]
+using \Cref{ax:positive} and $|\cut(A)|\geq1$. Taking the minimum over $A$,
+which is attained because $\V$ is finite and the set of admissible $A$ is
+nonempty, gives $\Res(\Gph)\geq\fl>0$.
+\end{proof}
+
+\begin{remark}[What the floor theorem does and does not say]
+\label{rem:floor-content}
+The proof is short and it is worth being exact about the content. What is
+established is not a numerical value --- $\fl$ is whatever the minimum edge
+weight happens to be --- but the \emph{absence of a limiting process}. There is
+no sequence of ever-cheaper separations tending to zero cost; separations are
+bounded away from free.
+
+This matters because the alternative would trivialise everything below. If a
+part could be individuated at arbitrarily small cost, then the difference
+between individuating and not individuating would be a matter of degree, and
+the closure conditions of \Cref{sec:closure} --- which are binary --- would
+have no content. \Cref{thm:floor} is the guarantee that individuation is
+quantal: a part is separated or it is not.
+\end{remark}
+
+\begin{theorem}[Individuation is regional]
+\label{thm:regional}
+There exist connected contact graphs in which the minimum in
+\Cref{def:cut} is \emph{not} attained at any singleton: for every $v\in\V$,
+$\wt(\cut(\{v\}))>\Res(\Gph)$. Consequently the separation cost is a property
+of a partition of $\Gph$ into regions and not, in general, of any single
+vertex.
+\end{theorem}
+
+\begin{proof}
+We exhibit such a graph. Let $K$ and $K'$ be disjoint copies of the complete
+graph on three vertices, all six internal edges of weight $10$, and join them
+by a single edge $e^{*}$ of weight $1$ between one vertex of each. The
+resulting $\Gph$ is connected with six vertices.
+
+The bipartition $A=V(K)$ has $\cut(A)=\{e^{*}\}$ and cost $1$. Any singleton
+$\{v\}$ has at least two incident internal edges of weight $10$, so
+$\wt(\cut(\{v\}))\geq20>1$. Hence $\Res(\Gph)=1$ is attained by the
+bipartition and by no singleton.
+\end{proof}
+
+\begin{corollary}[No individuation at a position]
+\label{cor:no-point}
+In the graph of \Cref{thm:regional} the cheapest individuation is carried by a
+three-vertex region. In general, therefore, one cannot speak of ``the
+individuation at $v$'': separation is a property of the pair
+$(A,\V\setminus A)$, and the interesting minima are attained at regions of
+positive size.
+\end{corollary}
+
+\begin{proof}
+Immediate from \Cref{thm:regional}: the minimising $A$ has $|A|=3$, and the
+value $\Res(\Gph)$ is not the cut cost of any singleton.
+\end{proof}
+
+\begin{remark}[Individuation by negation]
+\label{rem:negation}
+\Cref{cor:no-point} has a reading worth recording, because it recurs
+throughout the paper. What individuates $A$ is not any intrinsic feature of
+$A$ but the cut separating it from $\V\setminus A$ --- what $A$ is
+\emph{not}. A part with no complement is not individuated at all, which is why
+\Cref{def:cut} excludes $A=\varnothing$ and $A=\V$. Every later construction
+inherits this two-sidedness.
+\end{remark}
+
+% =====================================================================
+\part*{Part II --- The Coordinates}
+\addcontentsline{toc}{part}{Part II --- The Coordinates}
+% =====================================================================
+
+\section{Nested individuation and its invariants}
+\label{sec:trichotomy}
+
+We now determine what can be said about a nested individuation that does not
+depend on the names of the positions involved. The answer will be: exactly
+four things, of which three are graded and one is binary. This fixes the
+dimension of the coordinate space constructed in \Cref{sec:coords}.
+
+\begin{definition}[Nest]
+\label{def:nest}
+A \emph{nest} in $\Gph$ is a finite strictly decreasing chain of individuated
+subsets
+\[
+  \V \;\supsetneq\; A_{1} \;\supsetneq\; A_{2} \;\supsetneq\;\cdots\;
+  \supsetneq\; A_{n} \;\neq\;\varnothing,
+\]
+of \emph{depth} $n$. By \Cref{ax:bounded}, $n\leq D$. Writing
+$A_{0}=\V$, the \emph{remainder} at level $j$ is
+$R_{j}=A_{j}\setminus A_{j+1}$ for $0\leq j<n$, which is nonempty since each
+containment is strict. A \emph{polarised nest} is a nest together with a
+choice, for each $j$, of a partition $R_{j}=R_{j}^{+}\sqcup R_{j}^{-}$ into two
+(possibly empty) parts, and a choice of which side of $\iota(A_{n})$ is taken
+as interior.
+\end{definition}
+
+\begin{definition}[Branching data]
+\label{def:branching}
+For a polarised nest $\mathcal{A}$ define
+\begin{enumerate}[nosep,leftmargin=2.2em,label=\textup{(\roman*)}]
+\item the \emph{depth} $\dep(\mathcal{A})=n$;
+\item the \emph{articulation}
+$\art(\mathcal{A})=\#\{\,j : R_{j}^{+}\neq\varnothing\ \text{and}\
+R_{j}^{-}\neq\varnothing\,\}$, the number of levels genuinely divided by the
+polarisation;
+\item the \emph{orientation}
+$\ori(\mathcal{A})=\#\{j: R_{j}^{-}=\varnothing\neq R_{j}^{+}\}
+-\#\{j: R_{j}^{+}=\varnothing\neq R_{j}^{-}\}$, the signed excess of
+one-sidedly polarised levels;
+\item the \emph{parity} $s(\mathcal{A})\in\{+,-\}$, recording which side of the
+innermost separation is taken as interior.
+\end{enumerate}
+We abbreviate $(n,\ell,m,s)=(\dep,\art,\ori,s)(\mathcal{A})$.
+\end{definition}
+
+\begin{lemma}[Ranges]
+\label{lem:ranges}
+With the notation of \Cref{def:branching}: $1\leq n\leq D$; $0\leq\ell\leq n$;
+and $|m|\leq n-\ell$.
+\end{lemma}
+
+\begin{proof}
+The bound on $n$ is \Cref{ax:bounded}. There are exactly $n$ levels
+$j\in\{0,\dots,n-1\}$, and $\ell$ counts a subset of them, giving
+$0\leq\ell\leq n$. The two counts in $m$ range over levels not counted by
+$\ell$ --- a level is either two-sidedly polarised, one-sidedly polarised, or
+unpolarised --- of which there are at most $n-\ell$; the absolute value of a
+difference of two nonnegative counts is bounded by their sum, so
+$|m|\leq n-\ell$.
+\end{proof}
+
+\begin{definition}[Invariant]
+\label{def:invariant}
+Let $\mathcal{N}$ be the set of polarised nests of $\Gph$. An \emph{invariant}
+is a function $f:\mathcal{N}\to X$ constant on the orbits of the automorphism
+group of the underlying set of positions: $f(\sigma\mathcal{A})=f(\mathcal{A})$
+for every permutation $\sigma$ of $\V$ acting blockwise. The invariant is
+\emph{graded} if $X$ is a finite totally ordered set with $|X|\geq2$ whose
+order is induced by inclusion of nests, and \emph{binary} if $|X|=2$ with no
+such induced order.
+\end{definition}
+
+\begin{remark}[Why automorphism invariance]
+\label{rem:why-aut}
+The restriction to invariants is what makes the classification below a theorem
+rather than a stipulation. Individuation is by negation
+(\Cref{rem:negation}) and so refers to no feature of a position beyond its
+membership relations. A function distinguishing two nests that differ only by a
+renaming of positions would be reading structure the graph does not carry.
+\end{remark}
+
+\begin{theorem}[Trichotomy]
+\label{thm:trichotomy}
+Let $\Gph$ be a contact graph with capacity $D\geq2$ whose positions carry no
+structure beyond the graph, and suppose $|\V|$ is large enough that each block
+of a nest may be taken either of bounded size or of size comparable to $|\V|$.
+Then every invariant of $\mathcal{N}$ is a function of the quadruple
+$(n,\ell,m,s)$ of \Cref{def:branching}, of which $n,\ell,m$ are graded and $s$
+is binary.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: invariants depend only on shape.} Let $f$ be an invariant. Since
+the positions carry no structure beyond the graph, the automorphism group
+acting on nests is the full symmetric group on $\V$. Two polarised nests lie in
+one orbit precisely when a bijection of $\V$ carries the blocks and
+polarisation classes of one onto those of the other, which holds precisely when
+corresponding sets have equal cardinalities. Hence $f$ depends only on the
+tuple of cardinalities
+$\bigl(|A_{1}|,\dots,|A_{n}|,|R_{0}^{\pm}|,\dots,|R_{n-1}^{\pm}|,|\V|\bigr)$,
+which we call the \emph{shape}.
+
+\emph{Step 2: the shape reduces to the quadruple.} A nest has depth
+$n\leq D$, so only finitely many of these cardinalities are constrained.
+Under the size hypothesis, the invariant content of each block is whether it is
+empty and, if not, whether it is bounded or comparable to $|\V|$; the residual
+datum at each level is therefore the pair of emptiness flags
+$\bigl([R_{j}^{+}\neq\varnothing],[R_{j}^{-}\neq\varnothing]\bigr)$. Counting
+levels by flag pattern gives exactly $\ell$ (both flags set) and $m$ (the
+signed excess of one-sided levels), by \Cref{def:branching}, together with $n$
+and the parity $s$.
+
+\emph{Step 3: the first three are graded.} Each of $n,\ell,m$ takes values in a
+finite totally ordered set of at least two values whenever its range is
+nondegenerate, with order induced by inclusion: extending a nest increases $n$;
+polarising a further level increases $\ell$; converting a negatively polarised
+level to a positively polarised one increases $m$. The ranges are those of
+\Cref{lem:ranges}.
+
+\emph{Step 4: the fourth is binary and not graded.} A separation is an
+\emph{ordered} pair $(A,\V\setminus A)$; interchanging its components is an
+involution, and for $\varnothing\neq A\subsetneq\V$ neither component contains
+the other, so no order is induced by inclusion. Hence $s$ takes exactly two
+values and is not graded.
+
+\emph{Step 5: completeness.} By Steps 1--2 an invariant depends only on
+$(n,\ell,m,s)$; by Steps 3--4 the classification into three graded and one
+binary is as stated.
+\end{proof}
+
+\begin{corollary}[Three axes and a sign]
+\label{cor:three-axes}
+A coordinate representation of nested individuation requires exactly three
+coordinate axes; the binary invariant enters as a sign attached to a point
+rather than as a fourth axis.
+\end{corollary}
+
+\begin{proof}
+By \Cref{thm:trichotomy} the graded invariants are $n,\ell,m$, three in number,
+each ranging over a finite totally ordered set and so admitting an
+order-preserving injection into an interval of $\Real$. The invariant $s$ takes
+two values with no induced order, so no order-preserving injection into
+$\Real$ is canonical; a two-element set is faithfully carried by a sign.
+\end{proof}
+
+\begin{remark}[Why three, and why not four]
+\label{rem:why-three}
+The count is not chosen. It is forced by Step 4: complementation is an
+involution without induced order, so the datum of which side is interior cannot
+become an axis without imposing an order the structure does not have. Had the
+fourth invariant been graded, the coordinate space would be four-dimensional
+and everything below would change. We note also that the answer is independent
+of any refinement scheme: a graph refined in binary, ternary, or arbitrary
+fashion has the same four invariants, because Step 1 depends only on the
+automorphism group.
+\end{remark}
+
+\begin{remark}[Necessity of the size hypothesis]
+\label{rem:size-hypothesis}
+Step 2 uses the hypothesis on block sizes and it cannot be dropped. For a small
+graph the shape is a sequence of $n+1$ cardinalities, and these are genuinely
+independent invariants: two nests of equal depth, articulation, orientation and
+parity may have different block sizes and hence lie in different orbits. The
+classification is then false. We therefore state the hypothesis explicitly
+rather than leaving it implicit, and \Cref{sec:validation} tests exactly this
+boundary (experiment E06).
+\end{remark}
+
+\section{The S-entropy coordinates}
+\label{sec:coords}
+
+We now normalise the three graded invariants. The essential point --- which
+licenses \Cref{thm:fisher} --- is that each normalised invariant is a
+\emph{resolved fraction}: the proportion of an available range that has
+actually been drawn.
+
+\begin{definition}[S-entropy coordinates]
+\label{def:coords}
+Let $\Gph$ have capacity $D\geq2$ and let $(n,\ell,m,s)$ be the branching data
+of a polarised nest, with ranges as in \Cref{lem:ranges}. On the
+\emph{nondegenerate domain}
+\[
+  \mathcal{D} \;=\; \bigl\{\,(n,\ell,m) \;:\; 2\leq n\leq D,\ \
+  0\leq\ell<n,\ \ |m|\leq n-\ell \,\bigr\}
+\]
+define
+\[
+  \Sk \;=\; \frac{n-1}{D-1},
+  \qquad
+  \Stt \;=\; \frac{\ell}{n},
+  \qquad
+  \Se \;=\; \frac{m+k}{2k}, \quad k:=n-\ell\geq1,
+\]
+and write $\Svec=(\Sk,\Stt,\Se)$. The \emph{S-entropy cube} is
+$\Cube=[0,1]^{3}$.
+\end{definition}
+
+\begin{proposition}[The coordinates are resolved fractions]
+\label{prop:resolved}
+On $\mathcal{D}$ each coordinate has the form
+\[
+  \frac{\text{number of distinctions drawn}}
+       {\text{number of distinctions available}}
+\]
+and consequently lies in $[0,1]$. Explicitly, $\Sk$ is the fraction of the
+available depth descended, $\Stt$ the fraction of levels articulated, and
+$\Se$ the position of the orientation within its range.
+\end{proposition}
+
+\begin{proof}
+For $\Sk$: by \Cref{lem:ranges} the depth ranges over $\{1,\dots,D\}$, so the
+descents made number $n-1$ out of an available $D-1$, whence
+$\Sk\in[0,1]$.
+
+For $\Stt$: there are $n$ levels of which $\ell$ are articulated and
+$0\leq\ell\leq n$, whence $\Stt\in[0,1]$.
+
+For $\Se$: with $k=n-\ell\geq1$ the orientation ranges over the $2k+1$ values
+$\{-k,\dots,+k\}$ by \Cref{lem:ranges}. The map $m\mapsto(m+k)/(2k)$ is
+increasing and carries $-k\mapsto0$, $+k\mapsto1$, so it expresses the position
+of $m$ within its range as a fraction and $\Se\in[0,1]$.
+\end{proof}
+
+\begin{proposition}[Degenerate configurations are excluded, not conventionalised]
+\label{prop:degenerate}
+The expression for $\Se$ is undefined when $\ell=n$, since then $k=0$ and the
+orientation range is a single point. Such configurations are excluded from
+$\mathcal{D}$ rather than assigned a conventional value.
+\end{proposition}
+
+\begin{proof}
+If $\ell=n$ then $k=n-\ell=0$, the orientation range $\{-0,\dots,+0\}$ is the
+single value $m=0$, and by \Cref{def:invariant} an invariant with $|X|=1$ is
+not graded; the denominator $2k$ vanishes. The configuration therefore carries
+no orientation datum, and $\mathcal{D}$ excludes it by requiring $\ell<n$.
+\end{proof}
+
+\begin{remark}[A defect avoided]
+\label{rem:defect}
+The natural alternative is to set $\Se=1/2$ when the orientation range
+degenerates, on the ground that an unoriented configuration is balanced. This
+is subtly wrong. The expression is $0/0$ there, and a convention assigning it
+$1/2$ would make the coordinate map total at the cost of asserting a
+determinate orientation where the orientation invariant does not exist. Since
+\Cref{thm:fisher} derives a metric from the resolved-fraction character of the
+coordinates, and a coordinate that is a fraction of no range is not a resolved
+fraction, the convention would place the metric at a point where its derivation
+does not hold. Exclusion is the honest course.
+\end{remark}
+
+\begin{lemma}[Each coordinate carries a two-point resolution model]
+\label{lem:two-point}
+Fix $i\in\{k,t,e\}$ and let $S_{i}$ be as in \Cref{def:coords}. Then the
+assignment $p_{i}(\textsf{drawn})=S_{i}$, $p_{i}(\textsf{undrawn})=1-S_{i}$
+defines a probability distribution on the two-point set
+$\{\textsf{drawn},\textsf{undrawn}\}$, and the two outcomes are exhaustive and
+mutually exclusive.
+\end{lemma}
+
+\begin{proof}
+Nonnegativity and normalisation are immediate from
+\Cref{prop:resolved}. Exhaustiveness and exclusivity follow from
+\Cref{thm:floor}: a distinction is drawn or not drawn, with no third case,
+since a separation costs at least $\fl>0$ and there is no partial separation.
+Hence the two-point set partitions the available distinctions at that level.
+\end{proof}
+
+\begin{remark}[What \Cref{lem:two-point} does and does not establish]
+\label{rem:two-point-limits}
+The limits of this lemma must be stated exactly, because the conclusion drawn
+from it is strong.
+
+\emph{Established}: the pair $(S_{i},1-S_{i})$ is a probability vector on a
+two-point set, and \Cref{thm:floor} guarantees the outcome set is the right
+one. This is more than the observation that any number in $[0,1]$ can be read
+as a probability, since it identifies the outcome set rather than merely
+noting the numerical range.
+
+\emph{Not established}: a number in $[0,1]$ together with an outcome set does
+not by itself constitute a \emph{statistical model} in the sense
+\Cref{thm:fisher} requires. That theorem characterises metrics invariant under
+congruent Markov morphisms between statistical manifolds, and such morphisms
+act on models equipped with a sampling structure. Nothing in
+\Cref{ax:positive,ax:bounded} supplies one. We therefore isolate the missing
+ingredient as an explicit optional axiom rather than allow it to pass inside a
+lemma.
+\end{remark}
+
+\begin{axiom}[Sampling structure; optional]
+\label{ax:sampling}
+For each level $i$ the available distinctions constitute a family of
+exchangeable trials with common parameter $S_{i}$, and refinement of a level
+acts on the associated statistical model by a congruent Markov morphism.
+\end{axiom}
+
+\begin{theorem}[The metric is the product Fisher form]
+\label{thm:fisher}
+Assume \Cref{ax:sampling}. Let $g$ be a Riemannian metric on the interior
+$\Cube^{\circ}$ satisfying: \textup{(i)} $g$ is a product,
+$g=\sum_{i}g_{i}(S_{i})\,dS_{i}^{2}$; \textup{(ii)} each one-dimensional factor
+is invariant under the congruent Markov morphisms of the family of
+\Cref{lem:two-point}; \textup{(iii)} $g_{i}$ is not identically zero. Then, up
+to a positive constant per coordinate,
+\[
+  ds^{2} \;=\; \sum_{i\in\{k,t,e\}}\frac{dS_{i}^{2}}{S_{i}\,(1-S_{i})}.
+\]
+\end{theorem}
+
+\begin{proof}
+By \Cref{lem:two-point} and \Cref{ax:sampling}, for each $i$ the coordinate
+$S_{i}$ parametrises the two-point statistical family. By hypothesis (i) the
+metric splits, so it suffices to determine each factor.
+
+Fix $i$. By hypothesis (ii), $g_{i}$ is a Riemannian metric on the
+one-dimensional manifold of two-point distributions invariant under congruent
+Markov embeddings. By the uniqueness theorem of {\v C}encov
+\citep{cencov2000statistical}, in the form extended by Campbell
+\citep{campbell1986extended}, the Fisher information metric is the unique such
+metric on the interior of a finite probability simplex, up to a positive
+factor. For the two-point simplex with parameter $S_{i}$,
+\[
+  I(S_{i})
+  \;=\; \mathbb{E}\!\left[\left(\frac{\partial}{\partial S_{i}}\log p_{i}
+        \right)^{\!2}\right]
+  \;=\; S_{i}\!\left(\frac{1}{S_{i}}\right)^{\!2}
+      + (1-S_{i})\!\left(\frac{-1}{1-S_{i}}\right)^{\!2}
+  \;=\; \frac{1}{S_{i}(1-S_{i})} .
+\]
+Hence $g_{i}=c_{i}/(S_{i}(1-S_{i}))$ with $c_{i}>0$ by hypothesis (iii) and
+positive definiteness. Absorbing $c_{i}$ and summing gives the stated form.
+\end{proof}
+
+\begin{theorem}[The floor keeps the coordinates off the boundary]
+\label{thm:floor-metric}
+Let $D\geq3$ and let
+$\mathcal{D}^{\circ}=\{(n,\ell,m)\in\mathcal{D}: 2\leq n\leq D-1,\
+1\leq\ell\leq n-1,\ |m|<n-\ell\}$. Then $\mathcal{D}^{\circ}\neq\varnothing$
+and, with $\varepsilon=1/(2D)$,
+\[
+  \Svec(\mathcal{D}^{\circ}) \;\subseteq\; [\varepsilon,1-\varepsilon]^{3}
+  \;\subseteq\;\Cube^{\circ}.
+\]
+Consequently the metric of \Cref{thm:fisher}, whose coefficients diverge as
+$S_{i}\to0^{+}$ or $S_{i}\to1^{-}$, is nondegenerate on the whole image.
+\end{theorem}
+
+\begin{proof}
+\emph{Nonemptiness}: for $D\geq3$ the triple $(n,\ell,m)=(2,1,0)$ satisfies
+$2\leq n\leq D-1$, $1\leq\ell\leq n-1=1$ and $|m|=0<n-\ell=1$.
+
+\emph{Bounds}: by \Cref{thm:floor} each drawn distinction contributes a whole
+unit, so numerators and denominators are integers. For
+$\Sk=(n-1)/(D-1)$ with $2\leq n\leq D-1$ the extreme values are $1/(D-1)$ and
+$1-1/(D-1)$. For $\Stt=\ell/n$ with $1\leq\ell\leq n-1$ they are $1/n\geq1/D$
+and $1-1/n\leq1-1/D$. For $\Se=(m+k)/(2k)$ with $|m|<k$ and $k\leq D$ they are
+$1/(2k)\geq1/(2D)$ and $1-1/(2k)\leq1-1/(2D)$. Taking
+$\varepsilon=1/(2D)$, the least of the three lower bounds, gives the claim; and
+$\varepsilon>0$ since $D$ is finite. Nondegeneracy follows from
+$S_{i}(1-S_{i})\geq\varepsilon(1-\varepsilon)>0$ there.
+\end{proof}
+
+\begin{remark}[The floor and the metric are one fact]
+\label{rem:unity}
+\Cref{thm:floor-metric} is worth stating plainly. The floor theorem is
+combinatorial: separations cost at least $\fl$, so distinctions are drawn or
+not. The nondegeneracy of the Fisher metric is analytic: the coefficient
+$1/(S(1-S))$ is finite away from the endpoints. These are the same fact in two
+vocabularies. A coordinate reaches the boundary exactly when no distinction is
+drawn, or when every available distinction is drawn --- and in the first case
+the individuation the coordinate measures does not exist, while in the second
+no further resolution is available.
+\end{remark}
+
+\begin{remark}[The coordinates are content-blind]
+\label{rem:content-blind}
+$\Svec$ measures the \emph{shape} of an individuation: how deep, how
+articulated, how oriented. It does not record \emph{what} is individuated. Two
+nests with identical coordinates may separate entirely different parts of
+entirely different graphs. This is a limitation and also the source of the
+paper's main results: because the coordinates do not carry content, no theorem
+stated in terms of them can depend on content --- and truth is a property of
+content. We return to this in \Cref{sec:blind}.
+\end{remark}
+
+% =====================================================================
+\part*{Part III --- The Recursion}
+\addcontentsline{toc}{part}{Part III --- The Recursion}
+% =====================================================================
+
+\section{Sufficient regions and the absence of a privileged level}
+\label{sec:recursion}
+
+The construction of \Cref{sec:coords} takes a nest in a graph and returns a
+point of the cube. Nothing in it refers to the size of the graph, to what the
+positions represent, or to any level of description. We now make that
+observation precise, because it is what allows a subtask, an agent, and a
+society to be the same kind of object.
+
+\begin{definition}[Sufficient region]
+\label{def:sufficient}
+Let $\Gph$ be a contact graph and $\tau>0$ a \emph{tolerance}. A region
+$\Cell\subseteq\V$ with $\varnothing\neq\Cell\subsetneq\V$ is
+\emph{$\tau$-sufficient} if
+\[
+  \Res(\Gph\!\restriction_{\Cell}) \;\leq\; \tau,
+\]
+where $\Gph\!\restriction_{\Cell}$ is the subgraph induced on $\Cell$. We write
+$\Sigma_{\tau}(\Gph)$ for the set of $\tau$-sufficient regions.
+\end{definition}
+
+\begin{remark}[Reading the definition]
+\label{rem:sufficient-reading}
+A region is sufficient when its own internal separations are cheap relative to
+$\tau$ --- when, from outside, it may be treated as one thing. The definition
+is deliberately coarse: it asks whether the region \emph{holds together} at
+tolerance $\tau$, not whether it is correct, optimal, or well chosen. This is
+the formal counterpart of the observation that a loaf is bread if it is
+sufficiently good, and that ``sufficiently'' is the whole of the criterion
+(\Cref{sec:society}).
+\end{remark}
+
+\begin{definition}[Level graph]
+\label{def:level}
+Let $\mathcal{P}=\{\Cell_{1},\dots,\Cell_{r}\}$ be a partition of $\V$ into
+$\tau$-sufficient regions. The \emph{level graph}
+$\Gph/\mathcal{P}=(\mathcal{P},\E',\wt')$ has the regions as positions, an edge
+$\Cell_{a}\Cell_{b}$ whenever some edge of $\Gph$ joins them, and weight
+\[
+  \wt'(\Cell_{a}\Cell_{b}) \;=\;
+  \sum_{\substack{uv\in\E \\ u\in\Cell_{a},\,v\in\Cell_{b}}}\wt(uv).
+\]
+\end{definition}
+
+\begin{proposition}[The level graph is a contact graph]
+\label{prop:level-contact}
+If $\Gph$ is a connected contact graph satisfying \Cref{ax:positive} with
+constant $\fl$, and $\mathcal{P}$ is a partition of $\V$, then
+$\Gph/\mathcal{P}$ is a connected contact graph satisfying
+\Cref{ax:positive} with the same constant $\fl$.
+\end{proposition}
+
+\begin{proof}
+\emph{Finiteness and nonemptiness} are inherited since $\mathcal{P}$ is a
+finite nonempty partition of a finite nonempty set.
+
+\emph{Positivity}: every edge of $\Gph/\mathcal{P}$ arises from at least one
+edge of $\Gph$, and $\wt'$ is a sum of terms each $\geq\fl$ by
+\Cref{ax:positive}; hence $\wt'\geq\fl>0$.
+
+\emph{Connectedness}: let $\Cell_{a},\Cell_{b}\in\mathcal{P}$ and pick
+$u\in\Cell_{a}$, $v\in\Cell_{b}$. Since $\Gph$ is connected there is a
+$u$--$v$ path; its image under the quotient map is a walk from $\Cell_{a}$ to
+$\Cell_{b}$ in $\Gph/\mathcal{P}$, so the quotient is connected.
+\end{proof}
+
+\begin{theorem}[No privileged level]
+\label{thm:no-priv}
+Let $\Gph$ be a contact graph and $\mathcal{P}$ a partition into
+$\tau$-sufficient regions. Then:
+\begin{enumerate}[nosep,leftmargin=2.2em,label=\textup{(\roman*)}]
+\item $\Gph/\mathcal{P}$ satisfies \Cref{ax:positive,ax:bounded}, hence
+\Cref{thm:floor,thm:trichotomy,thm:fisher} apply to it verbatim;
+\item the S-entropy coordinates of a nest in $\Gph/\mathcal{P}$ are computed by
+\Cref{def:coords} with no modification and no aggregation operator;
+\item consequently the coordinate assignment is defined at every level of
+description, and no level is distinguished by the construction.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) \Cref{ax:positive} holds by \Cref{prop:level-contact}.
+\Cref{ax:bounded} holds because a strictly decreasing chain of subsets of
+$\mathcal{P}$ lifts to a strictly decreasing chain of subsets of $\V$ (take
+unions of the constituent regions), and lifted chains have length at most $D$;
+hence chains in the quotient have length at most $D$ as well.
+
+(ii) \Cref{def:coords} is stated for an arbitrary contact graph with a
+capacity: it refers only to the branching data of a nest and to the capacity
+$D$. Both are defined for $\Gph/\mathcal{P}$ by (i). No step of the definition
+refers to $|\V|$, to the identity of positions, or to any other level.
+
+(iii) Immediate from (i) and (ii): the same construction applies to $\Gph$, to
+$\Gph/\mathcal{P}$, to $(\Gph/\mathcal{P})/\mathcal{P}'$, and so on. Since each
+quotient is again a contact graph satisfying both axioms, the process does not
+terminate at a distinguished stage.
+\end{proof}
+
+\begin{corollary}[A subtask, an agent, and a society are one kind of object]
+\label{cor:one-kind}
+Let $\Gph$ model a body of work, let $\mathcal{P}$ partition it into the
+regions handled by individual agents, and let $\mathcal{P}'$ partition the
+resulting level graph into groups. Then the coordinate triple of a subtask
+region, of an agent, and of a group is computed by the same formula, and each
+is $\tau$-sufficient in its own graph exactly when it holds together at
+tolerance $\tau$.
+\end{corollary}
+
+\begin{proof}
+Apply \Cref{thm:no-priv} twice, once to $\mathcal{P}$ and once to
+$\mathcal{P}'$.
+\end{proof}
+
+\begin{remark}[No aggregator is required, and this is the point]
+\label{rem:no-aggregator}
+It is tempting to expect that passing from agents to a society requires an
+\emph{aggregation operator}: some function combining the agents' coordinates
+into the society's. \Cref{thm:no-priv} shows no such operator is needed, and
+the reason is structural rather than technical. The society's coordinates are
+not computed \emph{from} the agents' coordinates at all; they are computed from
+the society's own nest in the level graph, by the same formula that computes an
+agent's coordinates from its nest in the base graph.
+
+This matters for what follows. An aggregation operator would have to be
+evaluated by something --- some observer holding all the agents' values at once.
+No such observer exists in the situations of \Cref{sec:intro}, and
+\Cref{thm:no-priv} shows none is needed. The society's coordinates are a fact
+about the level graph, available to anyone who reads it and belonging to no one.
+\end{remark}
+
+\begin{proposition}[Sufficiency is not inherited in either direction]
+\label{prop:suff-not-inherited}
+There are contact graphs and partitions in which every region is
+$\tau$-sufficient while the level graph contains a region that is not, and
+conversely.
+\end{proposition}
+
+\begin{proof}
+\emph{Regions sufficient, level not}: take three disjoint triangles with
+internal weights $1$ (so each has $\Res=2$ and is $\tau$-sufficient for
+$\tau=2$), joined pairwise by single edges of weight $100$. In the level graph
+the three regions form a triangle with all weights $100$, whose own minimum cut
+is $200>\tau$.
+
+\emph{Level sufficient, region not}: take two regions joined by an edge of
+weight $1$, each region internally a path of two vertices with edge weight
+$100$. Each region has $\Res=100$, not $\tau$-sufficient for $\tau=2$; the
+level graph is a single edge of weight $1$ with $\Res=1\leq\tau$.
+\end{proof}
+
+\begin{remark}[Why \Cref{prop:suff-not-inherited} matters]
+\label{rem:not-inherited}
+The proposition prevents a natural error. \Cref{thm:no-priv} says the
+\emph{construction} applies at every level; it does not say that properties
+transfer between levels. A society of individually coherent agents may fail to
+cohere, and a coherent society may contain incoherent members. Both directions
+occur, and the theory predicts neither from the other. In particular, one
+cannot infer from ``every citizen is functioning'' that the society is, nor the
+reverse --- which is the formal form of a familiar observation.
+\end{remark}
+
+% =====================================================================
+\part*{Part IV --- Closure}
+\addcontentsline{toc}{part}{Part IV --- Closure}
+% =====================================================================
+
+\section{Catalysts, reach, and closure}
+\label{sec:closure}
+
+We now define commitment. The definition will be a condition on a region of a
+graph, and it will make no reference to the truth or provenance of anything.
+
+\begin{definition}[Catalyst]
+\label{def:catalyst}
+Let $\Gph$ be a contact graph and $\tau>0$ a tolerance. A \emph{catalyst} is a
+pair $\gamma=(\mathrm{src},\rho_{\gamma})$ in which $\mathrm{src}$ is an
+arbitrary label, the \emph{provenance}, and
+$\rho_{\gamma}:\V\to\Sigma_{\tau}(\Gph)$ is a partial map, the
+\emph{resolution}, assigning to a position the sufficient region that invoking
+$\gamma$ from that position reaches. We write $\dom\gamma$ for the domain of
+$\rho_{\gamma}$.
+\end{definition}
+
+\begin{remark}[Provenance is a label and nothing else]
+\label{rem:provenance-label}
+The provenance component of a catalyst records where the resolution came from
+--- direct verification, testimony, inference, rumour. It is deliberately
+\emph{an arbitrary label carrying no structure}: no operation of the theory
+reads it, and it enters no formula below. We include it explicitly rather than
+omit it because the paper's central theorem
+(\Cref{thm:blind}) is precisely that it can be permuted freely, and one cannot
+permute what is not there.
+\end{remark}
+
+\begin{definition}[Reach and closure]
+\label{def:closure}
+Let $v_{0}\in\V$ be a \emph{seed} and $\Gamma$ a finite set of catalysts. The
+\emph{reach} of $v_{0}$ under $\Gamma$ is
+\[
+  \Reach(v_{0},\Gamma) \;=\;
+  \bigl\{\,\rho_{\gamma}(v_{0}) \;:\; \gamma\in\Gamma,\ v_{0}\in\dom\gamma \,\bigr\}
+  \;\subseteq\;\Sigma_{\tau}(\Gph),
+\]
+a set of sufficient regions. Given an \emph{available} set $\Gamma$ and an
+\emph{invoked} subset $\Gamma'\subseteq\Gamma$, the search is \emph{closed} at
+$\Gamma'$ if
+\[
+  \Reach(v_{0},\Gamma) \;=\; \Reach(v_{0},\Gamma'),
+\]
+that is, if every available but uninvoked catalyst resolves into a region
+already reached. We write $\Cl(v_{0},\Gamma',\Gamma)$ for this condition.
+\end{definition}
+
+\begin{definition}[Commitment]
+\label{def:commitment}
+An agent \emph{commits} to the region $\Cell$ from seed $v_{0}$ when
+$\Cl(v_{0},\Gamma',\Gamma)$ holds and $\Cell\in\Reach(v_{0},\Gamma')$.
+\end{definition}
+
+\begin{remark}[Why closure rather than confidence]
+\label{rem:why-closure}
+The natural alternative is a \emph{confidence threshold}: commit when the
+weight of evidence exceeds some $\theta$. \Cref{thm:closure-stronger} shows
+this is strictly weaker, and the gap is not pathological --- it is the ordinary
+situation in which an early and emphatic source satisfies a threshold while an
+uninvoked source would have reached somewhere else entirely. Closure asks a
+different question: not \emph{how strongly do I believe this} but \emph{could
+anything available to me change the answer}.
+\end{remark}
+
+\begin{theorem}[Closure is strictly stronger than a confidence threshold]
+\label{thm:closure-stronger}
+There exist contact graphs, seeds, catalyst sets, and thresholds
+$\theta\in(0,1]$ such that the invoked catalysts carry confidence at least
+$\theta$ while the search is not closed: some uninvoked available catalyst
+resolves into a region not in $\Reach(v_{0},\Gamma')$.
+\end{theorem}
+
+\begin{proof}
+Let $\Gph$ consist of two disjoint triangles $A$ and $B$ with all internal
+weights $1$, joined by a single edge of weight $1$; the graph is connected and
+satisfies \Cref{ax:positive} with $\fl=1$. Fix $\tau=2$, so that $A$ and $B$
+are each $\tau$-sufficient (each has $\Res=2$).
+
+Let $v_{0}\in A$ and let $\Gamma=\{\gamma_{A},\gamma_{B}\}$ with
+$\rho_{\gamma_{A}}(v_{0})=A$ and $\rho_{\gamma_{B}}(v_{0})=B$. Assign to each
+catalyst confidence $1$ --- the strongest possible --- so that any threshold
+$\theta\leq1$ is met by either alone.
+
+Take $\Gamma'=\{\gamma_{A}\}$. Then the confidence criterion is satisfied,
+since $\gamma_{A}$ carries confidence $1\geq\theta$. But
+$\Reach(v_{0},\Gamma')=\{A\}$ while $\Reach(v_{0},\Gamma)=\{A,B\}$, and
+$A\neq B$ as vertex sets. Hence $\Cl(v_{0},\Gamma',\Gamma)$ fails: the search
+is not closed although the threshold is met.
+\end{proof}
+
+\begin{corollary}[High confidence does not entail commitment]
+\label{cor:conf-not-commit}
+An agent may hold a belief with maximal confidence and not commit, if an
+available catalyst would reach a distinct region. Confidence is a property of
+what has been invoked; closure is a property of what remains available.
+\end{corollary}
+
+\begin{proof}
+Immediate from \Cref{thm:closure-stronger} with \Cref{def:commitment}.
+\end{proof}
+
+\begin{remark}[Availability is not determined by the graph]
+\label{rem:availability}
+\Cref{def:closure} quantifies over an \emph{available} set $\Gamma$, and we
+must be exact about its status. The graph does not determine $\Gamma$: which
+catalysts are available to an agent is a fact about the agent's situation, not
+about the structure it is individuating. Consequently closure is decidable
+\emph{given} $\Gamma$ (\Cref{prop:closure-decidable}) and not decidable from
+the graph alone.
+
+This is a genuine limitation and we do not disguise it. It is also the correct
+placement of the difficulty: the hard question in practice is always
+\emph{what else should I have considered}, and a theory that claimed to answer
+it from the structure alone would be claiming too much.
+\end{remark}
+
+\begin{proposition}[Closure is decidable given availability]
+\label{prop:closure-decidable}
+Given a finite contact graph $\Gph$, a seed $v_{0}$, a finite available set
+$\Gamma$, and an invoked subset $\Gamma'$, the condition
+$\Cl(v_{0},\Gamma',\Gamma)$ is decidable in time
+$O\bigl(|\Gamma|\cdot T_{\rho}+|\Gamma|^{2}\cdot|\V|\bigr)$, where $T_{\rho}$
+bounds the cost of evaluating one resolution.
+\end{proposition}
+
+\begin{proof}
+Evaluate $\rho_{\gamma}(v_{0})$ for each $\gamma\in\Gamma$ with
+$v_{0}\in\dom\gamma$; this costs $O(|\Gamma|\cdot T_{\rho})$ and yields at most
+$|\Gamma|$ regions. Form $\Reach(v_{0},\Gamma')$ and $\Reach(v_{0},\Gamma)$ as
+sets of regions, comparing regions for equality as subsets of $\V$ in time
+$O(|\V|)$ per comparison; at most $|\Gamma|^{2}$ comparisons are required.
+Return true iff the two sets are equal. Correctness is immediate from
+\Cref{def:closure}.
+\end{proof}
+
+\begin{proposition}[Closure is monotone in what has been invoked]
+\label{prop:closure-monotone}
+If $\Gamma'\subseteq\Gamma''\subseteq\Gamma$ and
+$\Cl(v_{0},\Gamma',\Gamma)$ holds, then $\Cl(v_{0},\Gamma'',\Gamma)$ holds.
+\end{proposition}
+
+\begin{proof}
+$\Gamma'\subseteq\Gamma''$ gives
+$\Reach(v_{0},\Gamma')\subseteq\Reach(v_{0},\Gamma'')$, and
+$\Gamma''\subseteq\Gamma$ gives
+$\Reach(v_{0},\Gamma'')\subseteq\Reach(v_{0},\Gamma)$. By hypothesis the outer
+two coincide, so all three do.
+\end{proof}
+
+\begin{remark}[Closure is not monotone in what is available]
+\label{rem:not-monotone-avail}
+The corresponding statement for $\Gamma$ is false, and the failure is the
+substance of \Cref{sec:society}. Enlarging the available set can destroy
+closure: a search closed against $\Gamma$ may fail to be closed against
+$\Gamma\cup\{\gamma\}$ if $\gamma$ reaches a new region. This is why a society
+that learns of a new consideration may cease to be committed to what it was
+committed to, without anyone having changed their mind about anything already
+considered.
+\end{remark}
+
+\section{Blindness}
+\label{sec:blind}
+
+We now prove the two theorems that carry the paper's thesis. Both are
+consequences of the fact that \Cref{def:closure} quantifies over resolutions
+and mentions provenance nowhere.
+
+\begin{definition}[Provenance relabelling]
+\label{def:relabel}
+A \emph{provenance relabelling} is a map $\sigma$ sending each catalyst
+$\gamma=(\mathrm{src},\rho_{\gamma})$ to
+$\sigma\gamma=(\sigma(\mathrm{src}),\rho_{\gamma})$, altering the provenance
+label and leaving the resolution unchanged. It extends to sets of catalysts
+elementwise.
+\end{definition}
+
+\begin{theorem}[Provenance-blindness]
+\label{thm:blind}
+Let $\sigma$ be any provenance relabelling. Then for every seed $v_{0}$,
+available set $\Gamma$, and invoked subset $\Gamma'$,
+\[
+  \Reach(v_{0},\sigma\Gamma)=\Reach(v_{0},\Gamma)
+  \quad\text{and}\quad
+  \Cl(v_{0},\sigma\Gamma',\sigma\Gamma)\iff\Cl(v_{0},\Gamma',\Gamma).
+\]
+Consequently commitment is invariant under arbitrary relabelling of
+provenance.
+\end{theorem}
+
+\begin{proof}
+By \Cref{def:relabel}, $\rho_{\sigma\gamma}=\rho_{\gamma}$ and
+$\dom\sigma\gamma=\dom\gamma$ for every $\gamma$. Hence
+\[
+  \Reach(v_{0},\sigma\Gamma)
+  =\{\rho_{\sigma\gamma}(v_{0}):\sigma\gamma\in\sigma\Gamma,\
+     v_{0}\in\dom\sigma\gamma\}
+  =\{\rho_{\gamma}(v_{0}):\gamma\in\Gamma,\ v_{0}\in\dom\gamma\}
+  =\Reach(v_{0},\Gamma),
+\]
+and identically for $\Gamma'$. The closure condition of \Cref{def:closure} is
+an equality between two reach sets, both of which are unchanged; so it holds
+for $\sigma$-images exactly when it holds for the originals. Commitment
+(\Cref{def:commitment}) is defined from closure and reach alone, hence is
+likewise invariant.
+\end{proof}
+
+\begin{corollary}[The instructor and the passenger commit identically]
+\label{cor:pilot}
+Let two agents share a seed $v_{0}$ and a tolerance, and let their catalyst
+sets $\Gamma_{1},\Gamma_{2}$ have \emph{no provenance in common} but satisfy
+$\Reach(v_{0},\Gamma_{1})=\Reach(v_{0},\Gamma_{2})$ and correspondingly for
+their invoked subsets. Then the two agents commit to exactly the same regions.
+\end{corollary}
+
+\begin{proof}
+Commitment depends only on the reach sets and on closure between them
+(\Cref{def:commitment}), and these are equal by hypothesis. Disjointness of
+provenance is irrelevant by \Cref{thm:blind}.
+\end{proof}
+
+We now strengthen this to the claim about truth. To state it we must say what a
+false catalyst is, in a way that does not smuggle in an evaluative notion.
+
+\begin{definition}[Veridical assignment; agreement]
+\label{def:veridical}
+A \emph{veridical assignment} is a map $\nu$ assigning to each catalyst
+$\gamma$ a region $\nu(\gamma)\in\Sigma_{\tau}(\Gph)$, the region that
+\emph{would} be reached were the catalyst correct. A catalyst is
+\emph{veridical at} $v_{0}$ if $\rho_{\gamma}(v_{0})=\nu(\gamma)$ and
+\emph{false at} $v_{0}$ otherwise.
+\end{definition}
+
+\begin{remark}[The status of $\nu$]
+\label{rem:nu-status}
+The veridical assignment is external to the theory: nothing in
+\Cref{ax:positive,ax:bounded} determines it, and no construction below computes
+it. We introduce it solely in order to \emph{state} \Cref{thm:truth-blind},
+which says that the closure relation does not see it. This is the honest way to
+formalise a negative claim about truth: one must name the notion in order to
+prove that the machinery is independent of it.
+\end{remark}
+
+\begin{theorem}[Truth-blindness]
+\label{thm:truth-blind}
+Let $\Gamma$ be an available set, $\Gamma'$ an invoked subset, and let
+$\widetilde{\Gamma}$ be obtained from $\Gamma$ by replacing any collection of
+catalysts $\gamma$ by catalysts $\widetilde{\gamma}$ with
+$\rho_{\widetilde{\gamma}}=\rho_{\gamma}$ but arbitrary veridicality --- so
+that a veridical catalyst may become false and conversely. Then
+\[
+  \Cl(v_{0},\widetilde{\Gamma'},\widetilde{\Gamma})
+  \iff
+  \Cl(v_{0},\Gamma',\Gamma),
+\]
+and the committed regions are identical. Correctness of a catalyst is not a
+term in the commitment condition.
+\end{theorem}
+
+\begin{proof}
+By hypothesis $\rho_{\widetilde{\gamma}}=\rho_{\gamma}$ for every replaced
+catalyst and trivially for every unreplaced one; hence
+$\Reach(v_{0},\widetilde{\Gamma})=\Reach(v_{0},\Gamma)$ and
+$\Reach(v_{0},\widetilde{\Gamma'})=\Reach(v_{0},\Gamma')$ by the computation of
+\Cref{thm:blind}. \Cref{def:closure} is an equality of reach sets, so it is
+preserved; \Cref{def:commitment} is defined from reach and closure, so the
+committed regions coincide. The veridical assignment $\nu$ of
+\Cref{def:veridical} appears in neither definition, so no clause of the
+argument depends on it.
+\end{proof}
+
+\begin{corollary}[A society coordinates on false belief]
+\label{cor:false-coordination}
+Let a society, modelled as a level graph by \Cref{thm:no-priv}, commit to a
+region $\Cell$ on the basis of an available set $\Gamma$ in which arbitrarily
+many catalysts are false at the relevant seeds. Then the commitment is
+unaffected: the same $\Cell$ is committed to as if every catalyst were
+veridical.
+\end{corollary}
+
+\begin{proof}
+Apply \Cref{thm:truth-blind} at the level graph, which is a contact graph by
+\Cref{prop:level-contact} and to which every result applies by
+\Cref{thm:no-priv}(i).
+\end{proof}
+
+\begin{remark}[What \Cref{thm:truth-blind} does and does not assert]
+\label{rem:truth-blind-limits}
+This is the paper's central claim and it is easy to overread, so we state its
+scope precisely.
+
+\emph{Asserted}: the condition determining whether commitment occurs is
+independent of the veridicality of the catalysts that produce it. Two societies
+identical in their resolutions and differing arbitrarily in the truth of those
+resolutions commit identically. There is no term in \Cref{def:closure} in which
+truth could act.
+
+\emph{Not asserted}: that truth is unimportant, or that a society running on
+false catalysts fares as well as one running on true catalysts. It does not.
+False catalysts resolve to the wrong regions, and a society committed to the
+wrong region will encounter the consequences of being there. What
+\Cref{thm:truth-blind} says is that those consequences arrive
+\emph{afterwards}, through the ordinary route of being in an unsuitable region,
+and not through any failure of the coordination mechanism. Coordination
+succeeds; the outcome is poor. These are different things, and conflating them
+is precisely the error the theorem identifies.
+
+\emph{Also not asserted}: that agents cannot revise. A false catalyst may later
+be joined by a further available catalyst reaching a distinct region, at which
+point closure fails by \Cref{rem:not-monotone-avail} and commitment lapses.
+Truth enters the dynamics through \emph{availability}, never through the
+closure condition itself.
+\end{remark}
+
+% =====================================================================
+\part*{Part V --- Society}
+\addcontentsline{toc}{part}{Part V --- Society}
+% =====================================================================
+
+\section{Purpose, and the three phenomena}
+\label{sec:society}
+
+We now return to \Cref{sec:intro} and treat the three cases. Each is a
+corollary of the machinery, and together they exhibit the sense in which a
+society runs on purpose rather than on truth.
+
+\subsection{Purpose}
+
+\begin{definition}[Purpose]
+\label{def:purpose}
+Let $\Gph$ be a contact graph with tolerance $\tau$ and let $\Gamma$ be an
+available catalyst set. A \emph{purpose} for a seed $v_{0}$ is a region
+$\Pur\in\Sigma_{\tau}(\Gph)$ that is committed to in the sense of
+\Cref{def:commitment}: the search from $v_{0}$ is closed and $\Pur$ lies in
+its reach.
+\end{definition}
+
+\begin{remark}[Purpose is not a belief]
+\label{rem:purpose-not-belief}
+A purpose is a region of the graph, not a proposition and not an attitude. It
+is not held by anyone: by \Cref{def:closure} it is determined by the reach
+sets, which are facts about resolutions. Two agents may share a purpose while
+sharing no belief, and an agent may hold a belief that is not a purpose because
+its region is not closed. The distinction does real work in what follows.
+\end{remark}
+
+\begin{proposition}[Purpose is representation-independent]
+\label{prop:purpose-rep-indep}
+Let two agents have available sets $\Gamma_{1},\Gamma_{2}$ with disjoint
+provenance and let their reach sets coincide. Then they share every purpose.
+\end{proposition}
+
+\begin{proof}
+Immediate from \Cref{cor:pilot} and \Cref{def:purpose}: purposes are
+determined by reach and closure, both of which coincide by hypothesis.
+\end{proof}
+
+\subsection{The pilot: knowing and believing are the same act}
+
+\begin{corollary}[Same act, disjoint routes]
+\label{cor:pilot-society}
+Let $v_{0}$ be the seed \emph{this aircraft, this crew, now}, and let $\Cell$
+be the region \emph{this flight proceeds}. Let $\Gamma_{1}$ contain a catalyst
+of provenance \emph{direct evaluation} and $\Gamma_{2}$ a catalyst of
+provenance \emph{certificate}, with the same resolution $\rho(v_{0})=\Cell$,
+and suppose each set is closed at its invoked subset. Then both agents commit
+to $\Cell$.
+\end{corollary}
+
+\begin{proof}
+Apply \Cref{thm:blind} to the relabelling carrying \emph{direct evaluation} to
+\emph{certificate}. The reach sets and closure conditions are unchanged, so by
+\Cref{def:commitment} both agents commit to $\Cell$.
+\end{proof}
+
+\begin{remark}[Why this is an identity of act and not a coincidence]
+\label{rem:pilot-identity}
+It would be possible to read \Cref{cor:pilot-society} as saying that two
+different acts happen to have the same outcome. That reading is too weak. The
+act \emph{is} the individuation of $\Cell$ against its complement --- the
+determination that this flight proceeds rather than not --- and the two agents
+perform the same individuation. What differs is the catalyst chain, and by
+\Cref{thm:blind} the chain is not part of the act.
+
+This is the formal content of the observation that knowing and believing are
+the same act differently sourced. The evaluator and the passenger do not
+perform a strong and a weak version of one thing; they perform one thing, by
+routes the theory cannot distinguish, and could not distinguish even in
+principle, since the distinguishing datum is a label no operation reads.
+\end{remark}
+
+\subsection{The baker: sufficiency without quality}
+
+\begin{corollary}[Sufficiency is the whole criterion]
+\label{cor:baker}
+Let $\Cell$ be a $\tau$-sufficient region --- bread that holds together as
+bread at tolerance $\tau$ --- and let a purchase be a commitment to $\Cell$.
+Then the transaction is stable irrespective of whether any finer region
+$\Cell'\subsetneq\Cell$ (better bread) exists, provided no available catalyst
+reaches $\Cell'$.
+\end{corollary}
+
+\begin{proof}
+By \Cref{def:sufficient} the region holds at tolerance $\tau$. By
+\Cref{def:closure} the search is closed if no available catalyst reaches a
+region outside the current reach; by hypothesis none does. Hence commitment
+holds by \Cref{def:commitment}, and it is independent of the existence of
+$\Cell'$, which enters no clause.
+\end{proof}
+
+\begin{corollary}[A society without variety cannot resolve quality]
+\label{cor:no-variety}
+Let all agents in a society have identical resolutions. Then the collective
+reach equals the individual reach, and no region is distinguished that any
+single agent does not already distinguish.
+\end{corollary}
+
+\begin{proof}
+If $\rho_{\gamma}=\rho_{\gamma'}$ for all $\gamma,\gamma'$ in the available
+set, then by \Cref{def:closure}
+$\Reach(v_{0},\Gamma)=\{\rho_{\gamma}(v_{0})\}$, a single region, whatever
+$|\Gamma|$. Adding further identical catalysts leaves the reach unchanged.
+\end{proof}
+
+\begin{remark}[Heterogeneity, not headcount]
+\label{rem:heterogeneity}
+\Cref{cor:no-variety} is worth stating separately because it is easily
+mistaken for a claim about numbers. Ten identical bakers do not resolve bread
+more finely than one; the reach is the same set. What refines a reach is
+\emph{difference} in resolutions, not multiplicity of agents. A society with
+one kind of bread does not know what good bread is --- not from ignorance, but
+because the region \emph{good bread} is not distinguished by any available
+resolution, and a region no catalyst reaches is not in the reach.
+
+The bread is nonetheless bought, because \Cref{cor:baker} requires only
+sufficiency. Both facts hold simultaneously and neither is a defect.
+\end{remark}
+
+\subsection{The hydrofoil: believed and not built}
+
+\begin{corollary}[Confidence without commitment]
+\label{cor:hydrofoil}
+Let $\Cell$ be the region \emph{the system is built}, and suppose the invoked
+catalysts --- technical assessment, financial assessment --- resolve to $\Cell$
+with maximal confidence. Suppose further that some available but uninvoked
+catalyst resolves to a distinct region $\Cell''\neq\Cell$. Then the search is
+not closed and no commitment to $\Cell$ occurs, however confidently $\Cell$ is
+believed.
+\end{corollary}
+
+\begin{proof}
+By hypothesis $\Cell''\in\Reach(v_{0},\Gamma)\setminus\Reach(v_{0},\Gamma')$,
+so $\Cl(v_{0},\Gamma',\Gamma)$ fails by \Cref{def:closure}. By
+\Cref{def:commitment} there is no commitment. Confidence enters neither
+condition; this is \Cref{thm:closure-stronger} applied to the case.
+\end{proof}
+
+\begin{remark}[Why nobody experiences this as a decision]
+\label{rem:no-decision}
+\Cref{cor:hydrofoil} explains a feature of the phenomenon that the
+belief-based accounts leave mysterious. The system is not rejected. No agent
+concludes against it, and one could poll the population and find broad
+agreement that it would work. What fails is closure --- and failure of closure
+is not an event. It is the persistence of an uninvoked catalyst reaching
+elsewhere, which is a standing condition rather than a decision.
+
+This is why such absences are experienced as nothing at all, and why they are
+stable: nothing happened, so there is nothing to revisit.
+\end{remark}
+
+\begin{proposition}[Three routes to non-commitment]
+\label{prop:three-routes}
+Commitment to $\Cell$ from $v_{0}$ fails in exactly three ways: \textup{(i)} no
+invoked catalyst reaches $\Cell$; \textup{(ii)} some available catalyst reaches
+a region outside the invoked reach, so closure fails; \textup{(iii)} $\Cell$ is
+not $\tau$-sufficient, so it is not a candidate region at all.
+\end{proposition}
+
+\begin{proof}
+\Cref{def:commitment} requires $\Cl(v_{0},\Gamma',\Gamma)$ and
+$\Cell\in\Reach(v_{0},\Gamma')$. Failure of the second is (i). Failure of the
+first is, by \Cref{def:closure}, exactly the existence of an available
+catalyst resolving outside the invoked reach, which is (ii). And
+$\Reach$ takes values in $\Sigma_{\tau}(\Gph)$ by \Cref{def:catalyst}, so a
+region failing \Cref{def:sufficient} cannot be reached, which is (iii). These
+exhaust the ways the conjunction can fail.
+\end{proof}
+
+\begin{remark}[The three cases are the three phenomena]
+\label{rem:three-cases}
+\Cref{prop:three-routes} organises \Cref{sec:intro}. The hydrofoil is case
+(ii): believed, reachable, not closed. A proposal nobody has thought of is case
+(i). A proposal incoherent in its own terms --- not holding together as a
+single thing --- is case (iii). The three are structurally distinct and are
+distinguished by different tests, which is why they feel different from the
+inside: (i) is ignorance, (ii) is inertia, (iii) is confusion.
+\end{remark}
+
+% =====================================================================
+\part*{Part VI --- Validation}
+\addcontentsline{toc}{part}{Part VI --- Validation}
+% =====================================================================
+
+\section{Computational validation}
+\label{sec:validation}
+
+\subsection{Method}
+
+Every claim of this paper that admits finite instantiation has been checked by
+exhaustive or randomised enumeration. The purpose is audit rather than
+illustration: each experiment is written to \emph{falsify} the claim as
+literally stated and reports failure rather than confirming a weakened variant.
+
+Three conventions govern the suite. First, structures are built by brute force
+from \Cref{def:contact,def:cut,def:catalyst,def:closure} rather than by
+re-deriving the algebra of the proofs, so agreement between theorem and
+computation is not circular. Second --- and this is the discipline we regard as
+essential --- wherever a theorem asserts that some structural feature is doing
+the work, the suite also runs a \emph{falsifier}: a modified structure in which
+that feature is removed, checked to fail. A theorem whose falsifier also passes
+would be vacuous, and we report falsifier counts so that this can be judged.
+Third, symbolic identities are verified with a computer algebra system against
+the expressions as typeset.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Validation summary. ``Falsifier'' reports the count of cases in which
+a deliberately weakened structure fails, confirming that the corresponding
+theorem is not vacuous. A dash indicates a claim with no structural feature to
+remove.}
+\label{tab:validation}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\# & Claim & Method & Falsifier \\
+\midrule
+E01 & \Cref{thm:floor} & randomised & $35$ \\
+E02 & \Cref{thm:regional} & constructed + random & --- \\
+E03 & \Cref{lem:ranges} & exhaustive & --- \\
+E04 & \Cref{prop:resolved} & exhaustive & --- \\
+E05 & \Cref{thm:floor-metric} & exhaustive & --- \\
+E06 & \Cref{rem:size-hypothesis} & exhaustive & --- \\
+E07 & \Cref{prop:level-contact} & randomised & --- \\
+E08 & \Cref{thm:no-priv} & randomised & --- \\
+E09 & \Cref{prop:suff-not-inherited} & constructed & --- \\
+E10 & \Cref{thm:closure-stronger} & constructed & yes \\
+E11 & \Cref{thm:blind} & randomised & $63$ \\
+E12 & \Cref{cor:pilot} & constructed & --- \\
+E13 & \Cref{thm:truth-blind} & randomised & --- \\
+E14 & \Cref{cor:no-variety} & exhaustive & --- \\
+E15 & \Cref{cor:hydrofoil} & constructed & yes \\
+E16 & \Cref{prop:closure-monotone} & randomised & --- \\
+E17 & \Cref{prop:three-routes} & constructed & --- \\
+E18 & \Cref{prop:closure-decidable} & timing & --- \\
+E19 & \Cref{prop:consistency} & constructed & --- \\
+E20 & \Cref{thm:fisher} & symbolic & --- \\
+\midrule
+\multicolumn{2}{r}{\textbf{Pass rate}} & & \textbf{20/20} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The floor and the coordinates}
+
+E01 verifies \Cref{thm:floor} over randomly generated connected contact graphs
+on three to seven positions: in every case $\Res(\Gph)\geq\fl$. The falsifier
+is decisive. Setting a single edge weight to zero --- violating
+\Cref{ax:positive} --- makes the bound fail in $35$ of the tested
+configurations. The floor is therefore a consequence of positivity and not an
+artefact of the definition.
+
+E02 confirms \Cref{thm:regional} on the constructed witness and then searches
+randomly: a substantial fraction of random graphs have their minimum cut
+attained strictly by a region rather than a singleton, so the phenomenon is
+generic and not an artefact of the construction.
+
+E03--E05 verify the ranges of \Cref{lem:ranges}, that the coordinates of
+\Cref{def:coords} lie in $[0,1]$ throughout the nondegenerate domain, and that
+the bound of \Cref{thm:floor-metric} holds with $\varepsilon=1/(2D)$ for
+$3\leq D\leq15$. E05 also confirms that the interior is empty at $D=2$, which
+is why \Cref{thm:floor-metric} requires $D\geq3$ rather than inheriting the
+weaker hypothesis of \Cref{ax:bounded}.
+
+E06 tests the boundary of \Cref{thm:trichotomy} rather than the theorem. It
+counts distinct shapes sharing one nest depth and finds many at every size
+tested, confirming \Cref{rem:size-hypothesis}: block cardinalities are
+independent invariants on small graphs, so the classification would be
+\emph{false} without the size hypothesis. We report this as a confirmed
+limitation rather than a confirmed theorem.
+
+\subsection{The recursion}
+
+E07 verifies \Cref{prop:level-contact} over random graphs and random
+partitions: the level graph is connected and its weights are bounded below by
+the same $\fl$. E08 confirms that the coordinate map of \Cref{def:coords} reads
+only $(n,\ell,m,D)$ and therefore applies at base and quotient levels without
+modification --- in particular, that no operator combines the constituent
+values.
+
+E09 confirms \Cref{prop:suff-not-inherited} by exhibiting both directions: a
+partition into $\tau$-sufficient regions whose level graph is not sufficient,
+and a partition into insufficient regions whose level graph is. Neither
+direction of inheritance holds.
+
+\subsection{Closure and blindness}
+
+E10 confirms \Cref{thm:closure-stronger}: with both catalysts carrying maximal
+confidence, every threshold in a sweep from $0.5$ to $1.0$ is met while the
+search remains unclosed. The falsifier is that replacing the uninvoked
+catalyst by one resolving to the \emph{same} region restores closure --- so the
+failure is caused by the distinct region and not by the form of
+\Cref{def:closure}.
+
+E11 is the principal experiment. Over $300$ randomised configurations, an
+arbitrary permutation of provenance labels leaves both the reach set and the
+closure condition invariant, with no exceptions. The falsifier perturbs the
+\emph{resolution} rather than the label and changes closure in $63$ cases,
+establishing that the invariance is specifically about provenance and not a
+general insensitivity of the definition.
+
+E12 realises \Cref{cor:pilot}: two agents whose catalyst sets share no
+provenance whatever --- direct evaluation and logbook review against
+certificate and reputation --- have equal reach sets and commit identically.
+
+E13 verifies \Cref{thm:truth-blind} over $400$ randomised configurations:
+flipping the veridicality of arbitrary catalysts, with resolutions held fixed,
+changes neither reach nor closure in any case. A further $200$ trials in which
+\emph{every} catalyst is false find that the search closes and commitment
+occurs in all $200$, which is \Cref{cor:false-coordination} exhibited
+directly.
+
+\subsection{Society}
+
+E14 confirms \Cref{cor:no-variety}: ten agents with identical resolutions have
+exactly the reach of one, while heterogeneous agents enlarge it monotonically.
+Heterogeneity and not headcount is what refines a reach.
+
+E15 realises \Cref{cor:hydrofoil}: with all invoked catalysts favouring
+construction, an uninvoked available catalyst reaching a distinct region
+prevents closure and hence commitment. The counterfactual is reported
+alongside --- removing that catalyst restores both closure and commitment ---
+which locates the cause in availability rather than in belief.
+
+E16 confirms \Cref{prop:closure-monotone} with no violations over $400$ trials
+and separately exhibits the failure of monotonicity in \emph{availability}
+noted in \Cref{rem:not-monotone-avail}. E17 realises all three routes to
+non-commitment of \Cref{prop:three-routes}. E18 confirms decidability with
+timings, and E19 confirms \Cref{prop:consistency} with vertex counts from $5$
+to $200$ at fixed capacity, exhibiting the independence of the two parameters.
+
+E20 verifies symbolically that the Fisher information of the two-point family
+is $1/(S(1-S))$, that the associated Christoffel symbol is
+$(2S-1)/(2S(1-S))$, and that $\sin^{2}(a\lambda+b)$ annihilates the geodesic
+equation exactly. We repeat the caveat of \Cref{rem:two-point-limits}: these
+identities are correct \emph{given} \Cref{ax:sampling}, and the computation
+tests the algebra rather than the applicability of the uniqueness theorem.
+
+\begin{remark}[What the suite cannot establish]
+\label{rem:validation-limits}
+Finite enumeration cannot verify claims whose content is infinitary or whose
+quantifier ranges outside the graph, and three are marked as such.
+
+\Cref{thm:trichotomy} quantifies over all invariants; the suite tests the
+boundary case that shows the size hypothesis to be necessary (E06) but does not
+verify the classification itself, which is not a finite check.
+
+\Cref{def:closure} quantifies over an \emph{available} set that the graph does
+not determine (\Cref{rem:availability}). Every closure experiment therefore
+supplies an availability set by construction, and tests the closure relation
+given it. Whether a given real availability set is the right one is outside the
+theory and outside the suite.
+
+\Cref{ax:sampling} is not testable at all, being an assumption about the
+existence of a structure rather than a claim about one.
+\end{remark}
+
+\subsection{Reproducibility}
+
+The suite is implemented in Python with \texttt{sympy} for the symbolic checks,
+is deterministically seeded, and persists every experiment as a JSON record
+under \texttt{validation/results/}. Reproduction:
+\begin{verbatim}
+python validation/closure_validation.py
+\end{verbatim}
+
+% =====================================================================
+\part*{Part VII --- Discussion}
+\addcontentsline{toc}{part}{Part VII --- Discussion}
+% =====================================================================
+
+\section{Relation to existing accounts}
+\label{sec:relation}
+
+We locate the account relative to the nearest literatures, and say in each case
+what is recovered and what is not.
+
+\paragraph{Common knowledge.} The classical analysis grounds coordination in an
+infinite hierarchy of mutual knowledge
+\citep{lewis1969convention,schelling1960strategy,aumann1976agreeing,fagin1995reasoning}.
+We recover the phenomenon without the hierarchy:
+\Cref{prop:purpose-rep-indep} gives coordination between agents with disjoint
+provenance, and no clause of \Cref{def:closure} refers to what another agent
+knows. What the hierarchy was introduced to explain --- that agents converge
+without communication --- follows here from the regions being features of the
+graph rather than of anyone's representation. We do not claim the
+common-knowledge analysis is wrong where it applies; we claim it is not needed
+for the cases of \Cref{sec:intro}.
+
+\paragraph{Bounded rationality.} Simon's account
+\citep{simon1955behavioral} replaces optimisation with satisficing: agents
+stop at a threshold rather than at an optimum. \Cref{thm:closure-stronger}
+sharpens this in a specific way. Satisficing as usually stated is a threshold
+rule, and we prove thresholds strictly weaker than closure. An agent that stops
+at a threshold may stop before closure, and an agent that has closed may have
+done so far below any threshold. The two criteria are not comparable in
+general, and closure is the one that governs commitment here.
+
+\paragraph{Dispersed knowledge.} Hayek's argument
+\citep{hayek1945use} is that no central agent holds the information a society
+uses, and that coordination must therefore proceed without aggregation. Our
+\Cref{rem:no-aggregator} is a formal version of the same point:
+\Cref{thm:no-priv} shows the society's coordinates are computed from the level
+graph directly, with no operator combining the agents' values and hence no
+place for a central holder. We regard this as agreement rather than novelty,
+and note it because the mechanism is different --- Hayek's is a price system,
+ours is the absence of a privileged level.
+
+\paragraph{Threshold models of collective behaviour.} Granovetter
+\citep{granovetter1978threshold} models collective action by individual
+thresholds on the number of others acting. That mechanism is orthogonal to
+ours: it explains cascades given a shared perception of who is acting, whereas
+\Cref{thm:blind} concerns agents who need no perception of one another at all.
+The two could be combined; we have not done so.
+
+\paragraph{Indeterminacy of translation.} Quine's argument
+\citep{quine1960word,quine1951two} is that no fact of the matter fixes the
+translation of one idiom into another. \Cref{rem:content-blind} is a
+structural counterpart: the coordinates record shape and not content, so two
+agents individuating differently may be indistinguishable in the theory. We do
+not derive Quine's thesis and do not claim to; we note that the present
+formalism is consistent with it, since nothing here requires content to be
+shared for coordination to occur.
+
+\paragraph{Justified true belief.} The classical analysis of knowledge and the
+difficulties it encounters \citep{gettier1963justified} concern when a belief
+qualifies as knowledge. Our results are silent on that question and
+deliberately so. \Cref{thm:blind} says that whatever the answer, it does not
+enter the commitment condition: the analysis of knowledge and the analysis of
+coordination come apart. This is a claim about the scope of the
+epistemological question, not an answer to it.
+
+\section{Limitations}
+\label{sec:limitations}
+
+We record what the development does not establish.
+
+\paragraph{The sampling axiom.} \Cref{thm:fisher} is conditional on
+\Cref{ax:sampling}, which we isolate rather than derive.
+\Cref{lem:two-point} supplies a two-point outcome set, and the floor theorem
+makes it exhaustive; but an outcome set is not a statistical model, and the
+uniqueness theorem invoked requires one. Whether the resolution structure
+canonically determines a sampling structure we do not know. It is the principal
+open question, and every result outside \Cref{sec:coords} is independent of it.
+
+\paragraph{The product hypothesis.} \Cref{thm:fisher} additionally assumes the
+metric is a product. We justified this by the independence of the three
+invariants, but independence of invariants does not by itself force a product
+metric: a coupling could be invariant. Whether the product form is derivable we
+have not determined.
+
+\paragraph{Sharpness of the trichotomy.} \Cref{thm:trichotomy} assumes
+positions carry no structure beyond the graph, so that the automorphism group
+is the full symmetric group, and it assumes a hypothesis on block sizes
+(\Cref{rem:size-hypothesis}). Both are used. A graph whose positions carry
+additional structure has a smaller automorphism group, more functions are
+invariant, and further invariants may appear --- in which case the coordinate
+space is not three-dimensional. Since the dimension is load-bearing, this is the
+most consequential structural gap.
+
+\paragraph{Availability.} \Cref{def:closure} quantifies over an available set
+the theory does not determine (\Cref{rem:availability}). Closure is decidable
+given availability and undecidable from the graph alone. We regard this as
+correctly placed rather than as a defect, but it does mean the theory cannot
+by itself say whether a given society \emph{ought} to be committed to
+something.
+
+\paragraph{Dynamics.} We give no account of how availability changes over time.
+\Cref{rem:not-monotone-avail} observes that enlarging the available set can
+destroy closure, which is the mechanism by which commitments lapse, but we do
+not model the process that enlarges it. A dynamical treatment would be a
+natural continuation and is not attempted here.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We set out to explain how a society coordinates on outcomes without agreeing on
+facts, and the explanation is a single structural observation with two halves.
+
+The first half is that commitment is \emph{closure}: an agent commits when
+every catalyst available to it resolves into a region already reached, so that
+nothing further could change the outcome. This is stronger than any confidence
+threshold (\Cref{thm:closure-stronger}), and it is a condition on a region of a
+graph rather than on a proposition.
+
+The second half is that closure is \emph{blind}. The condition quantifies over
+resolutions and mentions nothing else, so it is invariant under relabelling of
+provenance (\Cref{thm:blind}) and, a fortiori, under substitution of false
+catalysts for true ones with the same resolution
+(\Cref{thm:truth-blind}). There is no term in the commitment condition in
+which correctness could act.
+
+From these follow the phenomena we began with. The instructor and the passenger
+commit identically because they perform the same individuation by routes the
+condition cannot read (\Cref{cor:pilot-society}). The bread transaction is
+stable because sufficiency is the entire criterion and no available resolution
+distinguishes anything finer (\Cref{cor:baker,cor:no-variety}). The hydrofoil is
+not built because an uninvoked catalyst reaches elsewhere, so the region never
+closes --- and a failure of closure is not an event, which is why nobody
+experiences it as a decision (\Cref{cor:hydrofoil,rem:no-decision}).
+
+The recursion is what lets these hold at every scale. \Cref{thm:no-priv} shows
+the coordinate construction applies to a subtask, an agent, and a society
+alike, with no aggregation operator and hence no observer required to hold the
+collective value. A society's coordinates are a fact about its level graph,
+available to anyone who reads it and belonging to no one.
+
+We close by restating the thesis in the form we think most defensible. Truth
+matters, and a society committed to the wrong region will find out. But it will
+find out \emph{afterwards}, by being in a region that does not suit it, and not
+through any failure of the mechanism that put it there. Coordination is not a
+truth-tracking process that sometimes fails. It is a closure condition that
+never tracked truth at all --- and that is why it works as well as it does, and
+why it fails in the particular way it does.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

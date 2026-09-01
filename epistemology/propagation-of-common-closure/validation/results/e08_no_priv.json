@@ -1,0 +1,8 @@
+{
+  "id": "e08_no_priv",
+  "claim": "thm:no-priv -- same construction at every level, no aggregation operator",
+  "status": "PASS",
+  "n_trials": 187,
+  "n_violations": 0,
+  "note": "The coordinate map reads only (n,l,m,D). Since the level graph is a contact graph with a capacity (prop:level-contact), the same formula applies with no modification and nothing combines the constituent agents' values."
+}

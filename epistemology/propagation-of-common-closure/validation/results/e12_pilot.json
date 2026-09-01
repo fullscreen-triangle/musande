@@ -1,0 +1,25 @@
+{
+  "id": "e12_pilot",
+  "claim": "cor:pilot -- agents with disjoint provenance commit identically",
+  "status": "PASS",
+  "shared_provenance": [],
+  "provenance_disjoint": true,
+  "instructor_reach": [
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "passenger_reach": [
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "reaches_equal": true,
+  "instructor_commits": true,
+  "passenger_commits": true,
+  "identical_commitment": true
+}

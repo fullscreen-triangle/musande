@@ -1,0 +1,13 @@
+{
+  "id": "e15_hydrofoil",
+  "claim": "cor:hydrofoil -- maximal confidence, no closure, no commitment",
+  "status": "PASS",
+  "invoked_all_favour_building": true,
+  "closed": false,
+  "commits": false,
+  "counterfactual_without_uninvoked_catalyst": {
+    "closed": true,
+    "commits": true,
+    "note": "Removing the uninvoked catalyst restores closure -- so the non-commitment is caused by availability, not by belief."
+  }
+}

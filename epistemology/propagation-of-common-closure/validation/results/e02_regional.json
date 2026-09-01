@@ -1,0 +1,33 @@
+{
+  "id": "e02_regional",
+  "claim": "thm:regional -- min cut need not be attained at a singleton",
+  "status": "PASS",
+  "constructed_witness": [
+    {
+      "internal_weight": 5.0,
+      "min_cut": 1.0,
+      "argmin_size": 3,
+      "best_singleton_cut": 10.0,
+      "singleton_strictly_worse": true
+    },
+    {
+      "internal_weight": 10.0,
+      "min_cut": 1.0,
+      "argmin_size": 3,
+      "best_singleton_cut": 20.0,
+      "singleton_strictly_worse": true
+    },
+    {
+      "internal_weight": 50.0,
+      "min_cut": 1.0,
+      "argmin_size": 3,
+      "best_singleton_cut": 100.0,
+      "singleton_strictly_worse": true
+    }
+  ],
+  "random_search": {
+    "graphs_tested": 183,
+    "with_strictly_regional_min_cut": 28,
+    "fraction": 0.15300546448087432
+  }
+}

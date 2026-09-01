@@ -1,0 +1,104 @@
+{
+  "id": "e19_consistency",
+  "claim": "prop:consistency -- both axioms hold simultaneously; |V| and D independent",
+  "status": "PASS",
+  "rows": [
+    {
+      "n_vertices": 5,
+      "capacity_D": 1,
+      "connected": true,
+      "min_weight": 1.0,
+      "ax_positive": true,
+      "ax_bounded_admissible_chain_len": 1
+    },
+    {
+      "n_vertices": 5,
+      "capacity_D": 2,
+      "connected": true,
+      "min_weight": 1.0,
+      "ax_positive": true,
+      "ax_bounded_admissible_chain_len": 2
+    },
+    {
+      "n_vertices": 5,
+      "capacity_D": 3,
+      "connected": true,
+      "min_weight": 1.0,
+      "ax_positive": true,
+      "ax_bounded_admissible_chain_len": 3
+    },
+    {
+      "n_vertices": 10,
+      "capacity_D": 1,
+      "connected": true,
+      "min_weight": 1.0,
+      "ax_positive": true,
+      "ax_bounded_admissible_chain_len": 1
+    },
+    {
+      "n_vertices": 10,
+      "capacity_D": 2,
+      "connected": true,
+      "min_weight": 1.0,
+      "ax_positive": true,
+      "ax_bounded_admissible_chain_len": 2
+    },
+    {
+      "n_vertices": 10,
+      "capacity_D": 3,
+      "connected": true,
+      "min_weight": 1.0,
+      "ax_positive": true,
+      "ax_bounded_admissible_chain_len": 3
+    },
+    {
+      "n_vertices": 50,
+      "capacity_D": 1,
+      "connected": true,
+      "min_weight": 1.0,
+      "ax_positive": true,
+      "ax_bounded_admissible_chain_len": 1
+    },
+    {
+      "n_vertices": 50,
+      "capacity_D": 2,
+      "connected": true,
+      "min_weight": 1.0,
+      "ax_positive": true,
+      "ax_bounded_admissible_chain_len": 2
+    },
+    {
+      "n_vertices": 50,
+      "capacity_D": 3,
+      "connected": true,
+      "min_weight": 1.0,
+      "ax_positive": true,
+      "ax_bounded_admissible_chain_len": 3
+    },
+    {
+      "n_vertices": 200,
+      "capacity_D": 1,
+      "connected": true,
+      "min_weight": 1.0,
+      "ax_positive": true,
+      "ax_bounded_admissible_chain_len": 1
+    },
+    {
+      "n_vertices": 200,
+      "capacity_D": 2,
+      "connected": true,
+      "min_weight": 1.0,
+      "ax_positive": true,
+      "ax_bounded_admissible_chain_len": 2
+    },
+    {
+      "n_vertices": 200,
+      "capacity_D": 3,
+      "connected": true,
+      "min_weight": 1.0,
+      "ax_positive": true,
+      "ax_bounded_admissible_chain_len": 3
+    }
+  ],
+  "note": "Vertex count varies over 5..200 at fixed capacity: the two axioms constrain different structures."
+}

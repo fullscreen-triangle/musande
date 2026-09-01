@@ -1,0 +1,726 @@
+\documentclass[11pt,a4paper]{article}
+
+% =====================================================================
+%  AN ARCHITECTURAL EVALUATION OF THE DEEPSEEK HARNESS
+%  What its design assumes, and what would have to be true for it to hold
+% =====================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[round]{natbib}
+\usepackage{microtype}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+\newtheoremstyle{tstyle}{\topsep}{\topsep}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{tstyle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{criterion}{Criterion}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+
+\newcommand{\Det}{\operatorname{Det}}
+\newcommand{\Av}{\operatorname{Av}}
+\newcommand{\med}{\mathcal{W}}
+
+\title{\textbf{An Architectural Evaluation of the DeepSeek Harness:\\[4pt]
+\large What ``Everything is a Plugin'' Assumes,\\
+and What Would Have to Be True for It to Hold}}
+
+\author{Kundai Farai Sachikonye\\
+\small Technical University of Munich\\
+\small Chair of Proteomics and Bioanalytics\\
+\small \texttt{kundai.sachikonye@wzw.tum.de}}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The DeepSeek Harness (\texttt{dsh}) accumulated roughly two hundred thousand
+GitHub stars within days of release, the fastest such trajectory recorded for a
+developer tool. This document evaluates the system on its architecture rather
+than its reception. We argue three things. First, that the popularity signal is
+approximately uninformative for the question a research institute actually
+faces, and we say precisely why rather than merely asserting it. Second, that
+beneath the promotion there is one substantive and unusual architectural
+commitment --- that no component of an agent runtime is privileged, the agent
+loop included --- together with one genuinely disciplined invariant, that
+everything a model sees must be reconstructable from the session log. Third,
+and this is the substance of the document, that the harness pairs this
+invariant with a context-compaction policy selecting material by
+\emph{recency}, and that the two are in tension: the invariant says the log is
+the state, while the policy discards from the log by a rule indifferent to what
+the log is for. We formulate the missing criterion --- which record a runtime
+must retain to keep its stages distinguishable --- show that it is not a
+matter of engineering taste but has a determinate answer, and exhibit that
+answer. We do not claim the harness is badly built; we claim it is built on a
+premise it does not state and cannot presently justify, and we supply the
+statement and the justification. We conclude with an assessment of what this
+implies for adoption, including the cases in which \texttt{dsh} is the correct
+choice.
+\end{abstract}
+
+\noindent\textbf{Keywords:} agent harness, plugin architecture, session log,
+context compaction, reconstructability, monotone record, architectural
+evaluation.
+
+\vspace{4pt}
+\tableofcontents
+\vspace{6pt}
+\hrule
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+% =====================================================================
+
+\subsection{The question being asked}
+
+A research institute deciding whether to build on an agent runtime is not
+asking whether that runtime is popular, nor whether it is well engineered in
+the sense of being carefully written. It is asking a narrower and harder
+question: \emph{does the architecture commit us to anything we will later be
+unable to undo?} Software can be rewritten; architectural premises, once
+research output depends on them, cannot be cheaply revisited.
+
+This document evaluates the DeepSeek Harness \citep{dsh2026} against that
+question. We proceed by identifying what the architecture assumes, since an
+assumption that is never stated is the one most likely to be discovered late.
+
+\subsection{Why the reception is not evidence}
+
+The harness was open-sourced on 13 August 2026 and passed fifty thousand
+GitHub stars within approximately twelve hours, ninety thousand within
+twenty-eight hours, and two hundred thousand within days. The previous holder
+of the velocity record required eighty-four days to reach the same figure.
+
+This is a real and unusual fact, and it is nearly uninformative for present
+purposes. Three considerations establish this, and we give them because
+dismissing a popularity signal without argument is itself a failure of
+evaluation.
+
+First, a star is a bookmark. It records that a repository was seen and judged
+worth returning to; it does not record that the software was run, read, or
+evaluated. The cost of the action is a single click, and the population able to
+take it within a day of release consists overwhelmingly of people who learned
+of the release rather than of the software.
+
+Second, the release was not isolated. It shipped alongside a model release
+whose benchmark results were reported \emph{as measured through the harness},
+which couples the harness's visibility to the model's numbers without those
+numbers being evidence about the harness. A reader impressed by the benchmarks
+has no way to attribute the result between model and scaffolding, and the
+coupling runs in the direction that flatters the scaffolding.
+
+Third, and most importantly, the signal was amplified by a strategic claim
+rather than a technical one --- that the locus of value in the field is moving
+from models to the surrounding scaffolding. Anyone who holds that view has
+reason to endorse the repository as a position, independently of its contents.
+A star cast for this reason carries information about the caster's thesis and
+none about the artifact.
+
+We therefore set the reception aside entirely. Nothing below depends on it, and
+we return to it only in \Cref{sec:adoption} to note where it does carry
+information: as a predictor of ecosystem formation, which is a real
+consideration and a different one.
+
+\subsection{What we claim}
+
+We claim that the harness rests on an unstated premise, and that the premise is
+false as generally read but repairable. The argument runs:
+
+\begin{enumerate}[nosep,leftmargin=2em,label=(\arabic*)]
+\item The harness's genuine architectural contribution is the pairing of a
+plugin-uniform runtime with a reconstructability invariant: \emph{model-visible
+means logged} (\Cref{sec:whatitis}).
+\item That invariant makes the session log the authoritative state of the
+system. Every other artifact --- transcript, fork, replay, telemetry --- is a
+projection of it (\Cref{sec:invariant}).
+\item The harness nevertheless discards from the log under context pressure,
+selecting material to condense by recency (\Cref{sec:compaction}).
+\item Recency is not a criterion of relevance, and the harness supplies no
+other. The premise it needs --- that what a runtime may safely discard is what
+happened longest ago --- is nowhere stated and does not hold
+(\Cref{sec:gap}).
+\item The correct criterion is determinate rather than a matter of taste, and
+we give it: what must be retained is the record of what a stage
+\emph{determined not to occur}, because that record and not the sequence of
+messages is what makes two stages of a process distinct
+(\Cref{sec:criterion}).
+\item This criterion is provable, and it has been proved
+(\Cref{sec:theorem}). We state the results and their consequences for runtime
+design.
+\end{enumerate}
+
+We are explicit about what we do \emph{not} claim. We do not claim that a
+comparison of implementations favours ours; \Cref{sec:notacomparison} explains
+why such a comparison would be a category error and declines to make it.
+
+% =====================================================================
+\section{What the harness is}
+\label{sec:whatitis}
+% =====================================================================
+
+\subsection{The plugin thesis}
+
+The harness's stated organising idea is that \emph{everything is a plugin}
+\citep{dsh2026}. This is stronger than the familiar arrangement in which a core
+system exposes extension points. In \texttt{dsh} the model adapter, the tool
+registry, the session log, the sandbox, storage, scheduling, the user
+interface, \emph{and the agent loop itself} are all plugins over a common
+substrate \citep{cordis}. There is no privileged component.
+
+The distinction matters and is easily understated. A conventional harness is a
+product with sanctioned extension points: one may add a tool, but the loop that
+calls tools is fixed. In \texttt{dsh} the loop is replaceable in the same sense
+that a tool is. The design lineage here is the classical one of modular
+decomposition by concealed decisions \citep{parnas1972criteria}, carried to the
+point where no decision is structurally privileged.
+
+\subsection{Two disciplines worth noting}
+
+Two constraints in the contributor documentation \citep{dsh-agents} are better
+engineering than the promotional material suggests, and an evaluation that
+ignored them would be unfair.
+
+\paragraph{Registrations are effects.} Every contribution to the runtime is
+made through a channel that returns a disposer. Teardown is therefore
+structural rather than remembered: a plugin cannot register a capability
+without simultaneously producing the means of its removal. This is a
+lifecycle-safety property of the kind that is normally achieved, if at all, by
+convention and review.
+
+\paragraph{Model-visible means logged.} Anything reaching a model request must
+be reconstructable from the session log, and this is enforced as a runtime
+invariant rather than a guideline \citep{dsh-architecture}. Introducing a new
+model-visible input obliges the contributor to add a corresponding session
+event. The consequence is that the question \emph{why did the model see this?}
+always has an answer, recoverable after the fact.
+
+We regard the second as the more significant of the two, and
+\Cref{sec:invariant} takes it up in detail. It is, in our assessment, the best
+idea in the system.
+
+\subsection{The loop}
+
+The documented control flow \citep{dsh-architecture} distinguishes a
+\emph{step} --- one model request together with the tools it invokes --- from a
+\emph{turn}, which wraps zero or more steps and closes when nothing is owed.
+Between them sits an extension point named \texttt{agent/pre-step}, described in
+the harness's own documentation as the point that ``decides what the model
+sees.'' Listeners may rewrite or reject the claimed messages.
+
+One detail deserves note because it shows care: a rejection, or a first claim
+that empties, \emph{still closes a durable turn that spent no step}. The
+attempt is preserved in the log even though it produced nothing. This is the
+reconstructability invariant applied to a case where it would have been easy
+and undetectable to omit.
+
+% =====================================================================
+\section{The invariant, taken seriously}
+\label{sec:invariant}
+% =====================================================================
+
+We now take the reconstructability invariant at face value and follow its
+consequences, because the harness itself does not appear to have done so.
+
+\begin{observation}[The log is the state]
+\label{obs:log-is-state}
+Under the invariant \emph{model-visible means logged}, together with the
+harness's construction of model history as a derived projection of the log
+\citep{dsh-architecture}, the session log is not a record of the system's
+state. It \emph{is} the state. Transcripts, forks, resumptions, telemetry, and
+persistence are described as downstream projections of the same stream.
+\end{observation}
+
+This is a strong and defensible position, and it places the harness in a
+recognised tradition: state as an append-only sequence of events, with every
+view a fold over that sequence \citep{fowler2005eventsourcing}. The tradition
+carries known virtues --- auditability, replay, temporal query --- and one known
+hazard, which is that the sequence grows without bound.
+
+\begin{observation}[The invariant creates an obligation]
+\label{obs:obligation}
+If the log is the state, then any operation that removes material from the log
+is a state transition, not a housekeeping optimisation. It changes what the
+system is, not merely what it stores. Consequently such an operation requires a
+correctness criterion: a statement of which removals preserve the properties
+the log was maintained to guarantee.
+\end{observation}
+
+\Cref{obs:obligation} is the pivot of this document. A system that declares its
+log authoritative has thereby committed itself to justifying deletions from it.
+We now examine what justification the harness offers.
+
+% =====================================================================
+\section{Compaction}
+\label{sec:compaction}
+% =====================================================================
+
+\subsection{What the harness does}
+
+Long conversations approach the model's context limit, and the harness
+condenses history to stay within it \citep{dsh-compaction}. The mechanism is
+organised, as everything is, into plugins: a shared contract defining the
+operations and summary format, an automatic backend that summarises as token
+pressure builds, a pruner that trims oversized tool outputs, and an on-demand
+command. The feature is enabled by default.
+
+The selection rule is documented as follows. Condensation applies to
+\emph{older} history, folding it into a summary; the trigger is token pressure;
+and oversized tool outputs are trimmed first, being treated as a distinct
+prunable category.
+
+\subsection{What the harness does not say}
+
+Two absences are material.
+
+First, the architecture document --- the one that states the reconstructability
+invariant and describes the log as authoritative --- does not address
+compaction at all. The invariant and the operation that violates it are
+documented in different places, and neither references the other. We do not
+suggest this is deliberate; we observe that it is the characteristic signature
+of an unexamined tension.
+
+Second, and more seriously, no correctness criterion is offered. The rule is
+that older material is condensed. This is a rule about \emph{when} material
+entered the log. It is not a rule about what the material \emph{does}.
+
+\begin{observation}[Recency is not relevance]
+\label{obs:recency}
+Ordering by arrival time and ordering by significance are distinct orderings,
+and nothing connects them. A determination made early in a session may
+constrain everything that follows; a message exchanged moments ago may
+constrain nothing. A policy that condenses by age will, in exactly the cases
+where sessions run long enough to require compaction, preferentially discard
+the material that has had the longest time to acquire consequences.
+\end{observation}
+
+We wish to be careful here, since recency is not an arbitrary choice. It has
+two genuine virtues: it is cheap to evaluate, requiring no analysis of content,
+and it correlates weakly with irrelevance in conversational settings where
+topics drift. Our claim is not that recency is unmotivated. It is that
+recency is a \emph{heuristic standing in for a criterion}, and that the harness
+does not acknowledge the substitution.
+
+% =====================================================================
+\section{The gap}
+\label{sec:gap}
+% =====================================================================
+
+We can now state the harness's unstated premise precisely.
+
+\begin{criterion}[The premise \texttt{dsh} requires]
+\label{crit:premise}
+There exists a policy for removing material from an authoritative session log
+such that the properties the log guarantees are preserved; and selecting the
+oldest material is such a policy.
+\end{criterion}
+
+The first clause is plausible and we do not dispute it. The second is the one
+in use, and we now show what it costs.
+
+\begin{observation}[The failure mode]
+\label{obs:failure}
+Consider an agent that has, over a long session, established a determination:
+that some approach was attempted and rejected, that some file must not be
+modified, that some hypothesis was excluded by evidence. Such determinations
+are not merely messages; they constrain the space of subsequent action. Under
+recency-based compaction, they are condensed into summary precisely because
+they are old, and a summary is lossy by construction.
+
+The observable consequence is an agent that re-proposes what it has already
+rejected. This is not a hypothetical failure: it is the characteristic and
+widely reported behaviour of long-running agent sessions, and on the present
+analysis it is not a defect of the model but a predicted consequence of the
+selection rule.
+\end{observation}
+
+\begin{remark}[Why this is architectural, not incidental]
+\label{rem:architectural}
+It would be a weak criticism to observe that a compaction heuristic is
+imperfect; all heuristics are. The criticism here is stronger and of a
+different kind.
+
+The harness has declared, as a runtime invariant, that the log is authoritative
+--- that everything the model sees is reconstructable from it. It has then
+adopted a policy that removes material from the log by a rule that makes no
+reference to what the invariant was protecting. The invariant guarantees
+\emph{that} the model's input can be reconstructed; the compaction policy
+determines \emph{what there is} to reconstruct. The second silently bounds the
+first, and the two are specified in mutual ignorance.
+
+An institute adopting the harness inherits this. It inherits a system whose
+authoritative state is subject to an unjustified deletion rule, and inherits it
+in a form --- distributed across plugin boundaries, enabled by default --- that
+makes the coupling hard to see and harder to reason about.
+\end{remark}
+
+\subsection{What is needed}
+
+The gap is not filled by a better heuristic. It is filled by answering a prior
+question, which the harness does not pose:
+
+\begin{quote}
+\emph{What must a runtime retain in order that two stages of its operation
+remain distinguishable?}
+\end{quote}
+
+This question has the form of a mathematical question rather than an
+engineering one. It asks for a necessary condition, not a good default. If it
+has a determinate answer, then compaction is not a matter of taste, and any
+policy may be evaluated against it. We claim it has one.
+
+% =====================================================================
+\section{The criterion}
+\label{sec:criterion}
+% =====================================================================
+
+\subsection{Stating the problem exactly}
+
+Let a process pass through a sequence of stages. Suppose --- as is the case for
+an agent runtime --- that the quantity being propagated from stage to stage is
+in some respect invariant: the agent is the same agent, the task the same task,
+the capabilities unchanged. Then a difficulty arises which is worth stating in
+its sharpest form.
+
+\begin{quote}
+\emph{If what a process carries forward is invariant, by what structure are two
+of its stages distinct?}
+\end{quote}
+
+Three familiar answers fail, and their failure is instructive for runtime
+design.
+
+\paragraph{By timestamp.} Indexing stages by wall-clock time assumes the order
+rather than deriving it, and in a system with concurrency, retries, and
+resumption the assumption is not innocent \citep{lamport1978time}. A runtime
+that distinguishes stages by timestamp has not explained what makes them
+distinct; it has appended a label.
+
+\paragraph{By observer.} One might say stages differ because something recorded
+a difference. This makes distinctness relative to the presence of a recorder,
+which for a runtime is exactly backwards: we require that stages be distinct so
+that the record can be correct, not that they be distinct because a record
+exists.
+
+\paragraph{By counting.} One might count steps. This is closer, and it is what
+most runtimes do. But it is circular as an account: to count steps one must
+already possess a criterion by which one step is one step, and the counter
+presupposes the individuation it is invoked to explain.
+
+\subsection{The answer}
+
+The criterion is not the sequence of messages, and not their number. It is the
+accumulated record of what each stage \emph{determined not to occur}.
+
+The reasoning is as follows. At any stage a process stands in some state, and
+by standing in it constitutes the alternatives to standing in it --- the states
+it is not in, the actions it did not take. When the process advances, those
+alternatives are not merely unrealised; they are \emph{settled} as unrealised.
+The set of such settlements accumulates, and it accumulates monotonically,
+because settling what is already settled adds nothing and no operation returns
+a settled alternative to open status.
+
+This gives the distinctness that the invariant could not. Two stages are
+distinct not because the propagated content differs --- it may be identical ---
+but because the accumulated record of foreclosed alternatives differs, and
+strictly so. The process may return to the same state; it cannot return to the
+same \emph{configuration}, since the configuration includes what has been
+foreclosed on the way.
+
+\begin{criterion}[What a runtime must retain]
+\label{crit:retain}
+For the stages of a process to remain distinguishable, the runtime must retain
+the accumulated record of foreclosed alternatives. Material may be discarded
+without loss of distinguishability precisely when it forecloses nothing that
+is not already foreclosed.
+\end{criterion}
+
+\Cref{crit:retain} is the criterion the harness lacks. Note its form: it is not
+a heuristic, it admits no tuning parameter, and it makes no reference to age,
+size, or token pressure. It says what \emph{kind} of material is load-bearing.
+
+% =====================================================================
+\section{The criterion is a theorem}
+\label{sec:theorem}
+% =====================================================================
+
+\Cref{crit:retain} is not offered as a design intuition. It is a consequence of
+results established elsewhere by the present author, and we state them here in
+the form relevant to runtime architecture, with their standing indicated
+honestly.
+
+\subsection{The results}
+
+\begin{theorem}[Non-idempotence of return]
+\label{thm:nonidem}
+Let a configuration be a pair $(s,\Delta)$ consisting of the occupied state
+$s$ and the accumulated set $\Delta$ of foreclosed alternatives. Then a
+traversal that leaves $s$ and returns to it yields a configuration
+$(s,\Delta')$ with $\Delta\subsetneq\Delta'$, provided the traversal contains
+at least one step that is not a repetition. In particular no traversal acts as
+the identity on configurations.
+\end{theorem}
+
+The practical reading: an agent revisiting a state is not in the situation it
+was in before, and a runtime that represents it as being so has lost
+information that was doing work.
+
+\begin{theorem}[Accumulation is irreversible]
+\label{thm:asym}
+The set $\Delta$ is formed as a union over the steps taken. Consequently no
+continuation of a history returns any foreclosed alternative to availability,
+and there is no injection from the foreclosures of a step into the operations
+that would undo them.
+\end{theorem}
+
+The practical reading: foreclosure is not a reversible annotation that a
+summariser may drop and later recover. It is monotone, and a lossy summary of
+it is a loss of state.
+
+\begin{theorem}[Fresh determination]
+\label{thm:fresh}
+A step forecloses something not already foreclosed \emph{exactly when} it is
+not a repetition of an earlier step-pair. The newly foreclosed alternatives are
+exactly those whose interior is a transversal of the step-pairs of the history,
+avoiding both endpoints of the new step.
+\end{theorem}
+
+\Cref{thm:fresh} is the one with immediate operational content, and it is worth
+dwelling on. It supplies a \emph{decidable} test for what
+\Cref{crit:retain} permits discarding: a step that repeats an earlier
+step-pair forecloses nothing new, and its record is therefore redundant with
+respect to distinguishability. A compaction policy built on this test discards
+exactly the redundant material and nothing else --- and it is a test on
+structure, not on age.
+
+\subsection{Standing of these results}
+
+We state plainly what is and is not established, since a research institute
+evaluating an argument is entitled to know where it is load-bearing and where
+it is not.
+
+The three theorems above are proved from two axioms --- that occupying a state
+constitutes the alternatives to occupying it, and that refinement in the
+ambient structure is bounded --- and are verified by an adversarial
+computational suite of twelve experiments, each written to falsify the claim as
+stated rather than to confirm it. The suite includes falsifier controls: for
+\Cref{thm:asym}, replacing the accumulating union by an operation admitting
+deletion produces the restorations the theorem forbids, confirming that the
+result depends on a structural feature rather than on a vacuous definition.
+
+The suite also refuted an earlier and stronger formulation. It had been
+asserted that every step forecloses something new; this is false, and
+\Cref{thm:fresh} states the exact condition that replaces it. We mention this
+because it bears on the credibility of the remaining claims: the suite is
+capable of returning negative results and has done so.
+
+Two limitations are relevant here. The theorems concern distinguishability of
+configurations, not utility of content: they establish what must be retained
+for stages to remain distinct, and are silent on what a model would find
+\emph{helpful}, which is a different and probably empirical question.
+Furthermore the underlying framework carries an isolated optional axiom
+governing its metric results; that axiom is not used by any of
+\Cref{thm:nonidem}--\Cref{thm:fresh}, which is why we cite these three and not
+the metric theory.
+
+% =====================================================================
+\section{What follows for runtime design}
+\label{sec:consequences}
+% =====================================================================
+
+We draw out the consequences in the form that bears on architecture.
+
+\subsection{Compaction has a correctness condition}
+
+The most direct consequence is that compaction is not a heuristic domain.
+\Cref{crit:retain} with \Cref{thm:fresh} yields a criterion under which a
+policy is either correct or not:
+
+\begin{quote}
+A compaction policy preserves distinguishability if and only if every unit it
+discards forecloses nothing that the retained record does not already
+foreclose.
+\end{quote}
+
+Recency-based selection does not satisfy this and cannot be repaired by tuning,
+because age carries no information about foreclosure. The two orderings are
+independent.
+
+\subsection{A tractable policy exists}
+
+The criterion is not merely a standard against which to fail. \Cref{thm:fresh}
+makes it operational: the test for redundancy is whether a step repeats an
+earlier step-pair, which is a finite structural check on the history, not an
+analysis of content and not a model call. A runtime can compute it.
+
+This matters for the evaluation. It would be a weak objection to say that
+\texttt{dsh} uses an imperfect heuristic where perfection is unattainable. The
+objection here is that a correct criterion exists, is decidable, and is not
+being used.
+
+\subsection{Distinguishing the two records}
+
+The analysis separates two things that agent runtimes routinely conflate:
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{5.4cm}p{5.4cm}p{4.2cm}@{}}
+\toprule
+Record & Content & Compaction status \\
+\midrule
+Message history & What was said & Compressible; recency is a defensible heuristic \\[2pt]
+Foreclosure record & What was settled as not-to-occur & Load-bearing; monotone; discarding by age is unsound \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A runtime maintaining these separately can compact the first aggressively while
+retaining the second, and the second is small: it records determinations, not
+transcripts. A runtime maintaining a single undifferentiated log --- as
+\texttt{dsh} does, by the very invariant that is otherwise its best feature ---
+must compact both together, and the recency rule then applies to material for
+which it is unsound.
+
+\subsection{What the harness gets right, restated}
+
+We note that the reconstructability invariant is a \emph{precondition} for
+implementing \Cref{crit:retain}, not an obstacle to it. A runtime that did not
+log model-visible inputs could not identify foreclosures at all. The harness
+has therefore built the substrate the criterion requires, and then adopted a
+retention policy that discards from it by the wrong rule. The repair is local:
+it concerns which material the compaction plugin selects, not the architecture
+around it.
+
+This is a considerably more favourable conclusion than the one an evaluation
+focused on the star count would reach, in either direction.
+
+% =====================================================================
+\section{On the comparison we decline to make}
+\label{sec:notacomparison}
+% =====================================================================
+
+It would be natural, in a document of this kind, to compare the harness against
+an alternative implementation and conclude in the alternative's favour. We
+decline, and the reason is not modesty.
+
+The two systems are not commensurable. \texttt{dsh} comprises on the order of
+half a million lines providing tool dispatch, sandboxing, session management,
+provider adapters across some forty backends, and a shipping user interface. A
+research prototype embodying the analysis above --- and we have one --- provides
+none of these. On the axis along which \texttt{dsh} competes, a prototype does
+not compete. Claiming otherwise would invite, and deserve, a five-minute
+refutation.
+
+What the comparison legitimately supports is narrower and stronger. The
+prototype in question inverts the harness's central commitment: where
+\texttt{dsh} makes every component replaceable including the agent loop, the
+prototype makes the loop deterministic and isolates \emph{only} the model
+judgment behind a single trait boundary, so that the runtime executes and is
+testable with no model present. Both designs reject the arrangement in which a
+model drives and the tooling reacts. They reject it in opposite directions.
+
+The evaluative claim is therefore this: not that one implementation is superior
+to the other, but that the analysis of
+\Cref{sec:criterion}--\Cref{sec:consequences} is available to \texttt{dsh} and
+would improve it, and that a runtime built with the criterion in view differs
+from one built without it in a way that becomes visible only in long sessions
+--- which is to say, in exactly the regime research use imposes.
+
+% =====================================================================
+\section{Assessment for adoption}
+\label{sec:adoption}
+% =====================================================================
+
+We summarise in the form a decision requires, including the cases that favour
+adoption.
+
+\subsection{Where \texttt{dsh} is the right choice}
+
+\begin{enumerate}[nosep,leftmargin=2em,label=(\arabic*)]
+\item \textbf{Ecosystem leverage.} This is where the reception \emph{is}
+informative. Star velocity predicts plugin availability, and a plugin ecosystem
+formed within days. An institute needing breadth of integration over
+architectural control should weigh this heavily and should discount the rest of
+this document accordingly.
+\item \textbf{Provider independence.} Adapters across roughly forty backends,
+under a permissive licence, is a real hedge against provider risk.
+\item \textbf{Short-session workloads.} The analysis above bites in long
+sessions. Where sessions terminate before context pressure arises, compaction
+never runs and the defect never manifests.
+\end{enumerate}
+
+\subsection{Where the analysis counsels caution}
+
+\begin{enumerate}[nosep,leftmargin=2em,label=(\arabic*)]
+\item \textbf{Long-running or resumed sessions}, which is the characteristic
+research workload. This is precisely the regime in which recency-based
+compaction discards determinations that constrain subsequent work.
+\item \textbf{Reproducibility requirements.} The reconstructability invariant
+promises that model input can be reconstructed from the log; compaction bounds
+what remains in the log to reconstruct from. An institute relying on the first
+guarantee should establish what the second leaves of it.
+\item \textbf{Stability.} The project is a declared developer preview whose
+documentation warns of compatibility-breaking changes, and whose security
+surface --- it executes code --- is still being hardened; a sandbox escape was
+remediated in a recent release candidate. This argues for evaluation in
+disposable environments and against near-term dependence.
+\end{enumerate}
+
+\subsection{Recommendation}
+
+Adopt for breadth; do not adopt for depth without addressing compaction. The
+architecture is sound in its substrate and unjustified in one policy, and the
+policy is the one that governs what survives a long session. The repair is
+local and the criterion is available. An institute in a position to contribute
+that repair --- rather than merely to consume the harness --- would be
+contributing the piece the architecture is currently missing, which is a more
+favourable position than either adopting uncritically or declining.
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% =====================================================================
+
+The DeepSeek Harness is better than its promotion suggests and less finished
+than its reception implies. Its plugin-uniform substrate is a genuine
+architectural position, and its reconstructability invariant --- that
+model-visible means logged --- is the best idea in the system, being the
+precondition for any principled account of what a runtime must remember.
+
+Having made the log authoritative, the harness incurred an obligation to say
+which deletions from it preserve what the log was maintained to guarantee. It
+does not discharge that obligation. It condenses by age, and age is
+independent of significance.
+
+The criterion the harness needs is not a matter of engineering preference. What
+distinguishes two stages of a process whose content is invariant is the
+accumulated record of what those stages foreclosed; that record is monotone; and
+a step is redundant with respect to it exactly when it repeats an earlier
+step-pair. These are theorems, they are verified, and the last of them is
+decidable and therefore implementable.
+
+The harness has built the substrate this criterion requires. It has not yet
+built the criterion.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

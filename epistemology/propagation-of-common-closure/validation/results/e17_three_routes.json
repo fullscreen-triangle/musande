@@ -1,0 +1,9 @@
+{
+  "id": "e17_three_routes",
+  "claim": "prop:three-routes -- commitment fails in exactly three ways",
+  "status": "PASS",
+  "route_i_no_invoked_reach": true,
+  "route_ii_closure_fails": true,
+  "route_iii_region_not_sufficient": true,
+  "n_insufficient_regions_found": 8
+}

@@ -1,0 +1,20 @@
+{
+  "id": "e09_suff_not_inherited",
+  "claim": "prop:suff-not-inherited -- sufficiency transfers in neither direction",
+  "status": "PASS",
+  "regions_sufficient_level_not": {
+    "all_regions_sufficient": true,
+    "level_min_cut": 200.0,
+    "tau": 2.0,
+    "level_insufficient": true
+  },
+  "level_sufficient_regions_not": {
+    "region_min_cuts": [
+      100.0,
+      100.0
+    ],
+    "regions_insufficient": true,
+    "level_min_cut": 1.0,
+    "level_sufficient": true
+  }
+}

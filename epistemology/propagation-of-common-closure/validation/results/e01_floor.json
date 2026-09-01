@@ -1,0 +1,13 @@
+{
+  "id": "e01_floor",
+  "claim": "thm:floor -- Res(G) >= beta > 0 for connected contact graphs",
+  "status": "PASS",
+  "n_trials": 161,
+  "n_violations": 0,
+  "violations": [],
+  "falsifier": {
+    "description": "Setting one edge weight to 0 violates ax:positive; the floor bound then fails.",
+    "cases_where_bound_fails": 35,
+    "confirms_nonvacuity": true
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "e20_symbolic",
+  "claim": "thm:fisher -- Fisher information of the two-point family is 1/(S(1-S))",
+  "status": "PASS",
+  "fisher_information": {
+    "computed": "-1/(S*(S - 1))",
+    "matches": true
+  },
+  "christoffel": {
+    "computed": "(1/2 - S)/(S*(S - 1))",
+    "matches": true
+  },
+  "geodesic_residual": {
+    "value": "0",
+    "sin2_solves": true
+  },
+  "caveat": "These identities are correct GIVEN ax:sampling, which the paper isolates as an explicit optional axiom. The algebra is not in question; the applicability of the uniqueness theorem is what is assumed."
+}

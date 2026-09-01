@@ -1,0 +1,8 @@
+{
+  "id": "e07_level_contact",
+  "claim": "prop:level-contact -- the level graph is a contact graph with the same beta",
+  "status": "PASS",
+  "n_trials": 231,
+  "n_violations": 0,
+  "violations": []
+}
