@@ -1,0 +1,52 @@
+{
+  "id": "e21_reach_ceiling",
+  "claim": "prop:reach-ceiling -- |Reach| <= min(|Gamma|, |Sigma_tau|)",
+  "status": "PASS",
+  "n_trials": 4000,
+  "bound_violations": 0,
+  "duplicate_addition_violations": 0,
+  "saturation_curve": [
+    {
+      "n_agents": 1,
+      "reach_size": 1
+    },
+    {
+      "n_agents": 2,
+      "reach_size": 2
+    },
+    {
+      "n_agents": 3,
+      "reach_size": 3
+    },
+    {
+      "n_agents": 4,
+      "reach_size": 4
+    },
+    {
+      "n_agents": 5,
+      "reach_size": 5
+    },
+    {
+      "n_agents": 6,
+      "reach_size": 6
+    },
+    {
+      "n_agents": 7,
+      "reach_size": 6
+    },
+    {
+      "n_agents": 8,
+      "reach_size": 6
+    },
+    {
+      "n_agents": 9,
+      "reach_size": 6
+    },
+    {
+      "n_agents": 10,
+      "reach_size": 6
+    }
+  ],
+  "saturates_at_pool_size": true,
+  "note": "Reach grows one-for-one with population up to the number of distinct resolutions (6) and is flat thereafter. Variety refines a reach only while the structure has parts left to distinguish at tolerance tau."
+}

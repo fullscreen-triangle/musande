@@ -4,20 +4,20 @@
    ===================================================================== */
 
 :root{
-  --ink:#12212e;
-  --ink-2:#41586b;
+  --ink:#e8eef4;          /* primary text on dark */
+  --ink-2:#a9bccd;
   --ink-3:#7f95a6;
-  --bg:#ffffff;
-  --panel:#f5f8fa;
-  --line:#dbe4ea;
+  --bg:#0e1620;           /* page */
+  --panel:#17222e;        /* raised surface */
+  --line:#26374a;         /* rules, axes */
 
-  --k1:#1b4965;   /* depth      / Sk */
-  --k2:#c1666b;   /* articulate / St */
-  --k3:#3d8168;   /* orient     / Se */
-  --k4:#d4a24c;   /* parity     */
-  --accent:#1b4965;
-  --danger:#c1666b;
-  --good:#3d8168;
+  --k1:#5fa8d3;   /* depth      / Sk */
+  --k2:#e08b90;   /* articulate / St */
+  --k3:#5cbf95;   /* orient     / Se */
+  --k4:#e0b464;   /* parity     */
+  --accent:#5fa8d3;
+  --danger:#e08b90;
+  --good:#5cbf95;
 
   --max:1500px;
 }
@@ -171,4 +171,41 @@ text{font-family:ui-monospace,"SF Mono",Menlo,monospace;}
   .two-col,.three-col{grid-template-columns:1fr; gap:30px;}
   h1{font-size:44px;} h2{font-size:26px;}
   .slide{padding:36px 30px 78px;}
+}
+
+
+/* ---------- dark-mode adjustments ---------- */
+#chrome{background:rgba(23,34,46,.96); box-shadow:0 2px 14px rgba(0,0,0,.45);}
+#chrome button:hover{background:#22303f;}
+#toc{background:#131d28; box-shadow:4px 0 28px rgba(0,0,0,.5);}
+.hl{background:linear-gradient(transparent 62%, rgba(224,180,100,.30) 62%);}
+.boxed{background:var(--panel);}
+.frac span:first-child{border-bottom-color:var(--ink);}
+.controls button{background:#1c2836; color:var(--ink); border-color:var(--line);}
+.controls button:hover{background:#243444; border-color:var(--ink-3);}
+.controls input[type=range]{accent-color:var(--accent);}
+.roadmap .rm{background:var(--panel); border-color:var(--line);}
+::selection{background:rgba(95,168,211,.32);}
+
+/* ---------- foundations slides ---------- */
+.defn{margin-bottom:15px; padding-left:13px; border-left:2px solid var(--line);}
+.defn h3{font-size:16.5px; margin-bottom:3px;}
+.defn p{font-size:15px; margin:0; max-width:52ch; color:var(--ink-2);}
+
+.formula{
+  background:var(--panel); border-radius:6px; padding:11px 15px;
+  margin-bottom:11px; max-width:46ch;
+}
+.formula b{font-size:14.5px;}
+.formula .m{display:block; font-size:16px; margin:5px 0 3px; color:var(--ink);}
+.formula em{font-size:13px; color:var(--ink-3); font-style:normal;}
+
+/* keep long left columns inside the viewport on 1080p projectors */
+.slide{padding-bottom:64px;}
+.two-col > div > .boxed:last-child{margin-bottom:0;}
+@media (max-height:1000px){
+  .slide{padding-top:40px;}
+  h2{font-size:28px; margin-bottom:20px;}
+  .boxed{padding:12px 15px; margin:12px 0;}
+  .defn{margin-bottom:12px;}
 }

@@ -1,8 +1,8 @@
 {
   "paper": "propagation-of-common-closure.tex",
-  "n_experiments": 20,
+  "n_experiments": 21,
   "status_counts": {
-    "PASS": 20
+    "PASS": 21
   },
   "falsifiers": {
     "e01_floor": "zero-weight edge breaks the floor bound",
@@ -111,6 +111,11 @@
     {
       "id": "e18_decidable",
       "claim": "prop:closure-decidable -- closure decidable given availability",
+      "status": "PASS"
+    },
+    {
+      "id": "e21_reach_ceiling",
+      "claim": "prop:reach-ceiling -- |Reach| <= min(|Gamma|, |Sigma_tau|)",
       "status": "PASS"
     },
     {

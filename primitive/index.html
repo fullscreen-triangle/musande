@@ -88,6 +88,209 @@
 </template>
 
 <!-- ================================================================= -->
+<!-- F1 — What is S-entropy (the plain answer)                          -->
+<!-- ================================================================= -->
+<template data-title="What is S-entropy?">
+<section class="slide">
+  <h2>First, the plain answer</h2>
+
+  <div class="two-col">
+    <div>
+      <div class="boxed" data-step="0">
+        <b>S-entropy is three numbers that say how far a thing has been
+        resolved.</b>
+        <div class="sub">Not how much disorder it has. How much of the
+        available <em>telling-apart</em> has actually been done.</div>
+      </div>
+
+      <p data-step="1">Ordinary entropy answers <em>“how many states could this
+      be in?”</em>. S-entropy answers a different question:
+      <em>“of all the distinctions I could draw here, what fraction have I
+      drawn?”</em></p>
+
+      <p data-step="2">That is why each coordinate is a <b>ratio</b>, and why
+      each one lands in <span class="m">[0,1]</span>. Three ratios, because —
+      as we will prove — there are exactly three independent things you can
+      say.</p>
+
+      <div class="boxed" data-step="3">
+        The name: <b>S</b> for the three axes
+        <span class="m">S<sub>k</sub></span>,
+        <span class="m">S<sub>t</sub></span>,
+        <span class="m">S<sub>e</sub></span> — knowledge, time, entropy in the
+        original naming. What they <em>are</em> is depth, articulation, and
+        orientation of a nested distinction.
+      </div>
+
+      <p class="aside" data-step="4">The next four slides build every word of
+      that from scratch: graph, cut, minimum cut, and the pendulum.</p>
+    </div>
+    <div>
+      <div id="c-what" class="chart"></div>
+      <p class="cap">The same system, resolved further left to right. Ordinary
+      entropy falls as you learn more; the resolved fraction rises. They are
+      not the same quantity.</p>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- F2 — Graphs, cuts, minimum cuts                                    -->
+<!-- ================================================================= -->
+<template data-title="Graph, cut, minimum cut">
+<section class="slide">
+  <h2>The three words we need</h2>
+
+  <div class="two-col">
+    <div>
+      <div class="defn" data-step="0">
+        <h3>A <span class="k1">graph</span></h3>
+        <p>Dots and lines. The dots (<b>vertices</b>) are positions — states,
+        people, tasks, whatever you are modelling. A line (<b>edge</b>) between
+        two dots means they are <em>in contact</em>: adjacent, confusable,
+        connected.</p>
+      </div>
+
+      <div class="defn" data-step="1">
+        <h3>A <span class="k2">weight</span></h3>
+        <p>Each edge carries a positive number: what it <em>costs</em> to tell
+        those two positions apart. Bigger weight, harder to separate.</p>
+      </div>
+
+      <div class="defn" data-step="2">
+        <h3>A <span class="k3">cut</span></h3>
+        <p>Split the dots into two groups. The cut is the set of edges running
+        between the groups. Its <b>cost</b> is the sum of their weights — what
+        you pay to sever that distinction.</p>
+      </div>
+
+      <div class="defn" data-step="3">
+        <h3>The <span class="k4">minimum cut</span></h3>
+        <p>Over every possible way of splitting, the cheapest one. This is the
+        <em>easiest genuine distinction</em> the structure admits.</p>
+      </div>
+
+      <p class="aside" data-step="4">Click the buttons to build one up. The
+      numbers on the right are computed, not illustrated.</p>
+    </div>
+    <div>
+      <div id="c-defs" class="chart"></div>
+      <div class="controls">
+        <button id="defs-step">Show cut of the highlighted group</button>
+        <button id="defs-min">Find the minimum cut</button>
+        <button id="defs-reset">Reset</button>
+        <div id="defs-readout" class="readout"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- F3 — The pendulum, three ways                                      -->
+<!-- ================================================================= -->
+<template data-title="A pendulum, three ways">
+<section class="slide">
+  <h2>One pendulum. Three descriptions. Same content</h2>
+
+  <div class="two-col">
+    <div>
+      <p>Take a swinging pendulum and resolve its swing into
+      <span class="m">N = 8</span> bins. There are three ways to say what state
+      it is in, and they are the <em>same</em> statement. Below is one worked
+      example; move the sliders and all three panels change together.</p>
+
+      <div class="boxed" data-step="0">
+        <b class="k1">Oscillatory.</b> A phase on the circle:
+        <span class="m">0.375</span> of the way through the cycle.
+      </div>
+      <div class="boxed" data-step="1">
+        <b class="k2">Categorical.</b> One of 8 mutually exclusive categories:
+        it is in category <span class="m">3</span>.
+      </div>
+      <div class="boxed" data-step="2">
+        <b class="k3">Partition.</b> A block of a partition of the swing:
+        it is in block <span class="m">3</span>.
+      </div>
+
+      <div class="boxed" data-step="3">
+        <b>These are not analogies.</b> A phase resolved to <span class="m">N</span>
+        bins <em>is</em> a category, and a set of categories covering the swing
+        without overlap <em>is</em> a partition. Same object, three vocabularies.
+        <div class="sub">The paper proves this as an equivalence of categories —
+        with one correction: frequency and phase alone are <em>not</em> enough,
+        you also need the modulation. Two different nests collide otherwise.</div>
+      </div>
+    </div>
+    <div>
+      <div id="c-pendulum" class="chart"></div>
+      <div class="controls">
+        <label>Resolution <span class="m">N</span>
+          <input type="range" id="pend-n" min="2" max="16" value="8"></label>
+        <label>Swing <input type="range" id="pend-t" min="0" max="100" value="20"></label>
+        <div id="pend-readout" class="readout"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- F4 — One entropy from all three                                    -->
+<!-- ================================================================= -->
+<template data-title="One entropy, three routes">
+<section class="slide">
+  <h2>Now compute an entropy — three times, three ways</h2>
+
+  <div class="two-col">
+    <div>
+      <p>Each description gives a recipe. Run all three on the same pendulum
+      and compare.</p>
+
+      <div class="formula" data-step="0">
+        <b class="k1">From oscillation</b>
+        <div class="m">H = log₂ N</div>
+        <em>N equally likely phase bins</em>
+      </div>
+      <div class="formula" data-step="1">
+        <b class="k2">From categories</b>
+        <div class="m">H = −Σ p<sub>i</sub> log₂ p<sub>i</sub></div>
+        <em>over the category probabilities</em>
+      </div>
+      <div class="formula" data-step="2">
+        <b class="k3">From the partition</b>
+        <div class="m">H = −Σ |B<sub>i</sub>|/n · log₂ |B<sub>i</sub>|/n</div>
+        <em>over block sizes</em>
+      </div>
+
+      <div class="boxed" data-step="3">
+        <b>They agree exactly.</b> For a uniform pendulum at
+        <span class="m">N=8</span>: all three give
+        <span class="m">3.000</span> bits.
+        <div class="sub">Switch on the arcsine weighting — a real pendulum
+        lingers at the turning points — and all three still agree, now at
+        <span class="m">2.847</span> bits. Not <span class="m">3</span>,
+        because the time-share is uneven.</div>
+      </div>
+
+      <p class="hl" data-step="4">So "oscillation", "category" and "partition"
+      are three names for one quantity. That is the licence for everything
+      after this slide.</p>
+    </div>
+    <div>
+      <div id="c-entropy" class="chart"></div>
+      <div class="controls">
+        <button id="ent-uniform">Uniform</button>
+        <button id="ent-arcsine">Arcsine (real pendulum)</button>
+        <div id="ent-readout" class="readout"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
 <!-- SLIDE 3 — The floor                                                -->
 <!-- ================================================================= -->
 <template data-title="The floor">
@@ -280,6 +483,62 @@
           <input type="range" id="metric-D" min="3" max="16" value="6"></label>
         <div id="metric-readout" class="readout"></div>
       </div>
+    </div>
+  </div>
+</section>
+</template>
+
+<!-- ================================================================= -->
+<!-- F5 — Why "no privileged level" is not hand-waving                  -->
+<!-- ================================================================= -->
+<template data-title="No privileged level, concretely">
+<section class="slide">
+  <h2>Why the same three numbers work at every scale</h2>
+
+  <div class="two-col">
+    <div>
+      <p>“Recursive with no privileged level” sounds like a slogan. It is a
+      statement with a short proof, and it is worth being exact.</p>
+
+      <div class="boxed" data-step="0">
+        <b>Step 1.</b> Group the dots into regions. Keep an edge between two
+        regions whenever any edge joined them, and add up the weights.
+        <div class="sub">This is the <em>level graph</em>.</div>
+      </div>
+
+      <div class="boxed" data-step="1">
+        <b>Step 2.</b> The level graph is again a graph with positive weights
+        and the same floor <span class="m">β</span> — because a sum of things
+        each ≥ β is ≥ β.
+      </div>
+
+      <div class="boxed" data-step="2">
+        <b>Step 3.</b> The coordinate formula reads only
+        <span class="m">(n, ℓ, m, D)</span> — depth, articulation, orientation,
+        capacity. It never mentions how many dots there are or what they stand
+        for.
+      </div>
+
+      <p class="hl" data-step="3">So it applies to the level graph unchanged.
+      And to the level graph <em>of</em> the level graph. Forever.</p>
+
+      <div class="boxed danger" data-step="4">
+        <b>The consequence people miss.</b> A society's coordinates are
+        <em>not computed from</em> its members' coordinates — no averaging, no
+        aggregation operator, nothing to evaluate.
+        <div class="sub">An aggregator would need somebody to hold every
+        member's value at once, and no such person exists.</div>
+      </div>
+    </div>
+    <div>
+      <div id="c-levels" class="chart"></div>
+      <div class="controls">
+        <button id="lv-up">Group into regions →</button>
+        <button id="lv-reset">Reset</button>
+        <div id="lv-readout" class="readout"></div>
+      </div>
+      <p class="cap">A pendulum, a machine of pendulums, a factory of machines.
+      Same formula each time; the floor survives every step.</p>
     </div>
   </div>
 </section>

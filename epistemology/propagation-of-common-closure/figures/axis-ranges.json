@@ -1,0 +1,460 @@
+{
+ "panel1": [
+  {
+   "panel": 1,
+   "sub": "A",
+   "title": "(a) every graph lies above $\\beta$",
+   "xlabel": "floor  $\\beta$",
+   "ylabel": "min cut  Res$(\\mathcal{G})$",
+   "xlim": [
+    0.0,
+    9.5
+   ],
+   "ylim": [
+    0.0,
+    16.8
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  },
+  {
+   "panel": 1,
+   "sub": "B",
+   "title": "(b) violations: 0 vs 35",
+   "xlabel": "",
+   "ylabel": "cases",
+   "xlim": [
+    -0.38,
+    1.38
+   ],
+   "ylim": [
+    0.0,
+    169.05
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  },
+  {
+   "panel": 1,
+   "sub": "C",
+   "title": "(c) the gap widens without bound",
+   "xlabel": "internal weight",
+   "ylabel": "cut cost",
+   "xlim": [
+    -0.40000000000000036,
+    52.4
+   ],
+   "ylim": [
+    0.7943282347242815,
+    125.89254117941675
+   ],
+   "xscale": "linear",
+   "yscale": "log",
+   "is3d": false
+  },
+  {
+   "panel": 1,
+   "sub": "D",
+   "title": "(d) regional minima are generic",
+   "xlabel": "$|V|$",
+   "ylabel": "fraction strictly regional",
+   "xlim": [
+    3.509,
+    7.491
+   ],
+   "ylim": [
+    0.0,
+    0.29444444444444445
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  }
+ ],
+ "panel2": [
+  {
+   "panel": 2,
+   "sub": "A",
+   "title": "(a) admissible configurations, $D=9$",
+   "xlabel": "$S_k$",
+   "ylabel": "$S_t$",
+   "xlim": [
+    0.0,
+    1.0
+   ],
+   "ylim": [
+    0.0,
+    1.0
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "zlabel": "$S_e$",
+   "zlim": [
+    0.0,
+    1.0
+   ],
+   "elev": 20.0,
+   "azim": 42.0,
+   "is3d": true
+  },
+  {
+   "panel": 2,
+   "sub": "B",
+   "title": "(b) on $\\mathcal{D}^{\\circ}$: bands are empty",
+   "xlabel": "",
+   "ylabel": "coordinate value",
+   "xlim": [
+    -0.2750320286319901,
+    2.274951642469635
+   ],
+   "ylim": [
+    0.0,
+    1.0
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  },
+  {
+   "panel": 2,
+   "sub": "C",
+   "title": "(c) the bound is conservative",
+   "xlabel": "capacity $D$",
+   "ylabel": "distance to boundary",
+   "xlim": [
+    2.4,
+    15.6
+   ],
+   "ylim": [
+    0.029112143433867674,
+    0.5724987823217945
+   ],
+   "xscale": "linear",
+   "yscale": "log",
+   "is3d": false
+  },
+  {
+   "panel": 2,
+   "sub": "D",
+   "title": "(d) exact at all 13 capacities",
+   "xlabel": "capacity $D$",
+   "ylabel": "interior configurations",
+   "xlim": [
+    2.4,
+    15.6
+   ],
+   "ylim": [
+    -39.900000000000006,
+    859.9
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  }
+ ],
+ "panel3": [
+  {
+   "panel": 3,
+   "sub": "A",
+   "title": "(a) quotient inherits the floor",
+   "xlabel": "base $\\beta$",
+   "ylabel": "level-graph min weight",
+   "xlim": [
+    -2.1525000000000003,
+    45.20250000000001
+   ],
+   "ylim": [
+    -2.1525000000000003,
+    45.20250000000001
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  },
+  {
+   "panel": 3,
+   "sub": "B",
+   "title": "(b) no aggregator reproduces it",
+   "xlabel": "aggregator prediction for $S_t$",
+   "ylabel": "$S_t$ read off the level graph",
+   "xlim": [
+    0.0,
+    1.0
+   ],
+   "ylim": [
+    0.0,
+    1.0
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  },
+  {
+   "panel": 3,
+   "sub": "C",
+   "title": "(c) sufficient $\\to$ not, and back",
+   "xlabel": "",
+   "ylabel": "min cut",
+   "xlim": [
+    -0.491,
+    3.491
+   ],
+   "ylim": [
+    0.7672704990109255,
+    260.6642641126127
+   ],
+   "xscale": "linear",
+   "yscale": "log",
+   "is3d": false
+  },
+  {
+   "panel": 3,
+   "sub": "D",
+   "title": "(d) $|V|$ varies $40\\times$, $D$ fixed",
+   "xlabel": "$|V|$",
+   "ylabel": "admissible chain length",
+   "xlim": [
+    4.157832645084574,
+    240.50992075936708
+   ],
+   "ylim": [
+    0.9,
+    3.1
+   ],
+   "xscale": "log",
+   "yscale": "linear",
+   "is3d": false
+  }
+ ],
+ "panel4": [
+  {
+   "panel": 4,
+   "sub": "A",
+   "title": "(a) no $\\theta$ rescues closure",
+   "xlabel": "threshold $\\theta$",
+   "ylabel": "",
+   "xlim": [
+    0.475,
+    1.025
+   ],
+   "ylim": [
+    -0.14,
+    1.2
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  },
+  {
+   "panel": 4,
+   "sub": "B",
+   "title": "(b) variety saturates at the ceiling",
+   "xlabel": "agents",
+   "ylabel": "$|\\mathrm{Reach}|$",
+   "xlim": [
+    0.55,
+    10.45
+   ],
+   "ylim": [
+    0.55,
+    10.45
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  },
+  {
+   "panel": 4,
+   "sub": "C",
+   "title": "(c) headcount does nothing alone",
+   "xlabel": "agents",
+   "ylabel": "$|\\mathrm{Reach}|$",
+   "xlim": [
+    0.12099999999999989,
+    10.879000000000001
+   ],
+   "ylim": [
+    0.0,
+    6.3
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  },
+  {
+   "panel": 4,
+   "sub": "D",
+   "title": "(d) how commitments lapse",
+   "xlabel": "",
+   "ylabel": "cases in 400 trials",
+   "xlim": [
+    -0.38,
+    1.38
+   ],
+   "ylim": [
+    0.0,
+    153.6
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  }
+ ],
+ "panel5": [
+  {
+   "panel": 5,
+   "sub": "A",
+   "title": "(a) blind to one, not the other",
+   "xlabel": "",
+   "ylabel": "closure changed, of 300",
+   "xlim": [
+    -0.38,
+    1.38
+   ],
+   "ylim": [
+    0.0,
+    81.9
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  },
+  {
+   "panel": 5,
+   "sub": "B",
+   "title": "(b) closure flat; a truth rule collapses",
+   "xlabel": "fraction of catalysts false",
+   "ylabel": "commitment rate",
+   "xlim": [
+    -0.05,
+    1.05
+   ],
+   "ylim": [
+    -0.04,
+    1.16
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  },
+  {
+   "panel": 5,
+   "sub": "C",
+   "title": "(c) displacement in the cube",
+   "xlabel": "$\\Delta S_k$",
+   "ylabel": "$\\Delta S_t$",
+   "xlim": [
+    -0.05729166666666667,
+    0.05729166666666667
+   ],
+   "ylim": [
+    -0.5607638888888888,
+    0.3940972222222222
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "zlabel": "$\\Delta S_e$",
+   "zlim": [
+    -0.28645833333333337,
+    0.28645833333333337
+   ],
+   "elev": 20.0,
+   "azim": -52.0,
+   "is3d": true
+  },
+  {
+   "panel": 5,
+   "sub": "D",
+   "title": "(d) identical commitment",
+   "xlabel": "",
+   "ylabel": "count",
+   "xlim": [
+    -0.41250000000000003,
+    2.6125000000000003
+   ],
+   "ylim": [
+    0.0,
+    4.3
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  }
+ ],
+ "panel6": [
+  {
+   "panel": 6,
+   "sub": "A",
+   "title": "(a) closure is cheap to decide",
+   "xlabel": "$|\\Gamma|$",
+   "ylabel": "$\\mu$s per decision",
+   "xlim": [
+    3.363585661014858,
+    152.2185107203483
+   ],
+   "ylim": [
+    3.5878660713937496,
+    127.77488276997457
+   ],
+   "xscale": "log",
+   "yscale": "log",
+   "is3d": false
+  },
+  {
+   "panel": 6,
+   "sub": "B",
+   "title": "(b) why the size hypothesis is stated",
+   "xlabel": "$|V|$",
+   "ylabel": "shapes sharing one depth",
+   "xlim": [
+    3.6,
+    11.4
+   ],
+   "ylim": [
+    -2.8500000000000005,
+    125.85
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  },
+  {
+   "panel": 6,
+   "sub": "C",
+   "title": "(c) exactly three failure routes",
+   "xlabel": "",
+   "ylabel": "cases in 600",
+   "xlim": [
+    -0.491,
+    3.491
+   ],
+   "ylim": [
+    0.0,
+    344.4
+   ],
+   "xscale": "linear",
+   "yscale": "linear",
+   "is3d": false
+  },
+  {
+   "panel": 6,
+   "sub": "D",
+   "title": "(d) every falsifier fires",
+   "xlabel": "cases (log)",
+   "ylabel": "",
+   "xlim": [
+    0.8,
+    400.0
+   ],
+   "ylim": [
+    3.4800000000000004,
+    -0.48
+   ],
+   "xscale": "log",
+   "yscale": "linear",
+   "is3d": false
+  }
+ ]
+}

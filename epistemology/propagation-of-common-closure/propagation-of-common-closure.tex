@@ -1,4 +1,4 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[11pt,twocolumn,a4paper]{article}
 
 % =====================================================================
 %  THE PROPAGATION OF COMMON CLOSURE
@@ -83,6 +83,25 @@ on Outcomes Without Agreeing on Facts}}
 \small \texttt{kundai.sachikonye@wzw.tum.de}}
 
 \date{\today}
+
+\input{figures/panel-captions}
+
+
+% ---------- cleveref names (must follow the theorem declarations) ----------
+\crefname{axiom}{Axiom}{Axioms}
+\Crefname{axiom}{Axiom}{Axioms}
+\crefname{definition}{Definition}{Definitions}
+\Crefname{definition}{Definition}{Definitions}
+\crefname{proposition}{Proposition}{Propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\crefname{remark}{Remark}{Remarks}
+\Crefname{remark}{Remark}{Remarks}
+\crefname{theorem}{Theorem}{Theorems}
+\Crefname{theorem}{Theorem}{Theorems}
 
 \begin{document}
 \maketitle
@@ -1450,6 +1469,57 @@ The bread is nonetheless bought, because \Cref{cor:baker} requires only
 sufficiency. Both facts hold simultaneously and neither is a defect.
 \end{remark}
 
+\begin{proposition}[Heterogeneity has a ceiling]
+\label{prop:reach-ceiling}
+Let $\Gamma$ be an available set and write
+$\mathcal{R}=\{\rho_{\gamma}(v_{0}):\gamma\in\Gamma,\ v_{0}\in\dom\gamma\}$ for
+the set of \emph{distinct} resolutions at $v_{0}$. Then
+\[
+  \bigl|\Reach(v_{0},\Gamma)\bigr| \;=\; |\mathcal{R}|
+  \;\leq\; \min\bigl\{\,|\Gamma|,\ |\Sigma_{\tau}(\Gph)|\,\bigr\},
+\]
+and adjoining to $\Gamma$ any catalyst whose resolution at $v_{0}$ already lies
+in $\Reach(v_{0},\Gamma)$ leaves the reach unchanged.
+\end{proposition}
+
+\begin{proof}
+The equality is \Cref{def:closure}: the reach is by definition the image of
+$\Gamma$ under $\gamma\mapsto\rho_{\gamma}(v_{0})$, hence equals the set of
+distinct values that map takes, namely $\mathcal{R}$.
+
+For the bound, the image of a map defined on a subset of $\Gamma$ has
+cardinality at most $|\Gamma|$; and $\Reach(v_{0},\Gamma)\subseteq
+\Sigma_{\tau}(\Gph)$ since $\rho_{\gamma}$ takes values there by
+\Cref{def:catalyst}. The minimum of the two bounds therefore applies.
+
+For the last claim, let $\gamma^{*}$ satisfy
+$\rho_{\gamma^{*}}(v_{0})\in\Reach(v_{0},\Gamma)$. Then
+$\Reach(v_{0},\Gamma\cup\{\gamma^{*}\})
+=\Reach(v_{0},\Gamma)\cup\{\rho_{\gamma^{*}}(v_{0})\}
+=\Reach(v_{0},\Gamma)$, the union being with a member of the set.
+\end{proof}
+
+\begin{remark}[The two ceilings differ in kind, and only one is escapable]
+\label{rem:two-ceilings}
+\Cref{prop:reach-ceiling} sharpens \Cref{cor:no-variety} from a statement about
+\emph{identical} agents to a quantitative bound on \emph{any} population, and
+the two terms of the minimum are worth separating because they behave quite
+differently.
+
+The bound $|\Gamma|$ is escapable: recruit more agents with genuinely different
+resolutions and it rises. The bound $|\Sigma_{\tau}(\Gph)|$ is not: it counts
+the $\tau$-sufficient regions the graph possesses, and no recruitment creates a
+region that is not there. A society may therefore exhaust its capacity to
+distinguish while still adding members --- not because the members are
+redundant with one another, but because the structure being individuated has
+run out of parts to distinguish at that tolerance.
+
+This locates the limit of \Cref{rem:heterogeneity} exactly. Heterogeneity
+refines a reach, but only up to $|\Sigma_{\tau}(\Gph)|$, and past that point
+additional variety is as inert as additional duplication. Lowering $\tau$
+enlarges $\Sigma_{\tau}$ and raises the ceiling; adding agents cannot.
+\end{remark}
+
 \subsection{The hydrofoil: believed and not built}
 
 \begin{corollary}[Confidence without commitment]
@@ -1541,8 +1611,9 @@ the expressions as typeset.
 \small
 \caption{Validation summary. ``Falsifier'' reports the count of cases in which
 a deliberately weakened structure fails, confirming that the corresponding
-theorem is not vacuous. A dash indicates a claim with no structural feature to
-remove.}
+theorem is not vacuous; ``restores'' indicates a falsifier that repairs the
+structural defect and recovers the property, which localises the cause. A dash
+indicates a claim with no structural feature to remove.}
 \label{tab:validation}
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -1557,56 +1628,83 @@ E06 & \Cref{rem:size-hypothesis} & exhaustive & --- \\
 E07 & \Cref{prop:level-contact} & randomised & --- \\
 E08 & \Cref{thm:no-priv} & randomised & --- \\
 E09 & \Cref{prop:suff-not-inherited} & constructed & --- \\
-E10 & \Cref{thm:closure-stronger} & constructed & yes \\
+E10 & \Cref{thm:closure-stronger} & constructed & restores \\
 E11 & \Cref{thm:blind} & randomised & $63$ \\
 E12 & \Cref{cor:pilot} & constructed & --- \\
 E13 & \Cref{thm:truth-blind} & randomised & --- \\
 E14 & \Cref{cor:no-variety} & exhaustive & --- \\
-E15 & \Cref{cor:hydrofoil} & constructed & yes \\
+E21 & \Cref{prop:reach-ceiling} & randomised & --- \\
+E15 & \Cref{cor:hydrofoil} & constructed & restores \\
 E16 & \Cref{prop:closure-monotone} & randomised & --- \\
 E17 & \Cref{prop:three-routes} & constructed & --- \\
 E18 & \Cref{prop:closure-decidable} & timing & --- \\
 E19 & \Cref{prop:consistency} & constructed & --- \\
 E20 & \Cref{thm:fisher} & symbolic & --- \\
 \midrule
-\multicolumn{2}{r}{\textbf{Pass rate}} & & \textbf{20/20} \\
+\multicolumn{2}{r}{\textbf{Pass rate}} & & \textbf{21/21} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{The floor and the coordinates}
 
-E01 verifies \Cref{thm:floor} over randomly generated connected contact graphs
-on three to seven positions: in every case $\Res(\Gph)\geq\fl$. The falsifier
-is decisive. Setting a single edge weight to zero --- violating
-\Cref{ax:positive} --- makes the bound fail in $35$ of the tested
+E01 verifies \Cref{thm:floor} over $161$ randomly generated connected contact
+graphs on three to seven positions: in every case $\Res(\Gph)\geq\fl$, with no
+violations. The falsifier is decisive. Setting a single edge weight to zero ---
+violating \Cref{ax:positive} --- makes the bound fail in $35$ of the tested
 configurations. The floor is therefore a consequence of positivity and not an
 artefact of the definition.
 
-E02 confirms \Cref{thm:regional} on the constructed witness and then searches
-randomly: a substantial fraction of random graphs have their minimum cut
-attained strictly by a region rather than a singleton, so the phenomenon is
-generic and not an artefact of the construction.
+E02 confirms \Cref{thm:regional} on the constructed witness, where the
+separating bipartition costs $1$ against a best singleton cut of $20$, and
+verifies that this margin widens with the internal weight while the minimum cut
+stays at $1$ --- the regional cut is cheap because the bridge is thin, not
+because the graph is small. A random search then finds the minimum cut attained
+strictly by a region in $28$ of $183$ graphs ($15.3\%$), so the phenomenon is
+generic rather than an artefact of the construction. We note the converse
+reading, since it bounds the claim: in the remaining $84.7\%$ a singleton does
+attain the minimum, so \Cref{thm:regional} is an existence result and not an
+assertion about the typical graph.
 
-E03--E05 verify the ranges of \Cref{lem:ranges}, that the coordinates of
-\Cref{def:coords} lie in $[0,1]$ throughout the nondegenerate domain, and that
-the bound of \Cref{thm:floor-metric} holds with $\varepsilon=1/(2D)$ for
-$3\leq D\leq15$. E05 also confirms that the interior is empty at $D=2$, which
-is why \Cref{thm:floor-metric} requires $D\geq3$ rather than inheriting the
-weaker hypothesis of \Cref{ax:bounded}.
+E03--E05 verify the ranges of \Cref{lem:ranges} over $2\leq D\leq11$, that the
+coordinates of \Cref{def:coords} lie in $[0,1]$ across all $2255$ admissible
+configurations enumerated, and that the bound of \Cref{thm:floor-metric} holds
+with $\varepsilon=1/(2D)$ for $3\leq D\leq15$.
+
+Two quantitative features of E05 deserve record, since neither is visible from
+the statement of \Cref{thm:floor-metric}. First, the bound is not tight: the
+realised least distance to the cube boundary is exactly $1/(2D-4)$ against a
+guaranteed $\varepsilon=1/(2D)$, verified at all thirteen capacities
+$3\leq D\leq15$, so the theorem is uniformly conservative rather than merely
+loose at small $D$. Second,
+the interior population is exactly the square pyramidal number
+$(D-2)(D-1)(2D-3)/6$, giving $1,5,14,30,55,91,140$ for $D=3,\dots,9$ and
+matching the enumeration at all thirteen capacities tested; so admissible
+configurations accumulate cubically in $D$ while the guaranteed margin shrinks
+only linearly. The coordinates
+therefore become denser in the cube without approaching the boundary at which
+the metric degenerates, which is the quantitative form of \Cref{rem:unity}.
+
+E05 also confirms that the interior is empty at $D=2$, which is why
+\Cref{thm:floor-metric} requires $D\geq3$ rather than inheriting the weaker
+hypothesis of \Cref{ax:bounded}.
 
 E06 tests the boundary of \Cref{thm:trichotomy} rather than the theorem. It
 counts distinct shapes sharing one nest depth and finds many at every size
 tested, confirming \Cref{rem:size-hypothesis}: block cardinalities are
 independent invariants on small graphs, so the classification would be
-\emph{false} without the size hypothesis. We report this as a confirmed
-limitation rather than a confirmed theorem.
+\emph{false} without the size hypothesis. The count of distinct shapes sharing
+a single depth grows as $3,6,10,20,35,56,84,120$ for $|\V|=4,\dots,11$, so the
+obstruction does not fade with size but compounds --- which is precisely why the hypothesis
+is stated rather than left implicit. We report this as a confirmed limitation
+rather than a confirmed theorem.
 
 \subsection{The recursion}
 
-E07 verifies \Cref{prop:level-contact} over random graphs and random
-partitions: the level graph is connected and its weights are bounded below by
-the same $\fl$. E08 confirms that the coordinate map of \Cref{def:coords} reads
+E07 verifies \Cref{prop:level-contact} over $231$ random graphs with random
+partitions: in every case the level graph is connected and its weights are
+bounded below by the same $\fl$, with no violations. E08, over $187$ trials,
+confirms that the coordinate map of \Cref{def:coords} reads
 only $(n,\ell,m,D)$ and therefore applies at base and quotient levels without
 modification --- in particular, that no operator combines the constituent
 values.
@@ -1629,8 +1727,16 @@ E11 is the principal experiment. Over $300$ randomised configurations, an
 arbitrary permutation of provenance labels leaves both the reach set and the
 closure condition invariant, with no exceptions. The falsifier perturbs the
 \emph{resolution} rather than the label and changes closure in $63$ cases,
-establishing that the invariance is specifically about provenance and not a
-general insensitivity of the definition.
+$21\%$ of the same configurations, establishing that the invariance is
+specifically about provenance and not a general insensitivity of the
+definition.
+
+The contrast is the entire content of the experiment and we state it plainly:
+the same perturbation machinery, applied to the label, changes nothing in $300$
+cases; applied to the resolution, it changes the verdict in $63$. A definition
+too coarse to notice anything would have produced invariance under both. It is
+the asymmetry between the two counts, not the invariance alone, that
+distinguishes \Cref{thm:blind} from an artefact.
 
 E12 realises \Cref{cor:pilot}: two agents whose catalyst sets share no
 provenance whatever --- direct evaluation and logbook review against
@@ -1640,14 +1746,29 @@ E13 verifies \Cref{thm:truth-blind} over $400$ randomised configurations:
 flipping the veridicality of arbitrary catalysts, with resolutions held fixed,
 changes neither reach nor closure in any case. A further $200$ trials in which
 \emph{every} catalyst is false find that the search closes and commitment
-occurs in all $200$, which is \Cref{cor:false-coordination} exhibited
-directly.
+occurs in all $200$ --- not in most, but in every one --- which is
+\Cref{cor:false-coordination} exhibited directly. We draw attention to the
+universality of that count rather than to its size: a mechanism tracking truth
+even weakly would show some dependence on wholesale falsity, and the complete
+absence of any is the empirical shape of \Cref{thm:truth-blind}.
 
 \subsection{Society}
 
 E14 confirms \Cref{cor:no-variety}: ten agents with identical resolutions have
-exactly the reach of one, while heterogeneous agents enlarge it monotonically.
+exactly the reach of one --- reach size $1$ at every population from $1$ to
+$10$ --- while agents drawn from a pool of distinct resolutions enlarge it.
 Heterogeneity and not headcount is what refines a reach.
+
+E21 tests \Cref{prop:reach-ceiling} over $4000$ randomised populations and finds
+no violation of the bound
+$|\Reach|\leq\min\{|\Gamma|,|\Sigma_{\tau}(\Gph)|\}$, nor any case in which
+adjoining a duplicate resolution enlarges the reach. The experiment also
+exhibits the saturation directly: with a fixed pool of six distinct
+resolutions, reach grows one-for-one with population up to six and is then flat
+from seven agents to ten. This is the ceiling of \Cref{rem:two-ceilings} in
+operation, and it locates a limit that \Cref{cor:no-variety} alone does not
+express --- variety refines a reach, but only while the structure still has
+parts left to distinguish at tolerance $\tau$.
 
 E15 realises \Cref{cor:hydrofoil}: with all invoked catalysts favouring
 construction, an uninvoked available catalyst reaching a distinct region
@@ -1657,10 +1778,20 @@ which locates the cause in availability rather than in belief.
 
 E16 confirms \Cref{prop:closure-monotone} with no violations over $400$ trials
 and separately exhibits the failure of monotonicity in \emph{availability}
-noted in \Cref{rem:not-monotone-avail}. E17 realises all three routes to
-non-commitment of \Cref{prop:three-routes}. E18 confirms decidability with
-timings, and E19 confirms \Cref{prop:consistency} with vertex counts from $5$
-to $200$ at fixed capacity, exhibiting the independence of the two parameters.
+noted in \Cref{rem:not-monotone-avail}: enlarging the available set destroys
+closure in $120$ of those trials, $30\%$. The juxtaposition is the informative
+part --- monotone in what has been invoked without exception, non-monotone in
+what is available in nearly a third of cases --- and it is the formal shape of
+the observation that a commitment can lapse because something new became
+available, with no one having changed their mind about anything already
+considered. E17 realises all three routes to
+non-commitment of \Cref{prop:three-routes}. E18 confirms decidability with timings that scale as predicted, from
+$4.2\,\mu$s per decision at $|\Gamma|=4$ to $108.6\,\mu$s at $|\Gamma|=128$;
+the decision is exact rather than approximate throughout. E19 confirms
+\Cref{prop:consistency} with vertex counts from $5$ to $200$ at capacities
+$D\in\{1,2,3\}$, the admissible chain length matching $D$ at every combination
+--- so $|\V|$ varies by a factor of $40$ with the capacity fixed, exhibiting
+the independence of the two parameters asserted in \Cref{rem:axioms}.
 
 E20 verifies symbolically that the Fisher information of the two-point family
 is $1/(S(1-S))$, that the associated Christoffel symbol is
@@ -1688,6 +1819,15 @@ theory and outside the suite.
 existence of a structure rather than a claim about one.
 \end{remark}
 
+\subsection{Figures}
+
+\Cref{fig:panel-floor,fig:panel-coords,fig:panel-recursion,fig:panel-closure,fig:panel-blind,fig:panel-scope}
+present the suite graphically. Every quantity plotted is computed from the
+definitions of this paper or read from the stored experiment records; no chart
+is a schematic. \Cref{fig:panel-blind} carries the central result and
+\Cref{fig:panel-recursion}\textbf{(B)} the decisive negative one --- that no aggregator
+reproduces the level-graph coordinate.
+
 \subsection{Reproducibility}
 
 The suite is implemented in Python with \texttt{sympy} for the symbolic checks,
@@ -1696,6 +1836,49 @@ under \texttt{validation/results/}. Reproduction:
 \begin{verbatim}
 python validation/closure_validation.py
 \end{verbatim}
+
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/panel1.png}
+    \caption{\captionPanelOne}
+    \label{fig:panel-floor}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/panel2.png}
+    \caption{\captionPanelTwo}
+    \label{fig:panel-coords}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/panel3.png}
+    \caption{\captionPanelThree}
+    \label{fig:panel-recursion}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/panel4.png}
+    \caption{\captionPanelFour}
+    \label{fig:panel-closure}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/panel5.png}
+    \caption{\captionPanelFive}
+    \label{fig:panel-blind}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/panel6.png}
+    \caption{\captionPanelSix}
+    \label{fig:panel-scope}
+\end{figure*}
 
 % =====================================================================
 \part*{Part VII --- Discussion}

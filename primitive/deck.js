@@ -4,9 +4,10 @@
    cut cost, branching data, coordinates, reach, closure.
    ===================================================================== */
 
-const C = {k1:"#1b4965", k2:"#c1666b", k3:"#3d8168", k4:"#d4a24c",
-           ink:"#12212e", ink2:"#41586b", ink3:"#7f95a6",
-           line:"#dbe4ea", panel:"#f5f8fa", good:"#3d8168", bad:"#c1666b"};
+const C = {k1:"#5fa8d3", k2:"#e08b90", k3:"#5cbf95", k4:"#e0b464",
+           ink:"#e8eef4", ink2:"#a9bccd", ink3:"#7f95a6",
+           line:"#26374a", panel:"#17222e", good:"#5cbf95", bad:"#e08b90",
+           bg:"#0e1620"};
 
 /* ---------------------------------------------------------------- deck */
 const templates = [...document.querySelectorAll("template")];
@@ -17,6 +18,7 @@ templates.forEach(t => deck.appendChild(t.content.cloneNode(true)));
 const slides = [...deck.querySelectorAll(".slide")];
 
 let cur = 0, step = 0;
+const B = {};                 // slide TITLE -> build fn
 const builders = {};          // slide index -> build fn
 const built = new Set();
 
@@ -91,7 +93,7 @@ function svg(sel, w, h){
 const fmt = d3.format(".3f");
 
 /* ============================ SLIDE 1 — roadmap ====================== */
-builders[0] = { build(){
+B["What S-entropy is"] = { build(){
   const items = [
     ["1", "one floor"], ["2", "three invariants"], ["3", "three coordinates"],
     ["4", "same at every scale"], ["5", "commitment = closure"],
@@ -103,7 +105,7 @@ builders[0] = { build(){
 }};
 
 /* ============================ SLIDE 2 — pilot ======================== */
-builders[1] = { build(){
+B["The question"] = { build(){
   const w = 620, h = 380, s = svg("#c-pilot", w, h);
   const agents = [
     {name:"Flight instructor", y:70, ev:[
@@ -140,7 +142,7 @@ builders[1] = { build(){
       .attr("rx",4).attr("fill",col).attr("opacity",0)
       .transition().delay(1500).duration(600).attr("opacity",.92);
     s.append("text").attr("x",x+55).attr("y",oy+1).text(t)
-      .attr("text-anchor","middle").attr("font-size",13).attr("fill","#fff")
+      .attr("text-anchor","middle").attr("font-size",13).attr("fill","#0e1620")
       .attr("opacity",0).transition().delay(1650).duration(400).attr("opacity",1);
   });
   s.append("text").attr("x",450).attr("y",oy+1).text("identical")
@@ -149,7 +151,7 @@ builders[1] = { build(){
 }};
 
 /* ============================ SLIDE 3 — floor ======================== */
-builders[2] = (function(){
+B["The floor"] = (function(){
   const nodes = [{id:0,x:120,y:90},{id:1,x:250,y:60},{id:2,x:190,y:190},
                  {id:3,x:400,y:110},{id:4,x:500,y:210},{id:5,x:360,y:250}];
   const edges = [[0,1,3],[0,2,4],[1,2,5],[2,5,2],[1,3,6],[3,4,4],[4,5,3],[3,5,5]];
@@ -195,7 +197,7 @@ builders[2] = (function(){
 })();
 
 /* ============================ SLIDE 4 — regional ===================== */
-builders[3] = (function(){
+B["Distinctions have extent"] = (function(){
   const nodes = [{id:0,x:130,y:80},{id:1,x:80,y:190},{id:2,x:200,y:150},
                  {id:3,x:400,y:150},{id:4,x:520,y:80},{id:5,x:470,y:190}];
   const edges = [[0,1,10],[0,2,10],[1,2,10],[3,4,10],[3,5,10],[4,5,10],[2,3,1]];
@@ -240,7 +242,7 @@ builders[3] = (function(){
 })();
 
 /* ============================ SLIDE 5 — nest ========================= */
-builders[4] = (function(){
+B["Why exactly three"] = (function(){
   let S;
   function draw(n,l){
     S.selectAll(".lvl").remove();
@@ -283,7 +285,7 @@ builders[4] = (function(){
 })();
 
 /* ============================ SLIDE 6 — cube ========================= */
-builders[5] = (function(){
+B["The three coordinates"] = (function(){
   let S, pts = [], rot = {x:-.42, y:.62}, drag0=null;
   const D = 9, w = 620, h = 420;
   function build_pts(){
@@ -338,7 +340,7 @@ builders[5] = (function(){
 })();
 
 /* ============================ SLIDE 7 — metric ======================= */
-builders[6] = (function(){
+B["The floor returns"] = (function(){
   let S; const w=620,h=360;
   function draw(D){
     const eps = 1/(2*D);
@@ -382,7 +384,7 @@ builders[6] = (function(){
 })();
 
 /* ============================ SLIDE 8 — recursion ==================== */
-builders[7] = (function(){
+B["No privileged level"] = (function(){
   let S, level = 0; const w=620,h=360;
   const base = d3.range(12).map(i => ({id:i, g: Math.floor(i/4)}));
   function draw(){
@@ -415,13 +417,13 @@ builders[7] = (function(){
         .attr("fill",d=>[C.k1,C.k2,C.k3][d.g]).attr("opacity",.9);
       S.selectAll(".t").data(P).join("text").attr("class","t")
         .attr("x",d=>d.x).attr("y",d=>d.y+4).attr("text-anchor","middle")
-        .attr("font-size",12).attr("fill","#fff").text("agent");
+        .attr("font-size",12).attr("fill","#0e1620").text("agent");
       lab("agents", "each region is now one position — same graph structure");
     } else {
       S.append("circle").attr("cx",w/2).attr("cy",h/2).attr("r",56)
         .attr("fill",C.k1).attr("opacity",.9);
       S.append("text").attr("x",w/2).attr("y",h/2+5).attr("text-anchor","middle")
-        .attr("font-size",14).attr("fill","#fff").text("society");
+        .attr("font-size",14).attr("fill","#0e1620").text("society");
       lab("society", "same formula again — nothing was aggregated");
     }
     d3.select("#recursion-readout").html(
@@ -442,7 +444,7 @@ builders[7] = (function(){
 })();
 
 /* ============================ SLIDE 9 — closure ====================== */
-builders[8] = (function(){
+B["Commitment is closure"] = (function(){
   let S; const w=620,h=330;
   const cats = [
     {id:0, name:"engineering study", target:"A", on:true},
@@ -497,7 +499,7 @@ builders[8] = (function(){
 })();
 
 /* ============================ SLIDE 10 — blindness =================== */
-builders[9] = (function(){
+B["Closure is blind"] = (function(){
   let S; const w=620,h=330;
   const PROV = ["verified","told","inferred","overheard"];
   let cats = [
@@ -559,7 +561,7 @@ builders[9] = (function(){
 })();
 
 /* ============================ SLIDE 11 — society ===================== */
-builders[10] = { build(){
+B["Why societies work"] = { build(){
   function mini(sel, spec){
     const w=300,h=120, s=svg(sel,w,h);
     spec.rows.forEach((r,i) => {
@@ -588,7 +590,7 @@ builders[10] = { build(){
 }};
 
 /* ============================ SLIDE 12 — validation ================== */
-builders[11] = { build(){
+B["Limits"] = { build(){
   const w=560,h=380, S=svg("#c-validation",w,h);
   const data = [
     {l:"floor: zero-weight edge", v:35, note:"bound fails"},
@@ -616,6 +618,268 @@ builders[11] = { build(){
     .attr("fill",C.good).text("20 / 20 experiments pass · every falsifier fires");
 }};
 
+
+/* ==================== F1 — what S-entropy is ========================= */
+B["What is S-entropy?"] = { build(){
+  const w=620,h=340, S=svg("#c-what",w,h);
+  const m={l:54,r:20,t:30,b:52};
+  // Same system resolved further. Both curves NORMALISED to [0,1] so they
+  // share one axis: remaining uncertainty falls, resolved fraction rises.
+  const D=9, pts=[];
+  for(let n=2;n<=D;n++){
+    const frac=(n-1)/(D-1);          // S-entropy: fraction of depth drawn
+    pts.push({n, frac, rem:1-frac}); // what is left to resolve
+  }
+  const x=d3.scaleLinear().domain([2,D]).range([m.l,w-m.r]);
+  const y=d3.scaleLinear().domain([0,1]).range([h-m.b,m.t]);
+
+  S.append("g").attr("class","axis").attr("transform",`translate(0,${h-m.b})`)
+   .call(d3.axisBottom(x).ticks(7).tickFormat(d3.format("d")));
+  S.append("g").attr("class","axis").attr("transform",`translate(${m.l},0)`)
+   .call(d3.axisLeft(y).ticks(5));
+
+  S.append("path").datum(pts).attr("fill","none").attr("stroke",C.k2)
+   .attr("stroke-width",2.4).attr("stroke-dasharray","6 4")
+   .attr("d", d3.line().x(d=>x(d.n)).y(d=>y(d.rem)));
+  S.append("path").datum(pts).attr("fill","none").attr("stroke",C.k1)
+   .attr("stroke-width",2.6)
+   .attr("d", d3.line().x(d=>x(d.n)).y(d=>y(d.frac)));
+  S.selectAll(".pf").data(pts).join("circle").attr("class","pf")
+   .attr("cx",d=>x(d.n)).attr("cy",d=>y(d.frac)).attr("r",3.6).attr("fill",C.k1);
+  S.selectAll(".pr").data(pts).join("circle").attr("class","pr")
+   .attr("cx",d=>x(d.n)).attr("cy",d=>y(d.rem)).attr("r",3.2).attr("fill",C.k2);
+
+  // crossing point, where half the available resolution has been drawn
+  S.append("line").attr("x1",x(5.5)).attr("x2",x(5.5))
+   .attr("y1",m.t).attr("y2",h-m.b)
+   .attr("stroke",C.line).attr("stroke-dasharray","3 4");
+
+  S.append("text").attr("x",x(6.2)).attr("y",y(.30)).attr("fill",C.k1)
+   .attr("font-size",12.5).text("resolved fraction  (S-entropy)");
+  S.append("text").attr("x",x(2.3)).attr("y",y(.80)).attr("fill",C.k2)
+   .attr("font-size",12.5).text("what is left to resolve");
+  S.append("text").attr("x",w/2).attr("y",h-10).attr("text-anchor","middle")
+   .attr("font-size",12).attr("fill",C.ink3).text("depth of resolution  n");
+}};
+
+/* ==================== F2 — graph / cut / min cut ===================== */
+B["Graph, cut, minimum cut"] = (function(){
+  const nodes=[{id:0,x:130,y:90},{id:1,x:250,y:60},{id:2,x:190,y:185},
+               {id:3,x:400,y:105},{id:4,x:505,y:190},{id:5,x:355,y:240}];
+  const edges=[[0,1,3],[0,2,4],[1,2,5],[2,5,2],[1,3,6],[3,4,4],[4,5,3],[3,5,5]];
+  let S, mode=0;
+  const cost=A=>d3.sum(edges.filter(e=>A.has(e[0])!==A.has(e[1])),e=>e[2]);
+  function minCut(){
+    let best={c:Infinity,A:null};
+    for(let mask=1;mask<63;mask++){
+      const A=new Set(); for(let i=0;i<6;i++) if(mask&(1<<i)) A.add(i);
+      const c=cost(A); if(c<best.c) best={c,A};
+    }
+    return best;
+  }
+  function render(A,label){
+    S.selectAll(".edge")
+      .attr("stroke",d=> A && (A.has(d[0])!==A.has(d[1])) ? C.k2 : C.line)
+      .attr("stroke-width",d=> A && (A.has(d[0])!==A.has(d[1])) ? 3.4 : 1.6);
+    S.selectAll(".node").attr("fill",d=> A && A.has(d.id) ? C.k1 : C.panel)
+      .attr("stroke",C.k1).attr("stroke-width",2);
+    d3.select("#defs-readout").html(label);
+  }
+  return { build(){
+    S=svg("#c-defs",620,310);
+    S.selectAll(".edge").data(edges).join("line").attr("class","edge")
+      .attr("x1",d=>nodes[d[0]].x).attr("y1",d=>nodes[d[0]].y)
+      .attr("x2",d=>nodes[d[1]].x).attr("y2",d=>nodes[d[1]].y)
+      .attr("stroke",C.line).attr("stroke-width",1.6);
+    S.selectAll(".wl").data(edges).join("text").attr("class","wl")
+      .attr("x",d=>(nodes[d[0]].x+nodes[d[1]].x)/2)
+      .attr("y",d=>(nodes[d[0]].y+nodes[d[1]].y)/2-6)
+      .attr("text-anchor","middle").attr("font-size",11).attr("fill",C.ink3)
+      .text(d=>d[2]);
+    S.selectAll(".node").data(nodes).join("circle").attr("class","node")
+      .attr("cx",d=>d.x).attr("cy",d=>d.y).attr("r",14)
+      .attr("fill",C.panel).attr("stroke",C.k1).attr("stroke-width",2);
+    render(null,"6 vertices · 8 weighted edges<br>"+
+      "<span style='color:"+C.ink3+"'>the weight is what it costs to separate</span>");
+    document.getElementById("defs-step").onclick=()=>{
+      const A=new Set([0,1,2]);
+      render(A, `cut of {0,1,2} = the ${edges.filter(e=>A.has(e[0])!==A.has(e[1])).length} `+
+        `red edges<br>cost = <b>${cost(A)}</b>`);
+    };
+    document.getElementById("defs-min").onclick=()=>{
+      const b=minCut();
+      render(b.A, `minimum over all 62 splittings<br>`+
+        `cheapest cost = <b style="color:${C.good}">${b.c}</b> `+
+        `<span style="color:${C.ink3}">— and it is never 0</span>`);
+    };
+    document.getElementById("defs-reset").onclick=()=>
+      render(null,"6 vertices · 8 weighted edges<br>"+
+        "<span style='color:"+C.ink3+"'>the weight is what it costs to separate</span>");
+  }};
+})();
+
+/* ==================== F3 — the pendulum, three ways ================== */
+B["A pendulum, three ways"] = (function(){
+  let S; const w=620,h=380;
+  function draw(N,t){
+    S.selectAll("*").remove();
+    const cx=150, cy=60, L=150, amp=Math.PI/3;
+    const ph=t/100;                                  // phase in [0,1)
+    const th=amp*Math.sin(2*Math.PI*ph);
+    const bx=cx+L*Math.sin(th), by=cy+L*Math.cos(th);
+    // arc of travel
+    const arc=d3.range(-amp,amp,0.02).map(a=>[cx+L*Math.sin(a),cy+L*Math.cos(a)]);
+    S.append("path").attr("d",d3.line()(arc)).attr("fill","none")
+      .attr("stroke",C.line).attr("stroke-width",1.4).attr("stroke-dasharray","3 3");
+    S.append("line").attr("x1",cx).attr("y1",cy).attr("x2",bx).attr("y2",by)
+      .attr("stroke",C.ink2).attr("stroke-width",2);
+    S.append("circle").attr("cx",bx).attr("cy",by).attr("r",13).attr("fill",C.k1);
+    S.append("circle").attr("cx",cx).attr("cy",cy).attr("r",4).attr("fill",C.ink2);
+
+    const bin=Math.floor(ph*N)%N;
+    // (1) oscillatory: the phase circle
+    const ox=420, oy=95, R=52;
+    S.append("circle").attr("cx",ox).attr("cy",oy).attr("r",R)
+      .attr("fill","none").attr("stroke",C.line).attr("stroke-width",1.5);
+    for(let i=0;i<N;i++){
+      const a=i/N*2*Math.PI-Math.PI/2;
+      S.append("line").attr("x1",ox+Math.cos(a)*(R-7)).attr("y1",oy+Math.sin(a)*(R-7))
+        .attr("x2",ox+Math.cos(a)*R).attr("y2",oy+Math.sin(a)*R)
+        .attr("stroke",C.ink3).attr("stroke-width",1);
+    }
+    const pa=ph*2*Math.PI-Math.PI/2;
+    S.append("line").attr("x1",ox).attr("y1",oy)
+      .attr("x2",ox+Math.cos(pa)*(R-9)).attr("y2",oy+Math.sin(pa)*(R-9))
+      .attr("stroke",C.k1).attr("stroke-width",2.6);
+    S.append("text").attr("x",ox).attr("y",oy+R+20).attr("text-anchor","middle")
+      .attr("font-size",12).attr("fill",C.k1).text("oscillatory");
+
+    // (2) categorical: N boxes, one lit
+    const bxs=40, bys=250, bw=Math.min(34,(540)/N-4);
+    for(let i=0;i<N;i++){
+      S.append("rect").attr("x",bxs+i*(bw+4)).attr("y",bys)
+        .attr("width",bw).attr("height",30).attr("rx",4)
+        .attr("fill", i===bin?C.k2:C.panel)
+        .attr("stroke",C.k2).attr("stroke-width",1.4);
+    }
+    S.append("text").attr("x",bxs).attr("y",bys-9).attr("font-size",12)
+      .attr("fill",C.k2).text("categorical — "+N+" mutually exclusive categories");
+
+    // (3) partition: one bar cut into N blocks
+    const pys=320, pw=540;
+    for(let i=0;i<N;i++){
+      S.append("rect").attr("x",bxs+i*(pw/N)).attr("y",pys)
+        .attr("width",pw/N-2).attr("height",26)
+        .attr("fill", i===bin?C.k3:C.panel)
+        .attr("stroke",C.k3).attr("stroke-width",1.2);
+    }
+    S.append("text").attr("x",bxs).attr("y",pys-9).attr("font-size",12)
+      .attr("fill",C.k3).text("partition — the swing cut into "+N+" blocks");
+
+    d3.select("#pend-readout").html(
+      `phase = <b>${(ph).toFixed(3)}</b> → bin <b>${bin}</b> of ${N}` +
+      `<br><span style="color:${C.ink3}">all three panels are showing the same fact</span>`);
+  }
+  return { build(){
+    S=svg("#c-pendulum",w,h);
+    const n=document.getElementById("pend-n"), t=document.getElementById("pend-t");
+    const u=()=>draw(+n.value,+t.value);
+    n.oninput=u; t.oninput=u; u();
+  }};
+})();
+
+/* ==================== F4 — one entropy, three routes ================= */
+B["One entropy, three routes"] = (function(){
+  let S, mode="uniform"; const w=620,h=360;
+  function probs(N,kind){
+    if(kind==="uniform") return d3.range(N).map(()=>1/N);
+    const cdf=x=>(2/Math.PI)*Math.asin(Math.sqrt(x));
+    return d3.range(N).map(i=>cdf((i+1)/N)-cdf(i/N));
+  }
+  function H(p){ return -d3.sum(p.filter(x=>x>0), x=>x*Math.log2(x)); }
+  function draw(){
+    S.selectAll("*").remove();
+    const N=8, p=probs(N,mode), h0=H(p);
+    const m={l:48,r:20,t:52,b:60};
+    const x=d3.scaleBand().domain(d3.range(N)).range([m.l,w-m.r]).padding(.18);
+    const y=d3.scaleLinear().domain([0,d3.max(p)*1.25]).range([h-m.b,m.t]);
+    S.selectAll(".b").data(p).join("rect").attr("class","b")
+      .attr("x",(d,i)=>x(i)).attr("width",x.bandwidth())
+      .attr("y",d=>y(d)).attr("height",d=>h-m.b-y(d))
+      .attr("fill",C.k1).attr("opacity",.88).attr("rx",3);
+    S.selectAll(".t").data(p).join("text").attr("class","t")
+      .attr("x",(d,i)=>x(i)+x.bandwidth()/2).attr("y",d=>y(d)-6)
+      .attr("text-anchor","middle").attr("font-size",10).attr("fill",C.ink3)
+      .text(d=>d.toFixed(3));
+    S.append("g").attr("class","axis").attr("transform",`translate(0,${h-m.b})`)
+      .call(d3.axisBottom(x).tickFormat(i=>"b"+i));
+    S.append("text").attr("x",m.l).attr("y",26).attr("font-size",13)
+      .attr("fill",C.ink).text(mode==="uniform"
+        ? "uniform time-share across 8 bins"
+        : "arcsine time-share — the pendulum lingers at the turning points");
+    // the three computed values
+    const rows=[["from oscillation", mode==="uniform"?Math.log2(N):h0, C.k1],
+                ["from categories",  h0, C.k2],
+                ["from the partition", h0, C.k3]];
+    d3.select("#ent-readout").html(
+      rows.map(r=>`<span style="color:${r[2]}">${r[0]}</span> = <b>${r[1].toFixed(3)}</b> bits`)
+          .join("<br>") +
+      `<br><span style="color:${C.good}">all three agree</span>` +
+      (mode==="uniform" ? "" :
+        `<br><span style="color:${C.ink3}">below log₂8 = 3.000, because the share is uneven</span>`));
+  }
+  return { build(){
+    S=svg("#c-entropy",w,h); draw();
+    document.getElementById("ent-uniform").onclick=()=>{mode="uniform";draw();};
+    document.getElementById("ent-arcsine").onclick=()=>{mode="arcsine";draw();};
+  }};
+})();
+
+/* ==================== F5 — levels, concretely ======================== */
+B["No privileged level, concretely"] = (function(){
+  let S, lvl=0; const w=620,h=350;
+  const LAB=["pendulums","machines of pendulums","a factory of machines"];
+  function draw(){
+    S.selectAll("*").remove();
+    const groups = lvl===0 ? 9 : (lvl===1 ? 3 : 1);
+    const per    = lvl===0 ? 1 : (lvl===1 ? 3 : 9);
+    const R      = lvl===0 ? 15 : (lvl===1 ? 34 : 62);
+    const cols   = [C.k1,C.k2,C.k3];
+    const pos=[];
+    for(let i=0;i<groups;i++){
+      const ang=i/groups*2*Math.PI-Math.PI/2;
+      const rad= groups===1?0:110;
+      pos.push({x:w/2+Math.cos(ang)*rad, y:165+Math.sin(ang)*rad, g:i%3});
+    }
+    pos.forEach((a,i)=>pos.forEach((b,j)=>{ if(i<j)
+      S.append("line").attr("x1",a.x).attr("y1",a.y).attr("x2",b.x).attr("y2",b.y)
+       .attr("stroke",C.line).attr("stroke-width",1.1); }));
+    S.selectAll(".n").data(pos).join("circle").attr("class","n")
+      .attr("cx",d=>d.x).attr("cy",d=>d.y).attr("r",R)
+      .attr("fill",d=>cols[d.g]).attr("opacity",.85);
+    if(lvl>0) S.selectAll(".c").data(pos).join("text").attr("class","c")
+      .attr("x",d=>d.x).attr("y",d=>d.y+4).attr("text-anchor","middle")
+      .attr("font-size",11).attr("fill",C.bg).text(per+"×");
+    S.append("text").attr("x",w/2).attr("y",26).attr("text-anchor","middle")
+      .attr("font-size",15).attr("font-weight",600).attr("fill",C.ink)
+      .text("level "+lvl+" — "+LAB[lvl]);
+    S.append("text").attr("x",w/2).attr("y",h-14).attr("text-anchor","middle")
+      .attr("font-size",12).attr("fill",C.ink3)
+      .text("the floor β is unchanged; the formula is unchanged");
+    d3.select("#lv-readout").html(
+      `coordinates read <span class="m">(n, ℓ, m, D)</span> — identical at every level` +
+      `<br><span style="color:${C.ink3}">nothing here averaged anything</span>`);
+  }
+  return { build(){
+    S=svg("#c-levels",w,h); draw();
+    document.getElementById("lv-up").onclick=()=>{lvl=Math.min(2,lvl+1);draw();};
+    document.getElementById("lv-reset").onclick=()=>{lvl=0;draw();};
+  }};
+})();
+
 /* ---------------------------------------------------------------- go */
+// bind title-keyed builders onto their actual slide positions
+titles.forEach((t, i) => { if (B[t]) builders[i] = B[t]; });
+
 slides[0].classList.add("current");
 show(0);

@@ -17,20 +17,30 @@ Requires internet on first load (D3 v7 from cdnjs).
 | `m` | contents menu |
 | `esc` | close menu |
 
-## The 12 slides
+## The 17 slides
 
+**Foundations** — nothing assumed
 1. Title + roadmap
 2. **The question** — pilot and passenger, disjoint evidence, identical action
-3. **The floor** — drag to try to make a separation cheap; you cannot
-4. **Regional** — click nodes vs the bridge; cheapest cut is a region
-5. **Why three** — the four invariants; three graded, one binary
-6. **Coordinates** — drawn ÷ available; rotatable cube, 140 points at D=9
-7. **Floor = metric** — coordinates never reach the divergent boundary
-8. **Recursion** — zoom out; same formula, no aggregator
-9. **Closure** — toggle catalysts; threshold met, not closed
-10. **Blindness** — shuffle provenance, flip truth; verdict unchanged
-11. **Society** — the three cases resolved
-12. **Limits** — what is *not* claimed, plus falsifier evidence
+3. **What is S-entropy?** — the plain answer, before any machinery
+4. **Graph, cut, minimum cut** — the three words defined, with a live graph
+5. **A pendulum, three ways** — oscillation = category = partition
+6. **One entropy, three routes** — three formulas, one number (3.000, then 2.847)
+
+**The derivation**
+7. **The floor** — drag to try to make a separation cheap; you cannot
+8. **Regional** — click nodes vs the bridge; cheapest cut is a region
+9. **Why three** — four invariants; three graded, one binary
+10. **Coordinates** — drawn ÷ available; rotatable cube, 140 points at D=9
+11. **Floor = metric** — coordinates never reach the divergent boundary
+12. **No privileged level, concretely** — the three-step proof, pendulum→factory
+13. **Recursion** — zoom out; same formula, no aggregator
+
+**The payload**
+14. **Closure** — toggle catalysts; threshold met, not closed
+15. **Blindness** — shuffle provenance, flip truth; verdict unchanged
+16. **Society** — the three cases resolved
+17. **Limits** — what is *not* claimed, plus falsifier evidence
 
 ## Presenting notes
 

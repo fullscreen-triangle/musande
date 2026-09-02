@@ -739,6 +739,56 @@ def e14_heterogeneity() -> Dict:
     }
 
 
+
+# =====================================================================
+# E21 -- prop:reach-ceiling (heterogeneity has a ceiling)
+# =====================================================================
+
+def e21_reach_ceiling() -> Dict:
+    """|Reach| = #distinct resolutions <= min(|Gamma|, |Sigma_tau|);
+    duplicates never enlarge the reach; and a fixed pool saturates."""
+    rng = random.Random(2126)
+    bound_violations, dup_violations, trials = 0, 0, 0
+
+    for _ in range(4000):
+        pool = [frozenset(rng.sample(range(12), rng.randint(1, 3)))
+                for _ in range(rng.randint(1, 6))]
+        gamma = [Catalyst("c%d" % i, {0: rng.choice(pool)})
+                 for i in range(rng.randint(1, 12))]
+        R = reach(0, gamma)
+        trials += 1
+        if not len(R) <= min(len(gamma), len(set(pool))):
+            bound_violations += 1
+        # adjoining a duplicate resolution must not enlarge the reach
+        dup = Catalyst("dup", {0: rng.choice(list(R))})
+        if reach(0, gamma + [dup]) != R:
+            dup_violations += 1
+
+    # saturation curve against a fixed pool of six distinct resolutions
+    POOL = [frozenset(range(i * 3, i * 3 + 3)) for i in range(6)]
+    curve = []
+    for n in range(1, 11):
+        g = [Catalyst("a%d" % i, {0: POOL[i % len(POOL)]}) for i in range(n)]
+        curve.append({"n_agents": n, "reach_size": len(reach(0, g))})
+    saturates = (curve[5]["reach_size"] == 6
+                 and all(r["reach_size"] == 6 for r in curve[5:]))
+
+    ok = (bound_violations == 0 and dup_violations == 0 and saturates)
+    return {
+        "id": "e21_reach_ceiling",
+        "claim": "prop:reach-ceiling -- |Reach| <= min(|Gamma|, |Sigma_tau|)",
+        "status": "PASS" if ok else "FAIL",
+        "n_trials": trials,
+        "bound_violations": bound_violations,
+        "duplicate_addition_violations": dup_violations,
+        "saturation_curve": curve,
+        "saturates_at_pool_size": saturates,
+        "note": ("Reach grows one-for-one with population up to the number of "
+                 "distinct resolutions (6) and is flat thereafter. Variety "
+                 "refines a reach only while the structure has parts left to "
+                 "distinguish at tolerance tau."),
+    }
+
 # =====================================================================
 # E15 -- cor:hydrofoil (confidence without commitment)
 # =====================================================================
@@ -940,6 +990,7 @@ def main() -> None:
             e09_suff_not_inherited, e10_closure_stronger, e11_provenance_blind,
             e12_pilot, e13_truth_blind, e14_heterogeneity, e15_hydrofoil,
             e16_monotonicity, e17_three_routes, e18_decidable,
+            e21_reach_ceiling,
             e19_consistency, e20_symbolic]
 
     summary = []

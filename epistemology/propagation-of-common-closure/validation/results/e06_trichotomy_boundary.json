@@ -3,7 +3,7 @@
   "claim": "thm:trichotomy Step 2 requires the size hypothesis (rem:size-hypothesis)",
   "status": "PASS",
   "size_hypothesis_is_necessary": true,
-  "interpretation": "Many distinct shapes share one depth on a small graph, so block cardinalities are independent invariants there and the classification would be FALSE without the size hypothesis. The paper states this hypothesis explicitly; this experiment confirms it cannot be dropped.",
+  "interpretation": "Many distinct shapes share one nest depth, so block cardinalities are independent invariants at these sizes and the classification would be FALSE without the size hypothesis. The paper states that hypothesis explicitly; this experiment confirms it cannot be dropped.",
   "detail": [
     {
       "|V|": 4,
@@ -49,6 +49,33 @@
         "3": 35
       },
       "max_shapes_sharing_one_depth": 35
+    },
+    {
+      "|V|": 9,
+      "distinct_shapes_by_depth": {
+        "1": 8,
+        "2": 28,
+        "3": 56
+      },
+      "max_shapes_sharing_one_depth": 56
+    },
+    {
+      "|V|": 10,
+      "distinct_shapes_by_depth": {
+        "1": 9,
+        "2": 36,
+        "3": 84
+      },
+      "max_shapes_sharing_one_depth": 84
+    },
+    {
+      "|V|": 11,
+      "distinct_shapes_by_depth": {
+        "1": 10,
+        "2": 45,
+        "3": 120
+      },
+      "max_shapes_sharing_one_depth": 120
     }
   ]
 }
