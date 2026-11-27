@@ -69,6 +69,20 @@ def newrow():
     return fig
 
 
+def label_panels(fig):
+    """Print (A)-(D) on the sub-plots in reading order, as the captions state.
+
+    Called after tight_layout so the labels do not shift the layout; each label
+    sits just above and to the left of its sub-plot, clear of the axis labels.
+    """
+    for ax, letter in zip(fig.axes, "ABCD"):
+        pos = ax.get_position()
+        dx = 0.0 if ax.name == "3d" else -0.055
+        fig.text(pos.x0 + dx, pos.y1 + 0.012, f"({letter})",
+                 fontsize=20, fontweight="bold", color="#111111",
+                 ha="left", va="bottom")
+
+
 # =====================================================================
 # Panel 1 -- Boundary-Thickness Theorem
 # =====================================================================
@@ -102,7 +116,8 @@ def panel1():
     ax.set_xlabel("cells"); ax.set_ylabel(r"$\mu_{\min}$"); ax.set_zlabel(r"$\min\beta$")
     ax.view_init(elev=22, azim=-60)
 
-    fig.tight_layout()
+    fig.tight_layout(h_pad=3.0)
+    label_panels(fig)
     fig.savefig("panel_1.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -142,7 +157,8 @@ def panel2():
     ax.set_xlabel("geo"); ax.set_ylabel("rep"); ax.set_zlabel("cost")
     ax.view_init(elev=20, azim=-50)
 
-    fig.tight_layout()
+    fig.tight_layout(h_pad=3.0)
+    label_panels(fig)
     fig.savefig("panel_2.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -186,7 +202,8 @@ def panel3():
     ax.set_xlabel(r"$\sigma$"); ax.set_ylabel(r"$\beta_A$"); ax.set_zlabel("int.")
     ax.view_init(elev=24, azim=-58)
 
-    fig.tight_layout()
+    fig.tight_layout(h_pad=3.0)
+    label_panels(fig)
     fig.savefig("panel_3.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -226,7 +243,8 @@ def panel4():
     ax.set_yticks([0, 1, 2])
     ax.view_init(elev=20, azim=-62)
 
-    fig.tight_layout()
+    fig.tight_layout(h_pad=3.0)
+    label_panels(fig)
     fig.savefig("panel_4.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -263,7 +281,8 @@ def panel5():
     ax.set_xlabel(r"$\log_2 K$"); ax.set_ylabel(r"$\beta$"); ax.set_zlabel("cost")
     ax.view_init(elev=22, azim=-55)
 
-    fig.tight_layout()
+    fig.tight_layout(h_pad=3.0)
+    label_panels(fig)
     fig.savefig("panel_5.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -302,7 +321,8 @@ def panel6():
     ax.set_zlabel("ret/cost")
     ax.view_init(elev=24, azim=-58)
 
-    fig.tight_layout()
+    fig.tight_layout(h_pad=3.0)
+    label_panels(fig)
     fig.savefig("panel_6.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
